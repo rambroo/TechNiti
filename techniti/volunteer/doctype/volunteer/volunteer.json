@@ -1,0 +1,490 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-22 05:27:48.418565",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "gr_number",
+  "full_name",
+  "status",
+  "status_reason",
+  "column_break_main",
+  "employee",
+  "user_id",
+  "coordinator",
+  "coordinator_name",
+  "personal_section",
+  "first_name",
+  "middle_name",
+  "last_name",
+  "gender",
+  "date_of_birth",
+  "blood_group",
+  "column_break_personal",
+  "mobile",
+  "alternate_mobile",
+  "email",
+  "photo",
+  "profile_section",
+  "address",
+  "profession",
+  "organisation",
+  "column_break_profile",
+  "skills",
+  "availability",
+  "volunteering_section",
+  "volunteering_type",
+  "criteria",
+  "column_break_volunteering",
+  "joining_date",
+  "induction_date",
+  "hours_section",
+  "total_hours",
+  "pending_hours",
+  "column_break_hours",
+  "last_activity_date",
+  "milestones",
+  "id_section",
+  "aadhaar_last4",
+  "aadhaar_file",
+  "health_notes",
+  "column_break_id",
+  "pan",
+  "pan_file",
+  "fee_section",
+  "fee_type",
+  "fee_amount",
+  "fee_date",
+  "column_break_fee",
+  "fee_proof",
+  "receipt_status",
+  "history_section",
+  "status_history"
+ ],
+ "fields": [
+  {
+   "bold": 1,
+   "fieldname": "gr_number",
+   "fieldtype": "Int",
+   "label": "GR Number",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Full Name",
+   "read_only": 1
+  },
+  {
+   "default": "Registered",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Registered\nActive\nOn Hold\nInactive\nGraduated\nDiscontinued"
+  },
+  {
+   "description": "Why the status is changing. Saved in the status history.",
+   "fieldname": "status_reason",
+   "fieldtype": "Small Text",
+   "label": "Status Reason"
+  },
+  {
+   "fieldname": "column_break_main",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Created automatically when the volunteer becomes Active",
+   "fieldname": "employee",
+   "fieldtype": "Link",
+   "label": "Employee",
+   "no_copy": 1,
+   "options": "Employee",
+   "unique": 1
+  },
+  {
+   "fetch_from": "employee.user_id",
+   "fieldname": "user_id",
+   "fieldtype": "Data",
+   "label": "User ID",
+   "options": "Email",
+   "read_only": 1
+  },
+  {
+   "fieldname": "coordinator",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Coordinator",
+   "options": "Employee"
+  },
+  {
+   "fetch_from": "coordinator.employee_name",
+   "fieldname": "coordinator_name",
+   "fieldtype": "Data",
+   "label": "Coordinator Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "personal_section",
+   "fieldtype": "Section Break",
+   "label": "Personal"
+  },
+  {
+   "fieldname": "first_name",
+   "fieldtype": "Data",
+   "label": "First Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "middle_name",
+   "fieldtype": "Data",
+   "label": "Middle Name"
+  },
+  {
+   "fieldname": "last_name",
+   "fieldtype": "Data",
+   "label": "Last Name"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Link",
+   "label": "Gender",
+   "options": "Gender"
+  },
+  {
+   "fieldname": "date_of_birth",
+   "fieldtype": "Date",
+   "label": "Date Of Birth"
+  },
+  {
+   "fieldname": "blood_group",
+   "fieldtype": "Select",
+   "label": "Blood Group",
+   "options": "\nA+\nA-\nB+\nB-\nAB+\nAB-\nO+\nO-"
+  },
+  {
+   "fieldname": "column_break_personal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "mobile",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "in_list_view": 1,
+   "label": "Mobile",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "alternate_mobile",
+   "fieldtype": "Data",
+   "label": "Alternate Mobile",
+   "options": "Phone"
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "photo",
+   "fieldtype": "Attach Image",
+   "label": "Photo"
+  },
+  {
+   "fieldname": "profile_section",
+   "fieldtype": "Section Break",
+   "label": "Address and profession"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Small Text",
+   "label": "Address"
+  },
+  {
+   "fieldname": "profession",
+   "fieldtype": "Data",
+   "label": "Profession"
+  },
+  {
+   "fieldname": "organisation",
+   "fieldtype": "Data",
+   "label": "Organisation"
+  },
+  {
+   "fieldname": "column_break_profile",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "skills",
+   "fieldtype": "Small Text",
+   "label": "Skills"
+  },
+  {
+   "fieldname": "availability",
+   "fieldtype": "Small Text",
+   "label": "Availability"
+  },
+  {
+   "fieldname": "volunteering_section",
+   "fieldtype": "Section Break",
+   "label": "Volunteering"
+  },
+  {
+   "fieldname": "volunteering_type",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Volunteering Type",
+   "options": "Volunteer Activity Type"
+  },
+  {
+   "fieldname": "criteria",
+   "fieldtype": "Select",
+   "label": "Criteria",
+   "options": "\nA\nB\nC\nE"
+  },
+  {
+   "fieldname": "column_break_volunteering",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "joining_date",
+   "fieldtype": "Date",
+   "label": "Joining Date"
+  },
+  {
+   "fieldname": "induction_date",
+   "fieldtype": "Date",
+   "label": "Induction Date"
+  },
+  {
+   "fieldname": "hours_section",
+   "fieldtype": "Section Break",
+   "label": "Hours"
+  },
+  {
+   "fieldname": "total_hours",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Approved Hours",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "pending_hours",
+   "fieldtype": "Float",
+   "label": "Hours Awaiting Approval",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_hours",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_activity_date",
+   "fieldtype": "Date",
+   "label": "Last Activity Date",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "milestones",
+   "fieldtype": "Table",
+   "label": "Milestones",
+   "options": "Volunteer Milestone Tracker"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "id_section",
+   "fieldtype": "Section Break",
+   "label": "ID documents and health",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "aadhaar_last4",
+   "fieldtype": "Data",
+   "label": "Aadhaar (last 4 digits)",
+   "length": 4,
+   "permlevel": 1
+  },
+  {
+   "fieldname": "aadhaar_file",
+   "fieldtype": "Attach",
+   "label": "Aadhaar Copy",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "health_notes",
+   "fieldtype": "Small Text",
+   "label": "Health Notes",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "column_break_id",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pan",
+   "fieldtype": "Data",
+   "label": "PAN",
+   "permlevel": 1
+  },
+  {
+   "fieldname": "pan_file",
+   "fieldtype": "Attach",
+   "label": "PAN Copy",
+   "permlevel": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "fee_section",
+   "fieldtype": "Section Break",
+   "label": "Volunteering fee"
+  },
+  {
+   "fieldname": "fee_type",
+   "fieldtype": "Select",
+   "label": "Fee Type",
+   "options": "\nMonetary\nMaterial"
+  },
+  {
+   "fieldname": "fee_amount",
+   "fieldtype": "Currency",
+   "label": "Fee Amount"
+  },
+  {
+   "fieldname": "fee_date",
+   "fieldtype": "Date",
+   "label": "Fee Date"
+  },
+  {
+   "fieldname": "column_break_fee",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "fee_proof",
+   "fieldtype": "Attach",
+   "label": "Fee Proof"
+  },
+  {
+   "fieldname": "receipt_status",
+   "fieldtype": "Select",
+   "label": "Receipt Status",
+   "options": "\nPending\nSent"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "history_section",
+   "fieldtype": "Section Break",
+   "label": "Status history"
+  },
+  {
+   "fieldname": "status_history",
+   "fieldtype": "Table",
+   "label": "Status History",
+   "options": "Volunteer Status Log",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "image_field": "photo",
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-11-22 05:27:48.418565",
+ "modified_by": "Administrator",
+ "module": "Volunteer",
+ "name": "Volunteer",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "CEO",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Volunteer Coordinator",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "permlevel": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "CEO",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "full_name,mobile,email",
+ "show_title_field_in_link": 1,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "full_name",
+ "track_changes": 1
+}

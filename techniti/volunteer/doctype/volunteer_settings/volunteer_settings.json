@@ -1,0 +1,110 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-22 05:27:35.749426",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "graduation_hours",
+  "inactive_days",
+  "next_gr_number",
+  "column_break_1",
+  "company",
+  "employment_type",
+  "raise_claims_at_month_end"
+ ],
+ "fields": [
+  {
+   "default": "60",
+   "description": "Approved hours at which a Graduation is raised",
+   "fieldname": "graduation_hours",
+   "fieldtype": "Float",
+   "label": "Graduation Hours"
+  },
+  {
+   "default": "30",
+   "description": "Days without an approved session before an Active volunteer is flagged",
+   "fieldname": "inactive_days",
+   "fieldtype": "Int",
+   "label": "Inactive Days"
+  },
+  {
+   "default": "2182",
+   "fieldname": "next_gr_number",
+   "fieldtype": "Int",
+   "label": "Next GR Number"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Company for the Employee created when a volunteer becomes Active",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "default": "Volunteer",
+   "fieldname": "employment_type",
+   "fieldtype": "Link",
+   "label": "Employment Type",
+   "options": "Employment Type"
+  },
+  {
+   "default": "1",
+   "description": "On the last day of each month, raise an Hours Claim for every volunteer with sessions waiting",
+   "fieldname": "raise_claims_at_month_end",
+   "fieldtype": "Check",
+   "label": "Raise Claims At Month End"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-22 05:27:35.749426",
+ "modified_by": "Administrator",
+ "module": "Volunteer",
+ "name": "Volunteer Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "CEO",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Volunteer Coordinator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

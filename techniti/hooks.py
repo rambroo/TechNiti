@@ -88,6 +88,9 @@ doctype_js = {
 # before_install = "techniti.install.before_install"
 # after_install = "techniti.install.after_install"
 
+# Roles, the "Volunteer" Employment Type and the volunteer masters
+after_migrate = "techniti.volunteer.setup.after_migrate"
+
 # Uninstallation
 # ------------
 
@@ -174,6 +177,7 @@ scheduler_events = {
 		"techniti.api.update_website_expired_subscriptions",
 		"techniti.api.update_website_donor_categories",
 		"techniti.api.update_website_donor_status",
+		"techniti.volunteer.hours.sync_all_sessions",
 	],
 	# WhatsApp queue and reminders moved to the techniti_connect app
 }
