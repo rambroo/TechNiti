@@ -64,7 +64,20 @@ class Volunteer(Document):
 				self.set(fieldname, file.file_url)
 
 	def create_employee(self):
-		"""Link the volunteer's existing Employee, or create one with a login the same way as for staff."""
+		"""Link the volunteer's existing Employee, or create one with a login the same way as for staff.
+
+		Runs as the system user: the coordinator who marks a volunteer Active need not be allowed to
+		create employees, users or user permissions.
+		"""
+		caller = frappe.session.user
+		frappe.set_user("Administrator")
+		try:
+			self._create_employee()
+		finally:
+			frappe.set_user(caller)
+		frappe.msgprint(_("Employee {0} and login {1} are ready.").format(self.employee, self.user_id), alert=True)
+
+	def _create_employee(self):
 		existing = frappe.db.get_value("Employee", {"user_id": self.email}) or frappe.db.get_value(
 			"Employee", {"personal_email": self.email}
 		)
@@ -105,14 +118,27 @@ class Volunteer(Document):
 				employee.user_id = user
 				employee.save(ignore_permissions=True)
 			else:
-				from erpnext.setup.doctype.employee.employee import create_user
-
-				create_user(employee.name, email=self.email)
-				employee.reload()
+				# The coordinator who marks a volunteer Active need not be allowed to create users.
+				user = frappe.get_doc(
+					{
+						"doctype": "User",
+						"email": self.email,
+						"first_name": self.first_name,
+						"middle_name": self.middle_name,
+						"last_name": self.last_name,
+						"gender": self.gender,
+						"birth_date": self.date_of_birth,
+						"phone": self.mobile,
+						"enabled": 1,
+					}
+				).insert(ignore_permissions=True)
+				employee.user_id = user.name
+				employee.save(ignore_permissions=True)
 
 		if employee.employment_type != "Volunteer":
 			employee.db_set("employment_type", "Volunteer")
-		frappe.get_doc("User", employee.user_id).add_roles("Volunteer")
+		user = frappe.get_doc("User", employee.user_id)
+		user.flags.ignore_permissions = True
+		user.add_roles("Volunteer")
 
 		self.db_set({"employee": employee.name, "user_id": employee.user_id})
-		frappe.msgprint(_("Employee {0} and login {1} are ready.").format(employee.name, employee.user_id), alert=True)

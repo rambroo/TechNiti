@@ -15,6 +15,7 @@ from frappe.desk.form.assign_to import add as assign_to, close_all_assignments
 from frappe.utils import flt, get_datetime, get_last_day, getdate, now_datetime, nowdate, time_diff_in_hours
 
 APPROVER_ROLES = ("Volunteer Coordinator", "CEO")
+MIN_SESSION_HOURS = 5 / 60
 
 
 def sync_sessions(volunteer):
@@ -54,7 +55,9 @@ def sync_sessions(volunteer):
 			open_in = p
 		elif p.log_type == "OUT" and open_in and getdate(open_in.time) == getdate(p.time):
 			ref = f"{open_in.name}|{p.name}"
-			if not frappe.db.exists("Volunteer Activity Log", {"external_reference": ref}):
+			# A punch out straight after punching in (a mistake) is not a session.
+			too_short = time_diff_in_hours(p.time, open_in.time) < MIN_SESSION_HOURS
+			if not too_short and not frappe.db.exists("Volunteer Activity Log", {"external_reference": ref}):
 				frappe.get_doc(
 					{
 						"doctype": "Volunteer Activity Log",
