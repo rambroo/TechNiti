@@ -31,6 +31,7 @@
   "address",
   "profession",
   "organisation",
+  "motivation",
   "column_break_profile",
   "skills",
   "availability",
@@ -87,7 +88,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Registered\nActive\nOn Hold\nInactive\nGraduated\nDiscontinued"
+   "options": "Enquiry\nRegistered\nActive\nOn Hold\nInactive\nGraduated\nDiscontinued"
   },
   {
    "description": "Why the status is changing. Saved in the status history.",
@@ -221,6 +222,11 @@
    "fieldname": "organisation",
    "fieldtype": "Data",
    "label": "Organisation"
+  },
+  {
+   "fieldname": "motivation",
+   "fieldtype": "Small Text",
+   "label": "Motivation to Volunteer"
   },
   {
    "fieldname": "column_break_profile",
