@@ -41,6 +41,8 @@
   "column_break_volunteering",
   "joining_date",
   "induction_date",
+  "graduation_date",
+  "enquiry",
   "hours_section",
   "total_hours",
   "pending_hours",
@@ -88,7 +90,7 @@
    "in_list_view": 1,
    "in_standard_filter": 1,
    "label": "Status",
-   "options": "Enquiry\nRegistered\nActive\nOn Hold\nInactive\nGraduated\nDiscontinued"
+   "options": "Registered\nActive\nOn Hold\nInactive\nGraduated\nDiscontinued"
   },
   {
    "description": "Why the status is changing. Saved in the status history.",
@@ -402,13 +404,26 @@
    "label": "Status History",
    "options": "Volunteer Status Log",
    "read_only": 1
+  },
+  {
+   "fieldname": "graduation_date",
+   "fieldtype": "Date",
+   "label": "Graduation Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "enquiry",
+   "fieldtype": "Link",
+   "label": "Enquiry",
+   "options": "Volunteer Enquiry",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "image_field": "photo",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-22 05:27:48.418565",
+ "modified": "2026-11-24 21:25:32.822452",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "Volunteer",

@@ -15,8 +15,8 @@ class VolunteerHoursClaim(Document):
 		self.approved_hours = flt(sum(flt(row.hours) for row in self.sessions if row.decision == "Approve"), 2)
 
 	def before_submit(self):
-		if not can_approve():
-			frappe.throw(_("Only a Volunteer Coordinator or the CEO can approve hours."))
+		if not can_approve(claim=self):
+			frappe.throw(_("These hours go to {0} for approval.").format(self.approver or _("the volunteer coordinator")))
 		if frappe.session.user == frappe.db.get_value("Volunteer", self.volunteer, "user_id"):
 			frappe.throw(_("You cannot approve your own hours."))
 		for row in self.sessions:

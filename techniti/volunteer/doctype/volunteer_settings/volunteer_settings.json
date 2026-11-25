@@ -12,7 +12,23 @@
   "column_break_1",
   "company",
   "employment_type",
-  "raise_claims_at_month_end"
+  "raise_claims_at_month_end",
+  "follow_up_section",
+  "max_follow_ups",
+  "first_follow_up_after_days",
+  "follow_up_gap_days",
+  "column_break_fu",
+  "follow_up_weekdays",
+  "induction_weekday",
+  "feedback_section",
+  "issue_below_stars",
+  "column_break_fb",
+  "feedback_project",
+  "issue_assign_to",
+  "graduation_section",
+  "lor_signatory",
+  "column_break_gr",
+  "lor_signatory_designation"
  ],
  "fields": [
   {
@@ -59,13 +75,103 @@
    "fieldname": "raise_claims_at_month_end",
    "fieldtype": "Check",
    "label": "Raise Claims At Month End"
+  },
+  {
+   "fieldname": "follow_up_section",
+   "fieldtype": "Section Break",
+   "label": "Enquiry follow-ups"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_follow_ups",
+   "fieldtype": "Int",
+   "label": "Follow-up calls per enquiry"
+  },
+  {
+   "default": "2",
+   "fieldname": "first_follow_up_after_days",
+   "fieldtype": "Int",
+   "label": "First follow-up after (days)"
+  },
+  {
+   "default": "5",
+   "fieldname": "follow_up_gap_days",
+   "fieldtype": "Int",
+   "label": "Days between follow-ups"
+  },
+  {
+   "fieldname": "column_break_fu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Friday, Saturday",
+   "description": "Days the follow-up tasks appear on the dashboard, comma separated.",
+   "fieldname": "follow_up_weekdays",
+   "fieldtype": "Data",
+   "label": "Follow-up days"
+  },
+  {
+   "default": "Sunday",
+   "fieldname": "induction_weekday",
+   "fieldtype": "Select",
+   "label": "Induction day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "fieldname": "feedback_section",
+   "fieldtype": "Section Break",
+   "label": "Session feedback"
+  },
+  {
+   "default": "3",
+   "fieldname": "issue_below_stars",
+   "fieldtype": "Int",
+   "label": "Raise an issue at or below (stars)"
+  },
+  {
+   "fieldname": "column_break_fb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "feedback_project",
+   "fieldtype": "Link",
+   "label": "Issues go to project",
+   "options": "Project"
+  },
+  {
+   "description": "Leave empty for everyone with the Volunteer Coordinator role.",
+   "fieldname": "issue_assign_to",
+   "fieldtype": "Link",
+   "label": "Assign issue tasks to",
+   "options": "User"
+  },
+  {
+   "fieldname": "graduation_section",
+   "fieldtype": "Section Break",
+   "label": "Graduation letter"
+  },
+  {
+   "default": "Shraddha Khodidas Mehta",
+   "fieldname": "lor_signatory",
+   "fieldtype": "Data",
+   "label": "Signed by"
+  },
+  {
+   "fieldname": "column_break_gr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CEO",
+   "fieldname": "lor_signatory_designation",
+   "fieldtype": "Data",
+   "label": "Designation"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2026-11-22 05:27:35.749426",
+ "modified": "2026-11-24 21:25:34.251515",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "Volunteer Settings",

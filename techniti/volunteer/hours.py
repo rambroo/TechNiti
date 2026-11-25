@@ -6,7 +6,8 @@
 A session is one IN punch followed by an OUT punch on the same day (Employee Checkin,
 from the attendance app). Each becomes a Volunteer Activity Log in status Pending. The
 volunteer (or the month-end job) puts the waiting sessions into an Hours Claim; the
-coordinator or the CEO approves or rejects each one. Only approved logs count.
+approver for the session's activity type (Food drive, teaching...) approves or rejects each one,
+so one request can become several claims. Only approved logs count.
 """
 
 import frappe
@@ -14,13 +15,17 @@ from frappe import _
 from frappe.desk.form.assign_to import add as assign_to, close_all_assignments
 from frappe.utils import flt, get_datetime, get_last_day, getdate, now_datetime, nowdate, time_diff_in_hours
 
+from techniti.volunteer.utils import coordinator_users, make_todo
+
 APPROVER_ROLES = ("Volunteer Coordinator", "CEO")
 MIN_SESSION_HOURS = 5 / 60
 
 
 def sync_sessions(volunteer):
 	"""Turn this volunteer's unprocessed IN/OUT punches into Pending Activity Logs. Returns how many were made."""
-	employee, start = frappe.db.get_value("Volunteer", volunteer, ["employee", "joining_date"])
+	employee, start, usual_type = frappe.db.get_value(
+		"Volunteer", volunteer, ["employee", "joining_date", "volunteering_type"]
+	)
 	if not employee:
 		return 0
 
@@ -58,7 +63,9 @@ def sync_sessions(volunteer):
 			# A punch out straight after punching in (a mistake) is not a session.
 			too_short = time_diff_in_hours(p.time, open_in.time) < MIN_SESSION_HOURS
 			if not too_short and not frappe.db.exists("Volunteer Activity Log", {"external_reference": ref}):
-				frappe.get_doc(
+				# What the volunteer did comes from the feedback they gave at punch out.
+				feedback = session_feedback(volunteer, p.time)
+				log = frappe.get_doc(
 					{
 						"doctype": "Volunteer Activity Log",
 						"volunteer": volunteer,
@@ -67,8 +74,12 @@ def sync_sessions(volunteer):
 						"in_time": open_in.time,
 						"out_time": p.time,
 						"external_reference": ref,
+						"activity_type": (feedback and feedback.activity_type) or usual_type,
+						"activities_performed": feedback and feedback.remarks,
 					}
 				).insert(ignore_permissions=True)
+				if feedback:
+					frappe.db.set_value("Volunteer Session Feedback", feedback.name, "activity_log", log.name)
 				made += 1
 			open_in = None
 		else:
@@ -93,25 +104,54 @@ def sync_all_sessions():
 			create_claim(volunteer, raised_by="Month End", sync=False)
 
 
+def session_feedback(volunteer, out_time):
+	"""The feedback given at this punch out (sent within a few minutes of it), if any."""
+	out_time = get_datetime(out_time)
+	for fb in frappe.get_all(
+		"Volunteer Session Feedback",
+		filters={"volunteer": volunteer, "date": getdate(out_time), "activity_log": ("is", "not set")},
+		fields=["name", "activity_type", "remarks", "punch_out_time"],
+	):
+		if fb.punch_out_time and abs((get_datetime(fb.punch_out_time) - out_time).total_seconds()) <= 600:
+			return fb
+
+
+def approver_for(activity_type):
+	return activity_type and frappe.db.get_value("Volunteer Activity Type", activity_type, "approver")
+
+
 def create_claim(volunteer, raised_by="Coordinator", sync=True):
-	"""Put every Pending session of the volunteer into one new Hours Claim and assign it to the approvers."""
+	"""Put the volunteer's Pending sessions into Hours Claims, one per approver, and assign each claim.
+
+	Returns the claims made."""
 	if sync:
 		sync_sessions(volunteer)
 
 	logs = frappe.get_all(
 		"Volunteer Activity Log",
 		filters={"volunteer": volunteer, "status": "Pending"},
-		fields=["name", "date", "source", "in_time", "out_time", "hours", "activities_performed"],
+		fields=["name", "date", "source", "in_time", "out_time", "hours", "activities_performed", "activity_type"],
 		order_by="date asc, in_time asc",
 	)
 	if not logs:
 		frappe.throw(_("There are no sessions waiting for approval."))
 
+	usual_type = frappe.db.get_value("Volunteer", volunteer, "volunteering_type")
+	groups = {}
+	for log in logs:
+		log.activity_type = log.activity_type or usual_type
+		groups.setdefault(approver_for(log.activity_type), []).append(log)
+
+	return [make_claim(volunteer, raised_by, approver, group) for approver, group in groups.items()]
+
+
+def make_claim(volunteer, raised_by, approver, logs):
 	claim = frappe.get_doc(
 		{
 			"doctype": "Volunteer Hours Claim",
 			"volunteer": volunteer,
 			"raised_by": raised_by,
+			"approver": approver,
 			"from_date": logs[0].date,
 			"to_date": logs[-1].date,
 			"sessions": [
@@ -119,6 +159,7 @@ def create_claim(volunteer, raised_by="Coordinator", sync=True):
 					"activity_log": log.name,
 					"date": log.date,
 					"source": log.source,
+					"activity_type": log.activity_type,
 					"in_time": log.in_time,
 					"out_time": log.out_time,
 					"hours": log.hours,
@@ -132,7 +173,7 @@ def create_claim(volunteer, raised_by="Coordinator", sync=True):
 	for log in logs:
 		frappe.db.set_value("Volunteer Activity Log", log.name, {"status": "Claimed", "hours_claim": claim.name})
 
-	approvers = get_approvers(volunteer)
+	approvers = [approver] if approver else get_approvers(volunteer)
 	if approvers:
 		assign_to(
 			{
@@ -160,9 +201,18 @@ def get_approvers(volunteer):
 	)
 
 
-def can_approve(user=None):
+def can_approve(user=None, claim=None):
+	"""Without a claim: may this user approve anything (shows the app's Approvals tab)?
+	With a claim: its named approver may; a claim with no named approver goes to the coordinators and the CEO."""
 	user = user or frappe.session.user
-	return user == "Administrator" or bool(set(APPROVER_ROLES) & set(frappe.get_roles(user)))
+	roles = set(frappe.get_roles(user))
+	if user == "Administrator" or "System Manager" in roles:
+		return True
+	if claim is None:
+		return bool(set(APPROVER_ROLES) & roles) or bool(frappe.db.exists("Volunteer Activity Type", {"approver": user}))
+	if claim.approver:
+		return claim.approver == user
+	return bool(set(APPROVER_ROLES) & roles)
 
 
 def apply_claim(claim):
@@ -212,6 +262,7 @@ def update_volunteer_hours(volunteer):
 		{"total_hours": flt(approved, 2), "pending_hours": flt(pending, 2), "last_activity_date": last_date},
 	)
 	add_due_milestones(volunteer, approved)
+	flag_graduation(volunteer, approved)
 
 
 def add_due_milestones(volunteer, approved_hours):
@@ -229,6 +280,31 @@ def add_due_milestones(volunteer, approved_hours):
 		doc.append("milestones", {"milestone": m.name, "hours": m.hours, "status": "Due", "due_on": nowdate()})
 	doc.flags.ignore_permissions = True
 	doc.save()
+
+	users = milestone_owners(doc)
+	for m in new:
+		make_todo(users, "Volunteer", volunteer, _("Milestone reward due: {0} for {1} ({2} hours).").format(m.name, doc.full_name, m.hours))
+
+
+def milestone_owners(doc):
+	user = doc.coordinator and frappe.db.get_value("Employee", doc.coordinator, "user_id")
+	return [user] if user else coordinator_users()
+
+
+def flag_graduation(volunteer, approved_hours):
+	"""Approved hours reached the graduation mark: the coordinator does the graduation check."""
+	needed = flt(frappe.db.get_single_value("Volunteer Settings", "graduation_hours")) or 60
+	doc = frappe.get_cached_doc("Volunteer", volunteer)
+	if approved_hours < needed or doc.status != "Active":
+		return
+	if frappe.db.exists("ToDo", {"reference_type": "Volunteer", "reference_name": volunteer, "description": ("like", "Graduation check%")}):
+		return
+	make_todo(
+		milestone_owners(doc),
+		"Volunteer",
+		volunteer,
+		_("Graduation check: {0} has {1} approved hours. Open the volunteer and click Graduate.").format(doc.full_name, approved_hours),
+	)
 
 
 def session_hours(in_time, out_time):

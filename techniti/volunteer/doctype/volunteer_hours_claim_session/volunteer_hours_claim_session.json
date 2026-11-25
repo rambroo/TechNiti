@@ -9,6 +9,7 @@
   "activity_log",
   "date",
   "source",
+  "activity_type",
   "in_time",
   "out_time",
   "hours",
@@ -77,13 +78,22 @@
    "fieldtype": "Data",
    "in_list_view": 1,
    "label": "Remark"
+  },
+  {
+   "columns": 2,
+   "fieldname": "activity_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Activity Type",
+   "options": "Volunteer Activity Type",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "istable": 1,
  "links": [],
- "modified": "2026-11-22 05:27:50.790889",
+ "modified": "2026-11-24 21:25:31.526310",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "Volunteer Hours Claim Session",

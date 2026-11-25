@@ -3,12 +3,15 @@
 
 """Records the volunteer module needs on every site. Runs after each migrate and only adds what is missing."""
 
+import json
+
 import frappe
 
 ROLES = {
 	"Volunteer Coordinator": 1,
 	"CEO": 1,
 	"Volunteer": 0,  # app only, no desk
+	"Volunteer Approver": 1,  # approves the hours routed to them, e.g. Food drive
 }
 
 # From the reward columns of the staff tracker.
@@ -70,3 +73,105 @@ def after_migrate():
 			frappe.get_doc({"doctype": "Volunteer Location", "location_name": name, "location_type": kind}).insert(
 				ignore_permissions=True
 			)
+
+	setup_settings()
+	setup_print_formats()
+	setup_dashboard()
+
+
+SETTINGS_DEFAULTS = {
+	"max_follow_ups": 3,
+	"first_follow_up_after_days": 2,
+	"follow_up_gap_days": 5,
+	"follow_up_weekdays": "Friday, Saturday",
+	"induction_weekday": "Sunday",
+	"issue_below_stars": 3,
+	"lor_signatory": "Shraddha Khodidas Mehta",
+	"lor_signatory_designation": "CEO",
+	"graduation_hours": 60,
+}
+
+NUMBER_CARDS = [
+	("Volunteer Follow-ups Due", "ToDo", [["ToDo", "reference_type", "=", "Volunteer Enquiry"], ["ToDo", "status", "=", "Open"]]),
+	("New Volunteer Enquiries", "Volunteer Enquiry", [["Volunteer Enquiry", "status", "=", "New"]]),
+	("Volunteer Hours Waiting", "Volunteer Hours Claim", [["Volunteer Hours Claim", "docstatus", "=", 0]]),
+	("Volunteer Rewards Due", "ToDo", [["ToDo", "reference_type", "=", "Volunteer"], ["ToDo", "status", "=", "Open"]]),
+	("Open Volunteer Issues", "Task", [["Task", "issue", "is", "set"], ["Task", "status", "not in", ["Completed", "Cancelled", "Template"]]]),
+]
+
+SHORTCUTS = [
+	("Enquiries", "Volunteer Enquiry"),
+	("Volunteers", "Volunteer"),
+	("Hours Claims", "Volunteer Hours Claim"),
+	("Session Feedback", "Volunteer Session Feedback"),
+	("My Tasks", "ToDo"),
+	("Milestone Journey", "Volunteer Milestone"),
+	("Activity Types and Approvers", "Volunteer Activity Type"),
+	("Volunteer Settings", "Volunteer Settings"),
+]
+
+
+def setup_settings():
+	settings = frappe.get_single("Volunteer Settings")
+	changed = False
+	for field, value in SETTINGS_DEFAULTS.items():
+		if not settings.get(field):
+			settings.set(field, value)
+			changed = True
+	if changed:
+		settings.flags.ignore_permissions = True
+		settings.save()
+
+
+def setup_print_formats():
+	from techniti.volunteer.print_formats import PRINT_FORMATS
+
+	for name, html in PRINT_FORMATS.items():
+		doc = frappe.get_doc("Print Format", name) if frappe.db.exists("Print Format", name) else frappe.new_doc("Print Format")
+		doc.update({"name": name, "doc_type": "Volunteer", "module": "Volunteer", "standard": "No", "custom_format": 1,
+					"print_format_type": "Jinja", "html": html})
+		doc.flags.ignore_permissions = True
+		doc.save() if not doc.is_new() else doc.insert()
+
+
+def setup_dashboard():
+	"""The coordinators' Volunteering workspace: counts of what needs doing today, then the lists."""
+	for label, doctype, filters in NUMBER_CARDS:
+		if not frappe.db.exists("Number Card", label):
+			frappe.get_doc(
+				{
+					"doctype": "Number Card",
+					"label": label,
+					"name": label,
+					"type": "Document Type",
+					"document_type": doctype,
+					"function": "Count",
+					"filters_json": json.dumps(filters),
+					"is_public": 1,
+					"show_percentage_stats": 0,
+				}
+			).insert(ignore_permissions=True)
+
+	if frappe.db.exists("Workspace", "Volunteering"):
+		return
+	content = [{"id": "h1", "type": "header", "data": {"text": "<span class=\"h4\"><b>Today</b></span>", "col": 12}}]
+	content += [{"id": f"n{i}", "type": "number_card", "data": {"number_card_name": label, "col": 4}}
+				for i, (label, _dt, _f) in enumerate(NUMBER_CARDS)]
+	content += [{"id": "h2", "type": "header", "data": {"text": "<span class=\"h4\"><b>Volunteering</b></span>", "col": 12}}]
+	content += [{"id": f"s{i}", "type": "shortcut", "data": {"shortcut_name": label, "col": 3}}
+				for i, (label, _dt) in enumerate(SHORTCUTS)]
+	frappe.get_doc(
+		{
+			"doctype": "Workspace",
+			"name": "Volunteering",
+			"label": "Volunteering",
+			"title": "Volunteering",
+			"public": 1,
+			"icon": "users",
+			"content": json.dumps(content),
+			"number_cards": [{"number_card_name": label, "label": label} for label, _dt, _f in NUMBER_CARDS],
+			"shortcuts": [{"label": label, "type": "DocType", "link_to": dt, "doc_view": "List" if dt != "Volunteer Settings" else ""}
+						  for label, dt in SHORTCUTS],
+			"roles": [{"role": r} for r in ("Volunteer Coordinator", "CEO", "System Manager", "Volunteer Approver")],
+		}
+	).insert(ignore_permissions=True)

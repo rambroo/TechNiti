@@ -4,12 +4,11 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import cint, nowdate, validate_email_address
+from frappe.utils import cint, flt, nowdate
+
+from techniti.volunteer.utils import CLOSED_ENQUIRY, check_email_free, clean_email, clean_mobile, close_todos
 
 PRIVATE_FIELDS = ("aadhaar_file", "pan_file")
-# Commonly mistyped mail domains; an enquiry with one of these is almost certainly a typo.
-EMAIL_TYPO_DOMAINS = ("gmial.com", "gamil.com", "gmai.com", "gmail.con", "gmail.co", "gnail.com", "yahooo.com", "yaho.com", "hotmial.com", "outlok.com")
-FAKE_MOBILES = ("1234567890", "9876543210", "0123456789")
 
 
 class Volunteer(Document):
@@ -22,8 +21,6 @@ class Volunteer(Document):
 		self.name = str(self.gr_number)
 
 	def before_insert(self):
-		if frappe.form_dict.get("web_form") == "volunteering-step-1":
-			self.status = "Enquiry"
 		if self.first_name and not self.last_name and " " in self.first_name.strip():
 			self.first_name, self.last_name = self.first_name.strip().rsplit(" ", 1)
 		self.email = (self.email or "").strip().lower()
@@ -33,6 +30,7 @@ class Volunteer(Document):
 		next_number = cint(frappe.db.get_single_value("Volunteer Settings", "next_gr_number"))
 		if self.gr_number >= next_number:
 			frappe.db.set_single_value("Volunteer Settings", "next_gr_number", self.gr_number + 1)
+		self.link_enquiry()
 
 	def validate(self):
 		self.clean_contact_details()
@@ -44,10 +42,7 @@ class Volunteer(Document):
 
 	def clean_contact_details(self):
 		if self.email and (self.is_new() or self.has_value_changed("email")):
-			self.email = self.email.strip().lower()
-			validate_email_address(self.email, throw=True)
-			if self.email.split("@")[-1] in EMAIL_TYPO_DOMAINS:
-				frappe.throw(_("Please check the email address. Did you mean {0}?").format(self.email.split("@")[0] + "@gmail.com"))
+			self.email = clean_email(self.email)
 		for fieldname in ("mobile", "alternate_mobile"):
 			if self.get(fieldname) and (self.is_new() or self.has_value_changed(fieldname)):
 				self.set(fieldname, clean_mobile(self.get(fieldname)))
@@ -56,15 +51,37 @@ class Volunteer(Document):
 		"""Stop a second profile, employee or login for the same person. Migration sets flags.ignore_duplicate_check."""
 		if self.flags.ignore_duplicate_check:
 			return
-		taken = _("This email is already registered with us. If you are already a volunteer or part of the team, sign in instead or ask the volunteer team for help.")
-		if frappe.db.exists("Volunteer", {"email": self.email}) or frappe.db.exists("User", {"email": self.email}) or frappe.db.exists("User", self.email):
-			frappe.throw(taken)
-		for field in ("user_id", "personal_email", "company_email", "prefered_email"):
-			if frappe.db.exists("Employee", {field: self.email}):
-				frappe.throw(taken)
-		if self.mobile and frappe.db.exists("Volunteer", {"mobile": self.mobile}):
+		check_email_free(self.email)
+		if self.mobile and frappe.db.exists("Volunteer", {"mobile": clean_mobile(self.mobile)}):
 			frappe.throw(_("This mobile number is already registered with us."))
 
+	def link_enquiry(self):
+		"""Registration closes the person's open enquiry, so its follow-up calls stop."""
+		enquiry = self.enquiry or frappe.db.get_value(
+			"Volunteer Enquiry", {"email": self.email, "status": ("not in", CLOSED_ENQUIRY)}
+		) or (self.mobile and frappe.db.get_value(
+			"Volunteer Enquiry", {"mobile": clean_mobile(self.mobile), "status": ("not in", CLOSED_ENQUIRY)}
+		))
+		if not enquiry:
+			return
+		frappe.db.set_value("Volunteer Enquiry", enquiry, {"status": "Registered", "volunteer": self.name, "next_follow_up": None})
+		close_todos("Volunteer Enquiry", enquiry)
+		if not self.enquiry:
+			self.db_set("enquiry", enquiry)
+
+	@frappe.whitelist()
+	def graduate(self):
+		"""Coordinator's graduation check passed: the volunteer becomes Graduated and the certificate and LOR can be printed."""
+		frappe.only_for(("Volunteer Coordinator", "CEO", "System Manager"))
+		needed = flt(frappe.db.get_single_value("Volunteer Settings", "graduation_hours")) or 60
+		if flt(self.total_hours) < needed:
+			frappe.throw(_("{0} has {1} approved hours; graduation needs {2}.").format(self.full_name, self.total_hours, needed))
+		self.status = "Graduated"
+		self.status_reason = _("Completed {0} approved hours").format(self.total_hours)
+		self.graduation_date = nowdate()
+		self.save()
+		close_todos("Volunteer", self.name, like="Graduation check%")
+		return self.status
 	def on_update(self):
 		if self.status == "Active" and not self.employee:
 			self.create_employee()
@@ -178,14 +195,3 @@ class Volunteer(Document):
 
 		self.db_set({"employee": employee.name, "user_id": employee.user_id})
 
-
-def clean_mobile(number):
-	"""Return the 10-digit Indian mobile number, or stop with a clear message."""
-	digits = "".join(ch for ch in str(number) if ch.isdigit())
-	if len(digits) == 12 and digits.startswith("91"):
-		digits = digits[2:]
-	elif len(digits) == 11 and digits.startswith("0"):
-		digits = digits[1:]
-	if len(digits) != 10 or digits[0] not in "6789" or len(set(digits)) == 1 or digits in FAKE_MOBILES:
-		frappe.throw(_("Enter a valid 10-digit mobile number, for example 9876501234."))
-	return digits

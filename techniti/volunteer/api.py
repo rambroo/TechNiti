@@ -4,8 +4,8 @@
 """Endpoints for the attendance app.
 
 A volunteer only ever gets their own record: every call looks the volunteer up from the
-signed-in user, never from an argument. Approval calls need the Volunteer Coordinator or
-CEO role.
+signed-in user, never from an argument. An approver only sees and decides the claims routed
+to them (by activity type), or every unrouted claim if they are a coordinator or the CEO.
 """
 
 import json
@@ -14,6 +14,7 @@ import frappe
 from frappe import _
 from frappe.utils import cint, flt, get_datetime, getdate
 
+from techniti.volunteer.feedback import record_feedback
 from techniti.volunteer.hours import can_approve, create_claim, sync_sessions
 
 LOG_FIELDS = [
@@ -35,7 +36,18 @@ def _require_volunteer():
 
 def _require_approver():
 	if not can_approve():
-		frappe.throw(_("Only a Volunteer Coordinator or the CEO can do this."), frappe.PermissionError)
+		frappe.throw(_("Only an hours approver can do this."), frappe.PermissionError)
+
+
+def _my_pending_claims():
+	claims = frappe.get_all(
+		"Volunteer Hours Claim",
+		filters={"docstatus": 0},
+		fields=["name", "volunteer", "volunteer_name", "from_date", "to_date", "total_hours", "raised_by",
+				"approver", "creation"],
+		order_by="creation asc",
+	)
+	return [c for c in claims if can_approve(claim=c)]
 
 
 @frappe.whitelist()
@@ -46,7 +58,8 @@ def get_app_context():
 	return {
 		"volunteer": _summary(volunteer) if volunteer else None,
 		"can_approve": approver,
-		"pending_approvals": frappe.db.count("Volunteer Hours Claim", {"docstatus": 0}) if approver else 0,
+		"pending_approvals": len(_my_pending_claims()) if approver else 0,
+		"feedback_issue_below": cint(frappe.db.get_single_value("Volunteer Settings", "issue_below_stars")) or 3,
 	}
 
 
@@ -99,8 +112,12 @@ def get_my_sessions(status=None, limit=50):
 def request_approval():
 	"""Volunteer taps Request approval: all waiting sessions go into one Hours Claim."""
 	volunteer = _require_volunteer()
-	claim = create_claim(volunteer, raised_by="Volunteer")
-	return {"name": claim.name, "total_hours": claim.total_hours, "sessions": len(claim.sessions)}
+	claims = create_claim(volunteer, raised_by="Volunteer")
+	return {
+		"name": ", ".join(c.name for c in claims),
+		"total_hours": flt(sum(c.total_hours for c in claims), 2),
+		"sessions": sum(len(c.sessions) for c in claims),
+	}
 
 
 @frappe.whitelist()
@@ -151,18 +168,13 @@ def get_log_options():
 @frappe.whitelist()
 def get_pending_claims():
 	_require_approver()
-	return frappe.get_all(
-		"Volunteer Hours Claim",
-		filters={"docstatus": 0},
-		fields=["name", "volunteer", "volunteer_name", "from_date", "to_date", "total_hours", "raised_by", "creation"],
-		order_by="creation asc",
-	)
+	return _my_pending_claims()
 
 
 @frappe.whitelist()
 def get_claim(name):
 	claim = frappe.get_doc("Volunteer Hours Claim", name)
-	if not can_approve() and claim.volunteer != _my_volunteer():
+	if not can_approve(claim=claim) and claim.volunteer != _my_volunteer():
 		frappe.throw(_("Not permitted"), frappe.PermissionError)
 	return {
 		"name": claim.name,
@@ -173,7 +185,7 @@ def get_claim(name):
 		"total_hours": claim.total_hours,
 		"approved_hours": claim.approved_hours,
 		"sessions": [
-			{k: row.get(k) for k in ("name", "activity_log", "date", "source", "in_time", "out_time", "hours",
+			{k: row.get(k) for k in ("name", "activity_log", "date", "source", "activity_type", "in_time", "out_time", "hours",
 									 "activities_performed", "decision", "remark")}
 			for row in claim.sessions
 		],
@@ -184,8 +196,10 @@ def get_claim(name):
 def decide_claim(name, decisions=None):
 	"""Approve the claim. `decisions` = [{"row": <session row name>, "decision": "Reject", "remark": "..."}];
 	rows left out are approved."""
-	_require_approver()
 	claim = frappe.get_doc("Volunteer Hours Claim", name)
+	if not can_approve(claim=claim):
+		frappe.throw(_("These hours go to {0} for approval.").format(claim.approver or _("the volunteer coordinator")),
+					 frappe.PermissionError)
 	if claim.docstatus != 0:
 		frappe.throw(_("This claim has already been decided."))
 
@@ -198,3 +212,10 @@ def decide_claim(name, decisions=None):
 	claim.flags.ignore_permissions = True
 	claim.submit()
 	return {"name": claim.name, "status": claim.status, "approved_hours": claim.approved_hours}
+
+
+@frappe.whitelist(methods=["POST"])
+def submit_session_feedback(rating, activity_type=None, remarks=None, problem=None, punch_time=None):
+	"""The volunteer's rating of the session they just punched out of. A low rating raises an issue."""
+	volunteer = _require_volunteer()
+	return record_feedback(volunteer, cint(rating), activity_type, remarks, problem, punch_time)
