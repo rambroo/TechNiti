@@ -6,7 +6,14 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint, flt, nowdate
 
-from techniti.volunteer.utils import CLOSED_ENQUIRY, check_email_free, clean_email, clean_mobile, close_todos
+from techniti.volunteer.utils import (
+	CLOSED_ENQUIRY,
+	check_email_free,
+	clean_email,
+	clean_mobile,
+	close_todos,
+	full_access_roles,
+)
 
 PRIVATE_FIELDS = ("aadhaar_file", "pan_file")
 
@@ -72,7 +79,7 @@ class Volunteer(Document):
 	@frappe.whitelist()
 	def graduate(self):
 		"""Coordinator's graduation check passed: the volunteer becomes Graduated and the certificate and LOR can be printed."""
-		frappe.only_for(("Volunteer Coordinator", "CEO", "System Manager"))
+		frappe.only_for(tuple(full_access_roles()))
 		needed = flt(frappe.db.get_single_value("Volunteer Settings", "graduation_hours")) or 60
 		if flt(self.total_hours) < needed:
 			frappe.throw(_("{0} has {1} approved hours; graduation needs {2}.").format(self.full_name, self.total_hours, needed))

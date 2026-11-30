@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt
 
 from techniti.volunteer.hours import apply_claim, can_approve, reopen_claim
+from techniti.volunteer.utils import coordinator_role
 
 
 class VolunteerHoursClaim(Document):
@@ -16,7 +17,7 @@ class VolunteerHoursClaim(Document):
 
 	def before_submit(self):
 		if not can_approve(claim=self):
-			frappe.throw(_("These hours go to {0} for approval.").format(self.approver or _("the volunteer coordinator")))
+			frappe.throw(_("These hours go to the {0} role for approval.").format(self.approver_role or coordinator_role()))
 		if frappe.session.user == frappe.db.get_value("Volunteer", self.volunteer, "user_id"):
 			frappe.throw(_("You cannot approve your own hours."))
 		for row in self.sessions:

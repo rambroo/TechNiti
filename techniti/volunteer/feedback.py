@@ -12,7 +12,7 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, cint, get_datetime, getdate, now_datetime, nowdate
 
-from techniti.volunteer.utils import coordinator_users
+from techniti.volunteer.utils import coordinator_users, role_users
 
 PROJECT_NAME = "Volunteering 1:1"
 
@@ -89,12 +89,11 @@ def raise_issue(fb, stars, v):
 		}
 	).insert(ignore_permissions=True)
 
-	owner = frappe.db.get_single_value("Volunteer Settings", "issue_assign_to")
 	frappe.desk.form.assign_to.add(
 		{
 			"doctype": "Task",
 			"name": task.name,
-			"assign_to": [owner] if owner else coordinator_users(),
+			"assign_to": role_users(frappe.db.get_single_value("Volunteer Settings", "issue_role")) or coordinator_users(),
 			"description": subject,
 		},
 		ignore_permissions=True,

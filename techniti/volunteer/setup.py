@@ -11,8 +11,16 @@ ROLES = {
 	"Volunteer Coordinator": 1,
 	"CEO": 1,
 	"Volunteer": 0,  # app only, no desk
-	"Volunteer Approver": 1,  # approves the hours routed to them, e.g. Food drive
+	"Food Drive Approver": 1,  # approves Food drive hours (Volunteer Settings > Approval roles)
+	"Education Approver": 1,  # approves teaching and lecture hours
 }
+
+# Volunteer Settings > Approval roles on a new site; activity types not listed go to the coordinator role.
+APPROVAL_ROLES = [
+	("Food drive", "Food Drive Approver"),
+	("One-to-one teaching", "Education Approver"),
+	("Group lecture", "Education Approver"),
+]
 
 # From the reward columns of the staff tracker.
 MILESTONES = [
@@ -89,6 +97,8 @@ SETTINGS_DEFAULTS = {
 	"lor_signatory": "Shraddha Khodidas Mehta",
 	"lor_signatory_designation": "CEO",
 	"graduation_hours": 60,
+	"coordinator_role": "Volunteer Coordinator",
+	"issue_role": "Volunteer Coordinator",
 }
 
 NUMBER_CARDS = [
@@ -106,7 +116,7 @@ SHORTCUTS = [
 	("Session Feedback", "Volunteer Session Feedback"),
 	("My Tasks", "ToDo"),
 	("Milestone Journey", "Volunteer Milestone"),
-	("Activity Types and Approvers", "Volunteer Activity Type"),
+	("Activity Types", "Volunteer Activity Type"),
 	("Volunteer Settings", "Volunteer Settings"),
 ]
 
@@ -118,6 +128,11 @@ def setup_settings():
 		if not settings.get(field):
 			settings.set(field, value)
 			changed = True
+	if not settings.approval_roles:
+		for activity_type, role in APPROVAL_ROLES:
+			if frappe.db.exists("Volunteer Activity Type", activity_type):
+				settings.append("approval_roles", {"activity_type": activity_type, "approver_role": role})
+				changed = True
 	if changed:
 		settings.flags.ignore_permissions = True
 		settings.save()
@@ -172,6 +187,6 @@ def setup_dashboard():
 			"number_cards": [{"number_card_name": label, "label": label} for label, _dt, _f in NUMBER_CARDS],
 			"shortcuts": [{"label": label, "type": "DocType", "link_to": dt, "doc_view": "List" if dt != "Volunteer Settings" else ""}
 						  for label, dt in SHORTCUTS],
-			"roles": [{"role": r} for r in ("Volunteer Coordinator", "CEO", "System Manager", "Volunteer Approver")],
+			"roles": [{"role": r} for r in ("Volunteer Coordinator", "CEO", "System Manager")],
 		}
 	).insert(ignore_permissions=True)

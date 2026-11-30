@@ -43,13 +43,30 @@ def check_email_free(email):
 			frappe.throw(taken)
 
 
-def coordinator_users():
-	return frappe.get_all(
+def coordinator_role():
+	return frappe.db.get_single_value("Volunteer Settings", "coordinator_role") or "Volunteer Coordinator"
+
+
+def full_access_roles():
+	"""Roles that see every volunteer record and can graduate: the coordinator role (Volunteer Settings), CEO, System Manager."""
+	return {coordinator_role(), "CEO", "System Manager"}
+
+
+def role_users(role):
+	"""Enabled users who have the role."""
+	if not role:
+		return []
+	users = frappe.get_all(
 		"Has Role",
-		filters={"role": "Volunteer Coordinator", "parenttype": "User", "parent": ("not in", ("Administrator", "Guest"))},
+		filters={"role": role, "parenttype": "User", "parent": ("not in", ("Administrator", "Guest"))},
 		pluck="parent",
 		distinct=True,
 	)
+	return frappe.get_all("User", filters={"name": ("in", users), "enabled": 1}, pluck="name") if users else []
+
+
+def coordinator_users():
+	return role_users(coordinator_role())
 
 
 def make_todo(users, doctype, name, description, date=None):

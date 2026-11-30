@@ -16,6 +16,7 @@ from frappe.utils import cint, flt, get_datetime, getdate
 
 from techniti.volunteer.feedback import record_feedback
 from techniti.volunteer.hours import can_approve, create_claim, sync_sessions
+from techniti.volunteer.utils import coordinator_role
 
 LOG_FIELDS = [
 	"name", "date", "source", "in_time", "out_time", "hours", "status",
@@ -44,7 +45,7 @@ def _my_pending_claims():
 		"Volunteer Hours Claim",
 		filters={"docstatus": 0},
 		fields=["name", "volunteer", "volunteer_name", "from_date", "to_date", "total_hours", "raised_by",
-				"approver", "creation"],
+				"approver_role", "creation"],
 		order_by="creation asc",
 	)
 	return [c for c in claims if can_approve(claim=c)]
@@ -198,7 +199,7 @@ def decide_claim(name, decisions=None):
 	rows left out are approved."""
 	claim = frappe.get_doc("Volunteer Hours Claim", name)
 	if not can_approve(claim=claim):
-		frappe.throw(_("These hours go to {0} for approval.").format(claim.approver or _("the volunteer coordinator")),
+		frappe.throw(_("These hours go to the {0} role for approval.").format(claim.approver_role or coordinator_role()),
 					 frappe.PermissionError)
 	if claim.docstatus != 0:
 		frappe.throw(_("This claim has already been decided."))

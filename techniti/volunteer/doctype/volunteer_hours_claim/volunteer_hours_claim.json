@@ -10,7 +10,7 @@
   "volunteer",
   "volunteer_name",
   "coordinator",
-  "approver",
+  "approver_role",
   "column_break_1",
   "from_date",
   "to_date",
@@ -137,12 +137,12 @@
    "read_only": 1
   },
   {
-   "fieldname": "approver",
+   "fieldname": "approver_role",
    "fieldtype": "Link",
    "in_list_view": 1,
    "in_standard_filter": 1,
-   "label": "Approver",
-   "options": "User",
+   "label": "Approver role",
+   "options": "Role",
    "read_only": 1
   }
  ],
@@ -150,7 +150,7 @@
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2026-11-24 21:25:30.257538",
+ "modified": "2026-11-30 18:00:00.000000",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "Volunteer Hours Claim",
@@ -196,19 +196,6 @@
    "read": 1,
    "report": 1,
    "role": "CEO",
-   "share": 1,
-   "submit": 1,
-   "write": 1
-  },
-  {
-   "create": 1,
-   "delete": 1,
-   "email": 1,
-   "export": 1,
-   "print": 1,
-   "read": 1,
-   "report": 1,
-   "role": "Volunteer Approver",
    "share": 1,
    "submit": 1,
    "write": 1

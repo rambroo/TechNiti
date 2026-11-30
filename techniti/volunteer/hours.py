@@ -6,7 +6,7 @@
 A session is one IN punch followed by an OUT punch on the same day (Employee Checkin,
 from the attendance app). Each becomes a Volunteer Activity Log in status Pending. The
 volunteer (or the month-end job) puts the waiting sessions into an Hours Claim; the
-approver for the session's activity type (Food drive, teaching...) approves or rejects each one,
+role set for the session's activity type in Volunteer Settings approves or rejects each one,
 so one request can become several claims. Only approved logs count.
 """
 
@@ -15,9 +15,8 @@ from frappe import _
 from frappe.desk.form.assign_to import add as assign_to, close_all_assignments
 from frappe.utils import flt, get_datetime, get_last_day, getdate, now_datetime, nowdate, time_diff_in_hours
 
-from techniti.volunteer.utils import coordinator_users, make_todo
+from techniti.volunteer.utils import coordinator_users, full_access_roles, make_todo, role_users
 
-APPROVER_ROLES = ("Volunteer Coordinator", "CEO")
 MIN_SESSION_HOURS = 5 / 60
 
 
@@ -116,12 +115,19 @@ def session_feedback(volunteer, out_time):
 			return fb
 
 
-def approver_for(activity_type):
-	return activity_type and frappe.db.get_value("Volunteer Activity Type", activity_type, "approver")
+def approver_role_for(activity_type):
+	"""The role that approves this activity type (Volunteer Settings > Approval roles); None means the coordinators."""
+	return activity_type and frappe.db.get_value(
+		"Volunteer Approval Role", {"parent": "Volunteer Settings", "activity_type": activity_type}, "approver_role"
+	)
+
+
+def approver_roles():
+	return set(frappe.get_all("Volunteer Approval Role", filters={"parent": "Volunteer Settings"}, pluck="approver_role"))
 
 
 def create_claim(volunteer, raised_by="Coordinator", sync=True):
-	"""Put the volunteer's Pending sessions into Hours Claims, one per approver, and assign each claim.
+	"""Put the volunteer's Pending sessions into Hours Claims, one per approver role, and assign each claim.
 
 	Returns the claims made."""
 	if sync:
@@ -140,18 +146,18 @@ def create_claim(volunteer, raised_by="Coordinator", sync=True):
 	groups = {}
 	for log in logs:
 		log.activity_type = log.activity_type or usual_type
-		groups.setdefault(approver_for(log.activity_type), []).append(log)
+		groups.setdefault(approver_role_for(log.activity_type), []).append(log)
 
-	return [make_claim(volunteer, raised_by, approver, group) for approver, group in groups.items()]
+	return [make_claim(volunteer, raised_by, role, group) for role, group in groups.items()]
 
 
-def make_claim(volunteer, raised_by, approver, logs):
+def make_claim(volunteer, raised_by, approver_role, logs):
 	claim = frappe.get_doc(
 		{
 			"doctype": "Volunteer Hours Claim",
 			"volunteer": volunteer,
 			"raised_by": raised_by,
-			"approver": approver,
+			"approver_role": approver_role,
 			"from_date": logs[0].date,
 			"to_date": logs[-1].date,
 			"sessions": [
@@ -173,46 +179,42 @@ def make_claim(volunteer, raised_by, approver, logs):
 	for log in logs:
 		frappe.db.set_value("Volunteer Activity Log", log.name, {"status": "Claimed", "hours_claim": claim.name})
 
-	approvers = [approver] if approver else get_approvers(volunteer)
+	description = _("Approve {0} hours for {1}").format(claim.total_hours, claim.volunteer_name)
+	approvers = role_users(approver_role) if approver_role else get_approvers(volunteer)
+	if approver_role and not approvers:
+		# Nobody can approve until someone is given the role: tell the coordinators.
+		approvers = coordinator_users()
+		description = _("No user has the role {0}, so nobody can approve {1} hours for {2}. Give the role to the right person.").format(
+			approver_role, claim.total_hours, claim.volunteer_name
+		)
 	if approvers:
 		assign_to(
-			{
-				"doctype": "Volunteer Hours Claim",
-				"name": claim.name,
-				"assign_to": approvers,
-				"description": _("Approve {0} hours for {1}").format(claim.total_hours, claim.volunteer_name),
-			},
+			{"doctype": "Volunteer Hours Claim", "name": claim.name, "assign_to": approvers, "description": description},
 			ignore_permissions=True,
 		)
 	return claim
 
 
 def get_approvers(volunteer):
-	"""The volunteer's coordinator if they have a user, otherwise everyone with the coordinator role."""
+	"""Users with the coordinator role. The volunteer's own coordinator first, if they hold the role."""
+	users = coordinator_users()
 	coordinator = frappe.db.get_value("Volunteer", volunteer, "coordinator")
 	user = coordinator and frappe.db.get_value("Employee", coordinator, "user_id")
-	if user:
-		return [user]
-	return frappe.get_all(
-		"Has Role",
-		filters={"role": "Volunteer Coordinator", "parenttype": "User", "parent": ("not in", ("Administrator", "Guest"))},
-		pluck="parent",
-		distinct=True,
-	)
+	return [user] if user in users else users
 
 
 def can_approve(user=None, claim=None):
 	"""Without a claim: may this user approve anything (shows the app's Approvals tab)?
-	With a claim: its named approver may; a claim with no named approver goes to the coordinators and the CEO."""
+	With a claim: users with its approver role may; a claim with no approver role goes to the coordinator role and the CEO."""
 	user = user or frappe.session.user
 	roles = set(frappe.get_roles(user))
 	if user == "Administrator" or "System Manager" in roles:
 		return True
 	if claim is None:
-		return bool(set(APPROVER_ROLES) & roles) or bool(frappe.db.exists("Volunteer Activity Type", {"approver": user}))
-	if claim.approver:
-		return claim.approver == user
-	return bool(set(APPROVER_ROLES) & roles)
+		return bool((full_access_roles() | approver_roles()) & roles)
+	if claim.approver_role:
+		return claim.approver_role in roles
+	return bool(full_access_roles() & roles)
 
 
 def apply_claim(claim):
@@ -287,8 +289,7 @@ def add_due_milestones(volunteer, approved_hours):
 
 
 def milestone_owners(doc):
-	user = doc.coordinator and frappe.db.get_value("Employee", doc.coordinator, "user_id")
-	return [user] if user else coordinator_users()
+	return get_approvers(doc.name)
 
 
 def flag_graduation(volunteer, approved_hours):
