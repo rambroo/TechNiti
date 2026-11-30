@@ -1,0 +1,251 @@
+{# OPTION A — A4 Portrait, full-page ticket. Paper: A4 Portrait, Margins: 0 #}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size: A4 portrait; margin: 0; }
+html, body { margin: 0; padding: 0; width: 100%; height: 297mm; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Full-page table trick — most reliable in wkhtmltopdf */
+table.page { width: 100%; height: 297mm; border-collapse: collapse; table-layout: fixed; }
+
+/* ── TOP HEADER ROW ── */
+td.hdr {
+  background-color: #5C1220;
+  padding: 12mm 14mm 10mm;
+  vertical-align: top;
+}
+.gold-bar { height: 4px; background: linear-gradient(to right, #B8862C, #EEC84A, #B8862C); margin-bottom: 8mm; border-radius: 2px; }
+.org-text { font-family: Arial, sans-serif; font-size: 8.5pt; font-weight: bold; letter-spacing: 3px; text-transform: uppercase; color: #EEC84A; margin-bottom: 4mm; }
+.ev-title { font-family: Georgia, serif; font-size: 42pt; font-weight: bold; font-style: italic; color: #fff; line-height: 1; }
+.ev-title b { color: #EEC84A; font-weight: 900; }
+.ev-tag { font-family: Arial, sans-serif; font-size: 9.5pt; color: rgba(255,255,255,0.55); margin-top: 4mm; letter-spacing: 0.5px; }
+.hdr-sub-table { width: 100%; border-collapse: collapse; margin-top: 8mm; }
+.hdr-sub-table td { font-family: Arial, sans-serif; font-size: 9.5pt; color: rgba(255,255,255,0.85); font-weight: bold; padding: 0 6mm 0 0; vertical-align: middle; white-space: nowrap; }
+.chip-icon { font-size: 11pt; margin-right: 2mm; }
+ 
+/* ── GOLD STRIP ── */
+td.gstrip { height: 5px; background: linear-gradient(to right, #B8862C, #EEC84A, #B8862C); padding: 0; line-height: 0; font-size: 0; }
+
+/* ── MAIN BODY ROW (stretches) ── */
+td.body-row {
+  background-color: #ffffff;
+  vertical-align: top;
+  padding: 0;
+  border-left: 5px solid #B8862C;
+  border-right: 5px solid #B8862C;
+  height: 100%;
+}
+table.body-inner { width: 100%; height: 100%; border-collapse: collapse; }
+td.body-left {
+  width: 58%;
+  vertical-align: top;
+  padding: 9mm 8mm 8mm 12mm;
+  border-right: 1.5px dashed #D4B080;
+}
+td.body-right {
+  width: 42%;
+  vertical-align: top;
+  padding: 9mm 12mm 8mm 8mm;
+}
+
+.sec-lbl { font-family: Arial, sans-serif; font-size: 7pt; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: #B8862C; margin-bottom: 3mm; }
+.holder-nm { font-family: Georgia, serif; font-size: 26pt; font-weight: bold; color: #3D0B17; line-height: 1.1; margin-bottom: 4mm; }
+.info-line { font-family: Arial, sans-serif; font-size: 10pt; color: #555; margin-bottom: 2.5mm; }
+
+/* ticket count badge */
+table.badge { border-collapse: collapse; margin-top: 8mm; }
+td.badge-num { background-color: #5C1220; padding: 4mm 5mm 4mm 6mm; border-radius: 8px 0 0 8px; }
+td.badge-lbl { background-color: #3D0B17; padding: 4mm 6mm 4mm 4mm; border-radius: 0 8px 8px 0; vertical-align: middle; }
+.b-num { font-family: Georgia, serif; font-size: 34pt; font-weight: bold; color: #EEC84A; line-height: 1; }
+.b-lbl { font-family: Arial, sans-serif; font-size: 8pt; font-weight: bold; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.80); }
+
+/* right cards */
+.bk-card { background-color: #3D0B17; border-radius: 8px; padding: 5mm; margin-bottom: 5mm; }
+.bk-lbl { font-family: Arial, sans-serif; font-size: 6.5pt; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 2mm; }
+.bk-val { font-family: 'Courier New', monospace; font-size: 12pt; font-weight: bold; color: #EEC84A; letter-spacing: 1px; }
+.amt-card { border: 2px solid #B8862C; border-radius: 8px; padding: 5mm; text-align: center; background-color: #FFFBF2; margin-bottom: 5mm; }
+.amt-lbl { font-family: Arial, sans-serif; font-size: 6.5pt; letter-spacing: 2px; text-transform: uppercase; color: #B8862C; margin-bottom: 2mm; }
+.amt-val { font-family: Georgia, serif; font-size: 22pt; font-weight: bold; color: #3D0B17; line-height: 1; }
+.amt-sub { font-family: Arial, sans-serif; font-size: 7.5pt; color: #999; font-style: italic; margin-top: 1.5mm; }
+.ref-card { background-color: #F5EFE4; border-radius: 7px; padding: 4mm 5mm; }
+.ref-lbl { font-family: Arial, sans-serif; font-size: 6.5pt; letter-spacing: 2px; text-transform: uppercase; color: #999; margin-bottom: 1.5mm; }
+.ref-val { font-family: 'Courier New', monospace; font-size: 9.5pt; font-weight: bold; color: #333; word-break: break-all; }
+
+/* ── CAUSE ROW ── */
+td.cause-row {
+  background-color: #FFFBF2;
+  border-left: 5px solid #B8862C;
+  border-right: 5px solid #B8862C;
+  border-top: 1px solid #E8D8B0;
+  padding: 5mm 14mm;
+  font-family: Arial, sans-serif;
+  font-size: 9.5pt;
+  color: #6B4050;
+  font-style: italic;
+  line-height: 1.6;
+  text-align: center;
+}
+td.cause-row b { font-style: normal; color: #5C1220; }
+
+/* ── STUB SEPARATOR ── */
+td.stub-sep {
+  background-color: #fff;
+  border-left: 5px solid #B8862C;
+  border-right: 5px solid #B8862C;
+  padding: 3mm 12mm 2mm;
+}
+.dashes { border-top: 2px dashed #B8862C; padding-top: 3.5mm; }
+.scissors { font-size: 12pt; color: #B8862C; }
+.tear-hint { font-family: Arial, sans-serif; font-size: 7.5pt; color: #B8862C; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* ── STUB BODY ── */
+td.stub-body {
+  background-color: #5C1220;
+  border: 2px solid #B8862C;
+  border-top: none;
+  border-radius: 0 0 8px 8px;
+  padding: 6mm 12mm;
+}
+table.stub-t { width: 100%; border-collapse: collapse; }
+td.sc { vertical-align: middle; padding: 0 4mm; }
+td.sc + td.sc { border-left: 1px solid rgba(255,255,255,0.15); }
+.sl { font-family: Arial, sans-serif; font-size: 6pt; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.45); margin-bottom: 1.5mm; }
+.sv { font-family: Georgia, serif; font-size: 13pt; font-weight: bold; color: #fff; line-height: 1.2; }
+.sv-gold { font-family: 'Courier New', monospace; font-size: 10pt; font-weight: bold; color: #EEC84A; }
+.sv-ev { font-family: Georgia, serif; font-size: 16pt; font-weight: bold; font-style: italic; color: #EEC84A; }
+
+/* ── FOOTER ROW ── */
+td.footer-row {
+  padding: 4mm 14mm;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  font-size: 7pt;
+  color: #aaa;
+  letter-spacing: 0.3px;
+  vertical-align: middle;
+}
+</style>
+</head>
+<body>
+
+<table class="page">
+
+  <!-- HEADER -->
+  <tr>
+    <td class="hdr">
+      <div class="gold-bar"></div>
+      <div class="org-text">We Can We Will Foundation &nbsp;·&nbsp; Presents</div>
+      <div class="ev-title"><b>Play</b> for Cause</div>
+      <div class="ev-tag">A cultural evening in support of the children at our NGO &nbsp;·&nbsp; Limited to 250 Seats</div>
+      <table class="hdr-sub-table">
+        <tr>
+          <td><span class="chip-icon">📅</span> 1st May 2026</td>
+          <td><span class="chip-icon">🕗</span> 8:00 PM – 11:00 PM</td>
+          <td><span class="chip-icon">📍</span> Prabodhan Thackeray Natya Mandir (Mini Auditorium)</td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- GOLD STRIP -->
+  <tr><td class="gstrip"></td></tr>
+
+  <!-- MAIN BODY -->
+  <tr>
+    <td class="body-row">
+      <table class="body-inner">
+        <tr>
+          <td class="body-left">
+            <div class="sec-lbl">Ticket Holder</div>
+            <div class="holder-nm">{{ doc.name1 }}</div>
+            <div class="info-line">✉ &nbsp;{{ doc.email }}</div>
+            <div class="info-line">📞 &nbsp;{{ doc.contact_number }}</div>
+            <table class="badge">
+              <tr>
+                <td class="badge-num"><div class="b-num">{{ doc.no_of_tickets }}</div></td>
+                <td class="badge-lbl"><div class="b-lbl">Ticket{{ 's' if doc.no_of_tickets|int > 1 else '' }}<br>Booked</div></td>
+              </tr>
+            </table>
+          </td>
+          <td class="body-right">
+            <div class="bk-card">
+              <div class="bk-lbl">Booking ID</div>
+              <div class="bk-val">{{ doc.name }}</div>
+            </div>
+            <div class="amt-card">
+              <div class="amt-lbl">Amount Paid</div>
+              <div class="amt-val">{% if doc.amount_paid %}₹{{ "{:,.0f}".format(doc.amount_paid) }}{% else %}—{% endif %}</div>
+              <div class="amt-sub">Pay As You Please</div>
+            </div>
+            <div class="ref-card">
+              <div class="ref-lbl">Payment Reference</div>
+              <div class="ref-val">{{ doc.payment_reference or '—' }}</div>
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- CAUSE NOTE -->
+  <tr>
+    <td class="cause-row">
+      <b>Every seat matters.</b> Your payment goes directly to the children at We Can We Will Foundation.
+      Thank you for being part of this journey. ❤
+    </td>
+  </tr>
+
+  <!-- STUB SEPARATOR -->
+  <tr>
+    <td class="stub-sep">
+      <div class="dashes">
+        <span class="scissors">✂</span>&nbsp;
+        <span class="tear-hint">Keep this stub &nbsp;·&nbsp; Admit One</span>
+      </div>
+    </td>
+  </tr>
+
+  <!-- STUB -->
+  <tr>
+    <td class="stub-body">
+      <table class="stub-t">
+        <tr>
+          <td class="sc" style="width:32%">
+            <div class="sl">Event</div>
+            <div class="sv-ev">Play for Cause</div>
+            <div style="font-family:Arial; font-size:7.5pt; color:rgba(255,255,255,0.55); margin-top:2mm;">We Can We Will Foundation</div>
+          </td>
+          <td class="sc" style="width:18%">
+            <div class="sl">Date</div>
+            <div class="sv">1 May<br>2026</div>
+          </td>
+          <td class="sc" style="width:18%">
+            <div class="sl">Time</div>
+            <div class="sv">8:00 PM<br>– 11:00 PM</div>
+          </td>
+          <td class="sc" style="width:16%; text-align:center;">
+            <div class="sl">Tickets</div>
+            <div style="font-family:Georgia,serif; font-size:28pt; font-weight:bold; color:#EEC84A; line-height:1;">{{ doc.no_of_tickets }}</div>
+          </td>
+          <td class="sc" style="width:16%; text-align:right;">
+            <div class="sl">Booking ID</div>
+            <div class="sv-gold">{{ doc.name }}</div>
+          </td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+
+  <!-- FOOTER -->
+  <tr>
+    <td class="footer-row">
+      Issued by We Can We Will Foundation &nbsp;·&nbsp; Queries: +91 90043 55972 &nbsp;·&nbsp; Prabodhan Thackeray Natya Mandir (Mini Auditorium)
+    </td>
+  </tr>
+
+</table>
+
+</body>
+</html>
