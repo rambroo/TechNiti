@@ -1,0 +1,255 @@
+{# OPTION B — A4 Landscape, full-page horizontal ticket. Paper: A4 Landscape, Margins: 0 #}
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+@page { size: A4 landscape; margin: 0; }
+html, body { margin: 0; padding: 0; width: 100%; height: 210mm; background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+/* Outer table fills full page */
+table.page { width: 100%; height: 210mm; border-collapse: collapse; table-layout: fixed; }
+
+/* ── LEFT SPINE (crimson column) ── */
+td.spine {
+  width: 52mm;
+  background-color: #5C1220;
+  vertical-align: middle;
+  text-align: center;
+  padding: 10mm 6mm;
+  position: relative;
+}
+.spine-top-bar {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #B8862C, #EEC84A, #B8862C);
+}
+.spine-bot-bar {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(to right, #B8862C, #EEC84A, #B8862C);
+}
+.sp-org { font-family: Arial, sans-serif; font-size: 6.5pt; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.50); margin-bottom: 6mm; }
+.sp-emoji { font-size: 26pt; opacity: 0.60; display: block; margin-bottom: 5mm; }
+.sp-title { font-family: Georgia, serif; font-size: 22pt; font-weight: bold; font-style: italic; color: #fff; line-height: 1.15; }
+.sp-title b { color: #EEC84A; }
+.sp-divider { width: 60%; height: 2px; background: linear-gradient(to right, transparent, #B8862C, transparent); margin: 5mm auto; }
+.sp-date { font-family: Arial, sans-serif; font-size: 9pt; font-weight: bold; color: #EEC84A; letter-spacing: 1px; }
+.sp-time { font-family: Arial, sans-serif; font-size: 7.5pt; color: rgba(255,255,255,0.60); margin-top: 2mm; }
+
+/* ── PERFORATION COLUMN ── */
+td.perf {
+  width: 9mm;
+  background-color: #fff;
+  vertical-align: middle;
+  padding: 0;
+}
+.perf-inner { width: 100%; height: 100%; position: relative; }
+/* top/bottom notch circles via border trick */
+.perf-line {
+  margin: 0 auto;
+  width: 2px;
+  height: 100%;
+  /* repeating dashes in gold */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    #B8862C 0, #B8862C 6px,
+    transparent 6px, transparent 11px
+  );
+}
+.notch-top, .notch-bot {
+  position: absolute;
+  left: 50%; transform: translateX(-50%);
+  width: 10mm; height: 10mm;
+  background-color: #fff;
+  border: 1.5px solid #D4B080;
+  border-radius: 50%;
+}
+.notch-top { top: -5mm; }
+.notch-bot { bottom: -5mm; }
+
+/* ── MAIN BODY ── */
+td.body {
+  background-color: #fff;
+  vertical-align: top;
+  padding: 9mm 10mm 8mm 8mm;
+  border-top: 4px solid #B8862C;
+  border-bottom: 4px solid #B8862C;
+  height: 100%;
+}
+table.body-t { width: 100%; height: 100%; border-collapse: collapse; }
+
+/* top meta row */
+td.venue-row {
+  font-family: Arial, sans-serif;
+  font-size: 8.5pt;
+  color: #5C1220;
+  font-weight: bold;
+  padding-bottom: 4mm;
+  border-bottom: 1px solid #E8D8B0;
+  vertical-align: top;
+}
+.venue-row span { font-weight: normal; color: #555; }
+
+/* holder section */
+td.holder-td { vertical-align: top; padding-top: 4mm; }
+.sec-lbl { font-family: Arial, sans-serif; font-size: 6.5pt; font-weight: bold; letter-spacing: 2.5px; text-transform: uppercase; color: #B8862C; margin-bottom: 2.5mm; }
+.h-name { font-family: Georgia, serif; font-size: 24pt; font-weight: bold; color: #3D0B17; line-height: 1.1; margin-bottom: 3mm; }
+.h-info { font-family: Arial, sans-serif; font-size: 9.5pt; color: #555; margin-bottom: 2mm; }
+
+/* cause note */
+td.cause-td {
+  vertical-align: bottom;
+  padding-top: 5mm;
+  border-top: 1px solid #E8D8B0;
+}
+.cause-txt {
+  font-family: Arial, sans-serif;
+  font-size: 8.5pt;
+  color: #7A5060;
+  font-style: italic;
+  line-height: 1.6;
+  background-color: #FFFBF2;
+  border-left: 3px solid #B8862C;
+  padding: 3mm 4mm;
+  border-radius: 0 5px 5px 0;
+}
+.cause-txt b { font-style: normal; color: #5C1220; }
+
+/* ── STUB COLUMN ── */
+td.stub {
+  width: 55mm;
+  background-color: #3D0B17;
+  vertical-align: middle;
+  text-align: center;
+  padding: 8mm 6mm;
+  border-top: 4px solid #B8862C;
+  border-bottom: 4px solid #B8862C;
+}
+.st-top-bar { height: 3px; background: linear-gradient(to right, #B8862C, #EEC84A, #B8862C); margin-bottom: 5mm; border-radius: 2px; }
+.st-lbl { font-family: Arial, sans-serif; font-size: 6pt; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.40); margin-bottom: 2mm; }
+.st-val { font-family: Georgia, serif; font-size: 12pt; font-weight: bold; color: #fff; line-height: 1.3; }
+.st-val-gold { font-family: 'Courier New', monospace; font-size: 9.5pt; font-weight: bold; color: #EEC84A; letter-spacing: 0.5px; word-break: break-all; }
+.st-div { width: 65%; height: 1px; background: linear-gradient(to right, transparent, #B8862C, transparent); margin: 4mm auto; }
+.st-big { font-family: Georgia, serif; font-size: 30pt; font-weight: bold; color: #EEC84A; line-height: 1; }
+.st-emoji { font-size: 20pt; display: block; margin: 3mm 0; }
+.amt-ring {
+  width: 22mm; height: 22mm;
+  border-radius: 50%;
+  border: 2px solid #B8862C;
+  background-color: rgba(184,134,44,0.12);
+  margin: 0 auto 4mm;
+  display: table;
+}
+.amt-ring-inner { display: table-cell; vertical-align: middle; text-align: center; }
+.amt-r-lbl { font-family: Arial, sans-serif; font-size: 5.5pt; letter-spacing: 1.5px; text-transform: uppercase; color: #EEC84A; margin-bottom: 1mm; }
+.amt-r-val { font-family: Georgia, serif; font-size: 13pt; font-weight: bold; color: #EEC84A; line-height: 1; }
+.amt-r-sub { font-family: Arial, sans-serif; font-size: 5pt; color: rgba(255,255,255,0.35); margin-top: 1mm; line-height: 1.3; }
+</style>
+</head>
+<body>
+
+<table class="page">
+  <tr>
+
+    <!-- LEFT SPINE -->
+    <td class="spine">
+      <div class="spine-top-bar"></div>
+      <div class="spine-bot-bar"></div>
+      <div class="sp-org">We Can We Will Foundation</div>
+      <span class="sp-emoji">🎭</span>
+      <div class="sp-title"><b>Play</b><br>for Cause</div>
+      <div class="sp-divider"></div>
+      <div class="sp-date">1 · 05 · 2026</div>
+      <div class="sp-time">8:00 PM – 11:00 PM</div>
+    </td>
+
+    <!-- PERFORATION -->
+    <td class="perf">
+      <div style="position:relative; height:100%; width:100%;">
+        <div class="notch-top"></div>
+        <div class="perf-line"></div>
+        <div class="notch-bot"></div>
+      </div>
+    </td>
+
+    <!-- MAIN BODY -->
+    <td class="body">
+      <table class="body-t">
+        <tr>
+          <td class="venue-row" colspan="2">
+            📍 &nbsp;Prabodhan Thackeray Natya Mandir (Mini Auditorium)
+            &nbsp;&nbsp;·&nbsp;&nbsp;
+            <span>Limited to 250 Seats</span>
+          </td>
+        </tr>
+        <tr>
+          <td class="holder-td" style="vertical-align:top; padding-top:5mm; padding-right:8mm; border-right:1.5px dashed #D4C090; width:58%">
+            <div class="sec-lbl">Ticket Holder</div>
+            <div class="h-name">{{ doc.name1 }}</div>
+            <div class="h-info">✉ &nbsp;{{ doc.email }}</div>
+            <div class="h-info">📞 &nbsp;{{ doc.contact_number }}</div>
+          </td>
+          <td style="vertical-align:top; padding-top:5mm; padding-left:8mm; width:42%">
+            <div class="sec-lbl">Booking ID</div>
+            <div style="font-family:'Courier New',monospace; font-size:11pt; font-weight:bold; color:#3D0B17; margin-bottom:4mm; letter-spacing:1px;">{{ doc.name }}</div>
+            <div class="sec-lbl">Payment Ref.</div>
+            <div style="font-family:'Courier New',monospace; font-size:9pt; font-weight:bold; color:#555; margin-bottom:4mm;">{{ doc.payment_reference or '—' }}</div>
+            <div class="sec-lbl">Amount Paid</div>
+            <div style="font-family:Georgia,serif; font-size:17pt; font-weight:bold; color:#5C1220; line-height:1;">
+              {% if doc.amount_paid %}₹{{ "{:,.0f}".format(doc.amount_paid) }}{% else %}—{% endif %}
+            </div>
+            <div style="font-family:Arial,sans-serif; font-size:7pt; color:#999; font-style:italic; margin-top:1mm;">Pay As You Please</div>
+          </td>
+        </tr>
+        <tr>
+          <td class="cause-td" colspan="2">
+            <div class="cause-txt">
+              <b>Every seat matters.</b> Your support goes directly to the children at We Can We Will Foundation. Thank you for being part of this journey. ❤
+            </div>
+          </td>
+        </tr>
+      </table>
+    </td>
+
+    <!-- STUB -->
+    <td class="stub">
+      <div class="st-top-bar"></div>
+
+      <div class="st-lbl">Booking ID</div>
+      <div class="st-val-gold">{{ doc.name }}</div>
+
+      <div class="st-div"></div>
+
+      <span class="st-emoji">🎭</span>
+      <div class="st-lbl">Play for Cause</div>
+      <div class="st-val" style="font-size:10pt; color:rgba(255,255,255,0.80);">1 May 2026</div>
+
+      <div class="st-div"></div>
+
+      <div class="amt-ring">
+        <div class="amt-ring-inner">
+          <div class="amt-r-lbl">Paid</div>
+          <div class="amt-r-val">{% if doc.amount_paid %}₹{{ "{:,.0f}".format(doc.amount_paid) }}{% else %}—{% endif %}</div>
+          <div class="amt-r-sub">Pay As<br>You Please</div>
+        </div>
+      </div>
+
+      <div class="st-div"></div>
+
+      <div class="st-lbl">Tickets</div>
+      <div class="st-big">{{ doc.no_of_tickets }}</div>
+
+      <div class="st-div"></div>
+
+      <div class="st-lbl">Contact</div>
+      <div style="font-family:Arial,sans-serif; font-size:7.5pt; color:rgba(255,255,255,0.70); font-weight:bold;">+91 90043 55972</div>
+    </td>
+
+  </tr>
+</table>
+
+</body>
+</html>

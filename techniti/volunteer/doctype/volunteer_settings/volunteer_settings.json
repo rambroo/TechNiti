@@ -1,0 +1,248 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-11-22 05:27:35.749426",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "graduation_hours",
+  "inactive_days",
+  "next_gr_number",
+  "column_break_1",
+  "company",
+  "employment_type",
+  "raise_claims_at_month_end",
+  "roles_section",
+  "coordinator_role",
+  "issue_role",
+  "column_break_roles",
+  "approval_roles",
+  "follow_up_section",
+  "max_follow_ups",
+  "first_follow_up_after_days",
+  "follow_up_gap_days",
+  "column_break_fu",
+  "follow_up_weekdays",
+  "induction_weekday",
+  "feedback_section",
+  "issue_below_stars",
+  "column_break_fb",
+  "feedback_project",
+  "graduation_section",
+  "lor_signatory",
+  "column_break_gr",
+  "lor_signatory_designation"
+ ],
+ "fields": [
+  {
+   "default": "60",
+   "description": "Approved hours at which a Graduation is raised",
+   "fieldname": "graduation_hours",
+   "fieldtype": "Float",
+   "label": "Graduation Hours"
+  },
+  {
+   "default": "30",
+   "description": "Days without an approved session before an Active volunteer is flagged",
+   "fieldname": "inactive_days",
+   "fieldtype": "Int",
+   "label": "Inactive Days"
+  },
+  {
+   "default": "2182",
+   "fieldname": "next_gr_number",
+   "fieldtype": "Int",
+   "label": "Next GR Number"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Company for the Employee created when a volunteer becomes Active",
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "label": "Company",
+   "options": "Company"
+  },
+  {
+   "default": "Volunteer",
+   "fieldname": "employment_type",
+   "fieldtype": "Link",
+   "label": "Employment Type",
+   "options": "Employment Type"
+  },
+  {
+   "default": "1",
+   "description": "On the last day of each month, raise an Hours Claim for every volunteer with sessions waiting",
+   "fieldname": "raise_claims_at_month_end",
+   "fieldtype": "Check",
+   "label": "Raise Claims At Month End"
+  },
+  {
+   "fieldname": "follow_up_section",
+   "fieldtype": "Section Break",
+   "label": "Enquiry follow-ups"
+  },
+  {
+   "default": "3",
+   "fieldname": "max_follow_ups",
+   "fieldtype": "Int",
+   "label": "Follow-up calls per enquiry"
+  },
+  {
+   "default": "2",
+   "fieldname": "first_follow_up_after_days",
+   "fieldtype": "Int",
+   "label": "First follow-up after (days)"
+  },
+  {
+   "default": "5",
+   "fieldname": "follow_up_gap_days",
+   "fieldtype": "Int",
+   "label": "Days between follow-ups"
+  },
+  {
+   "fieldname": "column_break_fu",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Friday, Saturday",
+   "description": "Days the follow-up tasks appear on the dashboard, comma separated.",
+   "fieldname": "follow_up_weekdays",
+   "fieldtype": "Data",
+   "label": "Follow-up days"
+  },
+  {
+   "default": "Sunday",
+   "fieldname": "induction_weekday",
+   "fieldtype": "Select",
+   "label": "Induction day",
+   "options": "Monday\nTuesday\nWednesday\nThursday\nFriday\nSaturday\nSunday"
+  },
+  {
+   "fieldname": "feedback_section",
+   "fieldtype": "Section Break",
+   "label": "Session feedback"
+  },
+  {
+   "default": "3",
+   "fieldname": "issue_below_stars",
+   "fieldtype": "Int",
+   "label": "Raise an issue at or below (stars)"
+  },
+  {
+   "fieldname": "column_break_fb",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "feedback_project",
+   "fieldtype": "Link",
+   "label": "Issues go to project",
+   "options": "Project"
+  },
+  {
+   "fieldname": "graduation_section",
+   "fieldtype": "Section Break",
+   "label": "Graduation letter"
+  },
+  {
+   "default": "Shraddha Khodidas Mehta",
+   "fieldname": "lor_signatory",
+   "fieldtype": "Data",
+   "label": "Signed by"
+  },
+  {
+   "fieldname": "column_break_gr",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "CEO",
+   "fieldname": "lor_signatory_designation",
+   "fieldtype": "Data",
+   "label": "Designation"
+  },
+  {
+   "fieldname": "roles_section",
+   "fieldtype": "Section Break",
+   "label": "Roles",
+   "description": "Who does what is set by role, never by person. To change who it is, give or take away the role on the user."
+  },
+  {
+   "default": "Volunteer Coordinator",
+   "description": "Gets the follow-up calls, milestone rewards and graduation checks, approves sessions of any activity type not listed under Approval roles, and can graduate volunteers.",
+   "fieldname": "coordinator_role",
+   "fieldtype": "Link",
+   "label": "Coordinator role",
+   "options": "Role",
+   "reqd": 1
+  },
+  {
+   "default": "Volunteer Coordinator",
+   "description": "Gets the task to fix an issue raised from low session feedback.",
+   "fieldname": "issue_role",
+   "fieldtype": "Link",
+   "label": "Issue role",
+   "options": "Role",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_roles",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Sessions of these activity types are approved by users with the role. Other activity types go to the coordinator role.",
+   "fieldname": "approval_roles",
+   "fieldtype": "Table",
+   "label": "Approval roles",
+   "options": "Volunteer Approval Role"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-11-30 18:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Volunteer",
+ "name": "Volunteer Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "CEO",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "Volunteer Coordinator",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

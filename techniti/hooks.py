@@ -88,6 +88,9 @@ doctype_js = {
 # before_install = "techniti.install.before_install"
 # after_install = "techniti.install.after_install"
 
+# Roles, the "Volunteer" Employment Type and the volunteer masters
+after_migrate = "techniti.volunteer.setup.after_migrate"
+
 # Uninstallation
 # ------------
 
@@ -119,6 +122,13 @@ doctype_js = {
 # Permissions
 # -----------
 # Permissions evaluated in scripted ways
+
+permission_query_conditions = {
+	"Volunteer Hours Claim": "techniti.volunteer.permissions.claim_query",
+}
+has_permission = {
+	"Volunteer Hours Claim": "techniti.volunteer.permissions.claim_permission",
+}
 
 # permission_query_conditions = {
 # 	"Event": "frappe.desk.doctype.event.event.get_permission_query_conditions",
@@ -174,6 +184,8 @@ scheduler_events = {
 		"techniti.api.update_website_expired_subscriptions",
 		"techniti.api.update_website_donor_categories",
 		"techniti.api.update_website_donor_status",
+		"techniti.volunteer.hours.sync_all_sessions",
+		"techniti.volunteer.enquiry.run_follow_ups",
 	],
 	# WhatsApp queue and reminders moved to the techniti_connect app
 }
