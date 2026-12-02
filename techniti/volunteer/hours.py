@@ -5,23 +5,27 @@
 
 A session is one IN punch followed by an OUT punch on the same day (Employee Checkin,
 from the attendance app). Each becomes a Volunteer Activity Log in status Pending. The
-volunteer (or the month-end job) puts the waiting sessions into an Hours Claim; the
+volunteer confirms each session's hours with the feedback at punch out, which sends it for
+approval (the Hours tab and the month-end job send anything left waiting) as an Hours Claim; the
 role set for the session's activity type in Volunteer Settings approves or rejects each one,
 so one request can become several claims. Only approved logs count.
 """
 
 import frappe
 from frappe import _
-from frappe.desk.form.assign_to import add as assign_to, close_all_assignments
-from frappe.utils import flt, get_datetime, get_last_day, getdate, now_datetime, nowdate, time_diff_in_hours
+from frappe.desk.form.assign_to import close_all_assignments
+from frappe.utils import add_to_date, flt, get_datetime, get_last_day, getdate, now_datetime, nowdate, time_diff_in_hours
 
-from techniti.volunteer.utils import coordinator_users, full_access_roles, make_todo, role_users
+from techniti.volunteer.utils import assign, coordinator_users, full_access_roles, make_todo, role_users
 
 MIN_SESSION_HOURS = 5 / 60
 
 
-def sync_sessions(volunteer):
-	"""Turn this volunteer's unprocessed IN/OUT punches into Pending Activity Logs. Returns how many were made."""
+def sync_sessions(volunteer, send=True):
+	"""Turn this volunteer's unprocessed IN/OUT punches into Pending Activity Logs. Returns how many were made.
+
+	A session the volunteer already confirmed at punch out (feedback sent before the punch reached
+	the server) goes for approval straight away, unless send is False."""
 	employee, start, usual_type = frappe.db.get_value(
 		"Volunteer", volunteer, ["employee", "joining_date", "volunteering_type"]
 	)
@@ -52,6 +56,7 @@ def sync_sessions(volunteer):
 	)
 
 	made = 0
+	confirmed = False
 	open_in = None
 	for p in punches:
 		if p.log_type == "IN":
@@ -79,6 +84,7 @@ def sync_sessions(volunteer):
 				).insert(ignore_permissions=True)
 				if feedback:
 					frappe.db.set_value("Volunteer Session Feedback", feedback.name, "activity_log", log.name)
+					confirmed = True
 				made += 1
 			open_in = None
 		else:
@@ -86,7 +92,38 @@ def sync_sessions(volunteer):
 
 	if made:
 		update_volunteer_hours(volunteer)
+	if confirmed and send:
+		create_claim(volunteer, raised_by="Volunteer", sync=False)
 	return made
+
+
+def send_confirmed_session(volunteer, feedback):
+	"""Punch-out feedback confirms the session's hours: send it (and anything else waiting) for approval.
+
+	Returns the hours sent, or 0 when the punch has not reached the server yet; sync_sessions
+	sends it when it does."""
+	sync_sessions(volunteer, send=False)
+	log = frappe.db.get_value("Volunteer Session Feedback", feedback.name, "activity_log")
+	if not log:
+		# The session was made before the feedback came in, e.g. by the app refreshing in between.
+		out_time = get_datetime(feedback.punch_out_time)
+		log = frappe.db.get_value(
+			"Volunteer Activity Log",
+			{
+				"volunteer": volunteer,
+				"source": "App Punch",
+				"status": "Pending",
+				"out_time": ("between", (add_to_date(out_time, minutes=-10), add_to_date(out_time, minutes=10))),
+			},
+		)
+		if not log or frappe.db.exists("Volunteer Session Feedback", {"activity_log": log}):
+			return 0
+		values = {"activity_type": feedback.activity_type, "activities_performed": feedback.remarks}
+		frappe.db.set_value("Volunteer Activity Log", log, {k: v for k, v in values.items() if v})
+		feedback.db_set("activity_log", log)
+	if frappe.db.get_value("Volunteer Activity Log", log, "status") != "Pending":
+		return 0
+	return flt(sum(c.total_hours for c in create_claim(volunteer, raised_by="Volunteer", sync=False)), 2)
 
 
 def sync_all_sessions():
@@ -131,7 +168,7 @@ def create_claim(volunteer, raised_by="Coordinator", sync=True):
 
 	Returns the claims made."""
 	if sync:
-		sync_sessions(volunteer)
+		sync_sessions(volunteer, send=False)
 
 	logs = frappe.get_all(
 		"Volunteer Activity Log",
@@ -188,10 +225,7 @@ def make_claim(volunteer, raised_by, approver_role, logs):
 			approver_role, claim.total_hours, claim.volunteer_name
 		)
 	if approvers:
-		assign_to(
-			{"doctype": "Volunteer Hours Claim", "name": claim.name, "assign_to": approvers, "description": description},
-			ignore_permissions=True,
-		)
+		assign("Volunteer Hours Claim", claim.name, approvers, description)
 	return claim
 
 

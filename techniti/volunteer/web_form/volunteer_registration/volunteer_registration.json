@@ -17,7 +17,7 @@
  "list_columns": [],
  "login_required": 0,
  "max_attachment_size": 5,
- "modified": "2026-11-23 19:57:16.754442",
+ "modified": "2026-12-02 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "volunteer-registration",
@@ -168,7 +168,7 @@
    "options": "",
    "precision": "",
    "read_only": 0,
-   "reqd": 0,
+   "reqd": 1,
    "show_in_filter": 0
   },
   {
@@ -257,17 +257,33 @@
   },
   {
    "allow_read_on_all_link_options": 0,
-   "fieldname": "aadhaar_last4",
+   "fieldname": "pan",
    "fieldtype": "Data",
    "hidden": 0,
-   "label": "Aadhaar (last 4 digits only)",
+   "label": "PAN of the person who paid the fee",
    "max_length": 0,
    "max_value": 0,
    "options": "",
    "precision": "",
    "read_only": 0,
-   "reqd": 0,
-   "show_in_filter": 0
+   "reqd": 1,
+   "show_in_filter": 0,
+   "description": "Enter the PAN of the account the volunteering fee was paid from. For example, if your father paid the fee, enter his PAN."
+  },
+  {
+   "allow_read_on_all_link_options": 0,
+   "fieldname": "pan_file",
+   "fieldtype": "Attach",
+   "hidden": 0,
+   "label": "Photo of that PAN card",
+   "max_length": 0,
+   "max_value": 0,
+   "options": "",
+   "precision": "",
+   "read_only": 0,
+   "reqd": 1,
+   "show_in_filter": 0,
+   "description": "For verification. It is kept private."
   },
   {
    "allow_read_on_all_link_options": 0,
