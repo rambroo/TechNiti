@@ -50,8 +50,6 @@
   "last_activity_date",
   "milestones",
   "id_section",
-  "aadhaar_last4",
-  "aadhaar_file",
   "health_notes",
   "column_break_id",
   "pan",
@@ -203,7 +201,8 @@
   {
    "fieldname": "photo",
    "fieldtype": "Attach Image",
-   "label": "Photo"
+   "label": "Photo",
+   "description": "Needed before the volunteer can be made Active."
   },
   {
    "fieldname": "profile_section",
@@ -321,19 +320,6 @@
    "permlevel": 1
   },
   {
-   "fieldname": "aadhaar_last4",
-   "fieldtype": "Data",
-   "label": "Aadhaar (last 4 digits)",
-   "length": 4,
-   "permlevel": 1
-  },
-  {
-   "fieldname": "aadhaar_file",
-   "fieldtype": "Attach",
-   "label": "Aadhaar Copy",
-   "permlevel": 1
-  },
-  {
    "fieldname": "health_notes",
    "fieldtype": "Small Text",
    "label": "Health Notes",
@@ -346,14 +332,17 @@
   {
    "fieldname": "pan",
    "fieldtype": "Data",
-   "label": "PAN",
-   "permlevel": 1
+   "label": "Fee Payer's PAN",
+   "permlevel": 1,
+   "length": 10,
+   "description": "PAN of the person whose bank account paid the volunteering fee. If a parent paid, enter the parent's PAN."
   },
   {
    "fieldname": "pan_file",
    "fieldtype": "Attach",
-   "label": "PAN Copy",
-   "permlevel": 1
+   "label": "Fee Payer's PAN Card",
+   "permlevel": 1,
+   "description": "Photo of the same PAN card, for verification."
   },
   {
    "collapsible": 1,
@@ -423,7 +412,7 @@
  "image_field": "photo",
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2026-11-24 21:25:32.822452",
+ "modified": "2026-12-02 10:00:00.000000",
  "modified_by": "Administrator",
  "module": "Volunteer",
  "name": "Volunteer",

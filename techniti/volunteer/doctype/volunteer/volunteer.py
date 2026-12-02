@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Rohan Rambhiya and contributors
 # For license information, please see license.txt
 
+import re
+
 import frappe
 from frappe import _
 from frappe.model.document import Document
@@ -15,7 +17,8 @@ from techniti.volunteer.utils import (
 	full_access_roles,
 )
 
-PRIVATE_FIELDS = ("aadhaar_file", "pan_file")
+PRIVATE_FIELDS = ("pan_file",)
+PAN_FORMAT = re.compile(r"^[A-Z]{5}[0-9]{4}[A-Z]$")
 
 
 class Volunteer(Document):
@@ -42,8 +45,8 @@ class Volunteer(Document):
 	def validate(self):
 		self.clean_contact_details()
 		self.full_name = " ".join(filter(None, [self.first_name, self.middle_name, self.last_name]))
-		if self.aadhaar_last4 and (len(self.aadhaar_last4) != 4 or not self.aadhaar_last4.isdigit()):
-			frappe.throw(_("Enter only the last 4 digits of the Aadhaar number."))
+		self.check_pan()
+		self.check_ready_for_active()
 		self.log_status_change()
 		self.make_id_files_private()
 
@@ -53,6 +56,23 @@ class Volunteer(Document):
 		for fieldname in ("mobile", "alternate_mobile"):
 			if self.get(fieldname) and (self.is_new() or self.has_value_changed(fieldname)):
 				self.set(fieldname, clean_mobile(self.get(fieldname)))
+
+	def check_pan(self):
+		"""The PAN of whoever paid the volunteering fee (a parent, say), with a photo of that card to verify it."""
+		if self.pan:
+			self.pan = re.sub(r"\s", "", self.pan).upper()
+			if not PAN_FORMAT.match(self.pan):
+				frappe.throw(_("{0} is not a valid PAN. It has 10 characters, like ABCDE1234F.").format(self.pan))
+
+	def check_ready_for_active(self):
+		"""Photo and the fee payer's PAN are compulsory, checked when the volunteer is made Active rather than
+		on every save, so records without them (from an enquiry, or migrated) still save."""
+		if self.status != "Active" or not self.has_value_changed("status"):
+			return
+		required = (("photo", _("Photo")), ("pan", _("Fee Payer's PAN")), ("pan_file", _("Fee Payer's PAN Card")))
+		missing = [label for field, label in required if not self.get(field)]
+		if missing:
+			frappe.throw(_("Fill in {0} before making the volunteer Active.").format(", ".join(missing)))
 
 	def check_not_already_registered(self):
 		"""Stop a second profile, employee or login for the same person. Migration sets flags.ignore_duplicate_check."""

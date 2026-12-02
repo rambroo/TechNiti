@@ -5,14 +5,16 @@
 
 Every session gets a star rating. At or below the threshold in Volunteer Settings the volunteer
 must say what went wrong, and that becomes an Issue in the "Volunteering 1:1" project with a
-Task to fix it, assigned to the volunteer team.
+Task to fix it, assigned to the volunteer team. Submitting the feedback also confirms the
+session's hours, which then go for approval.
 """
 
 import frappe
 from frappe import _
 from frappe.utils import add_days, cint, get_datetime, getdate, now_datetime, nowdate
 
-from techniti.volunteer.utils import coordinator_users, role_users
+from techniti.volunteer.hours import send_confirmed_session
+from techniti.volunteer.utils import assign, coordinator_users, role_users
 
 PROJECT_NAME = "Volunteering 1:1"
 
@@ -51,7 +53,7 @@ def record_feedback(volunteer, stars, activity_type=None, remarks=None, problem=
 			raise_issue(fb, stars, v)
 		finally:
 			frappe.set_user(caller)
-	return {"name": fb.name, "issue": fb.issue}
+	return {"name": fb.name, "issue": fb.issue, "sent_hours": send_confirmed_session(volunteer, fb)}
 
 
 def raise_issue(fb, stars, v):
@@ -89,14 +91,11 @@ def raise_issue(fb, stars, v):
 		}
 	).insert(ignore_permissions=True)
 
-	frappe.desk.form.assign_to.add(
-		{
-			"doctype": "Task",
-			"name": task.name,
-			"assign_to": role_users(frappe.db.get_single_value("Volunteer Settings", "issue_role")) or coordinator_users(),
-			"description": subject,
-		},
-		ignore_permissions=True,
+	assign(
+		"Task",
+		task.name,
+		role_users(frappe.db.get_single_value("Volunteer Settings", "issue_role")) or coordinator_users(),
+		subject,
 	)
 	fb.db_set({"issue": issue.name, "task": task.name})
 

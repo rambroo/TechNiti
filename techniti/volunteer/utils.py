@@ -88,6 +88,19 @@ def make_todo(users, doctype, name, description, date=None):
 		).insert(ignore_permissions=True)
 
 
+def assign(doctype, name, users, description):
+	"""Assign the record to these users, as the system user: the caller is often a volunteer, who may not
+	assign. (Frappe versions differ on whether assign_to.add takes ignore_permissions, so it is not used.)"""
+	from frappe.desk.form.assign_to import add
+
+	caller = frappe.session.user
+	frappe.set_user("Administrator")
+	try:
+		add({"doctype": doctype, "name": name, "assign_to": users, "description": description})
+	finally:
+		frappe.set_user(caller)
+
+
 def close_todos(doctype, name, like=None):
 	filters = {"reference_type": doctype, "reference_name": name, "status": "Open"}
 	if like:
