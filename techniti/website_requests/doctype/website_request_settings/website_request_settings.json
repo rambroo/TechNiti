@@ -1,0 +1,65 @@
+{
+ "actions": [],
+ "creation": "2026-12-03 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "enabled",
+  "github_repo",
+  "github_token",
+  "column_break_1",
+  "live_site_url"
+ ],
+ "fields": [
+  {
+   "default": "0",
+   "description": "When off, approving a request does not start Claude or a deploy.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "label": "Enabled"
+  },
+  {
+   "default": "rambroo/TechNiti",
+   "description": "owner/name of the repo that holds the website branch and its GitHub Actions.",
+   "fieldname": "github_repo",
+   "fieldtype": "Data",
+   "label": "GitHub Repository"
+  },
+  {
+   "description": "Fine-grained token for that one repo with Contents: Read and write.",
+   "fieldname": "github_token",
+   "fieldtype": "Password",
+   "label": "GitHub Token"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "https://wecanwewillfdn.org",
+   "fieldname": "live_site_url",
+   "fieldtype": "Data",
+   "label": "Live Site",
+   "options": "URL"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Website Requests",
+ "name": "Website Request Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

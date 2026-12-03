@@ -1,0 +1,166 @@
+# Started by the ERP when a Website Change Request is approved (or sent back with Request Changes).
+# Claude edits the `website` branch on request/<WCR>, a PR is opened, and a preview goes to /preview/<WCR>/.
+name: Website - make change
+
+on:
+  repository_dispatch:
+    types: [wcr-approved]
+
+concurrency:
+  group: wcr-${{ github.event.client_payload.request }}
+
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+
+env:
+  WCR: ${{ github.event.client_payload.request }}
+  ERP_URL: ${{ secrets.ERP_URL }}
+  ERP_AUTH: token ${{ secrets.ERP_API_KEY }}:${{ secrets.ERP_API_SECRET }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+jobs:
+  change:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check request id
+        run: '[[ "$WCR" =~ ^WCR-[0-9]+$ ]] || { echo "Bad request id: $WCR"; exit 1; }'
+
+      - uses: actions/checkout@v4
+        with:
+          ref: website
+          fetch-depth: 0
+
+      - name: Get the request from the ERP
+        run: |
+          git show "${{ github.sha }}:.github/website/build_preview.py" > "$RUNNER_TEMP/build_preview.py"
+          curl -fsS -H "Authorization: $ERP_AUTH" \
+            "$ERP_URL/api/method/techniti.website_requests.api.get_request?name=$WCR" | jq .message > "$RUNNER_TEMP/request.json"
+          mkdir -p .wcr-attachments
+          jq -c '.attachments[]' "$RUNNER_TEMP/request.json" | while IFS= read -r f; do
+            url=$(jq -r .file_url <<<"$f"); name=$(jq -r .file_name <<<"$f")
+            if [[ "$url" == http* ]]; then curl -fsSL "$url" -o ".wcr-attachments/$name"
+            else curl -fsS -H "Authorization: $ERP_AUTH" "$ERP_URL$url" -o ".wcr-attachments/$name"; fi
+          done
+          ls -la .wcr-attachments
+
+      - name: Switch to the request branch
+        run: |
+          if git ls-remote --exit-code origin "refs/heads/request/$WCR" >/dev/null; then
+            git checkout -B "request/$WCR" "origin/request/$WCR"
+          else
+            git checkout -b "request/$WCR"
+          fi
+
+      - name: Write the prompt
+        id: prompt
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json, os, uuid
+          r = json.load(open(os.path.join(os.environ["RUNNER_TEMP"], "request.json")))
+          files = sorted(os.listdir(".wcr-attachments"))
+          parts = [
+              f"Make this change to the We Can We Will Foundation website (request {r['name']}).",
+              "Follow every rule in CLAUDE.md.",
+              f"Title: {r['title']}",
+              f"Page: {r.get('page_url') or 'not given'}",
+              f"Priority: {r.get('priority')}",
+              "What to change (HTML from the request form):",
+              r.get("change_description") or "",
+          ]
+          if files:
+              parts.append("Files attached to the request are in .wcr-attachments/: " + ", ".join(files)
+                           + ". Copy any you use into images/ under a descriptive lowercase-hyphenated name; never link to .wcr-attachments/.")
+          if r.get("reviewer_comment"):
+              parts += ["",
+                        "This was already done once and the reviewer sent it back. What you changed last time:",
+                        r.get("previous_summary") or "(no summary)",
+                        "What the reviewer wants now:", r["reviewer_comment"],
+                        "The branch already has your earlier change; adjust it."]
+          parts += ["",
+                    "Do not commit or push; the workflow does that.",
+                    "Finally write a short plain-language summary for the staff (what changed, which pages) to .wcr-summary.md."]
+          d = uuid.uuid4().hex
+          print(f"text<<{d}\n" + "\n".join(parts) + f"\n{d}")
+          EOF
+
+      - name: Claude makes the change
+        uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          prompt: ${{ steps.prompt.outputs.text }}
+          claude_args: >-
+            --max-turns 40
+            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(ls:*),Bash(cp:*),Bash(mv:*),Bash(mkdir:*),Bash(convert:*),Bash(identify:*)"
+
+      - name: Check what changed
+        id: files
+        run: |
+          git add -A
+          git reset -q -- .wcr-attachments .wcr-summary.md 2>/dev/null || true
+          git diff --cached --name-status > "$RUNNER_TEMP/status.txt"
+          cat "$RUNNER_TEMP/status.txt"
+          if grep -q '^D' "$RUNNER_TEMP/status.txt"; then echo "Claude deleted files; not allowed."; exit 1; fi
+          bad=$(git diff --cached --name-only | grep -Ev '^(.+\.(html|css|js)|images/.+)$' || true)
+          bad="$bad$(git diff --cached --name-only | grep -E '(^|/)(\.htaccess|CLAUDE\.md|\.gitignore)$|\.php$|^\.github/' || true)"
+          if [ -n "$bad" ]; then echo "Changes outside the allowed files:"; echo "$bad"; exit 1; fi
+          if git diff --cached --quiet && [ -z "$(git log --oneline origin/website..HEAD 2>/dev/null)" ]; then
+            echo "Claude made no change."; exit 1
+          fi
+
+      - name: Commit, push and open the PR
+        id: pr
+        run: |
+          TITLE=$(jq -r .title "$RUNNER_TEMP/request.json")
+          if ! git diff --cached --quiet; then
+            git -c user.name="WCWW Website Bot" -c user.email="website-bot@users.noreply.github.com" \
+              commit -q -m "$WCR: $TITLE"
+          fi
+          git push -q origin "request/$WCR"
+          url=$(gh pr list --head "request/$WCR" --base website --state open --json url -q '.[0].url')
+          if [ -z "$url" ]; then
+            url=$(gh pr create --base website --head "request/$WCR" --title "$WCR: $TITLE" \
+              --body "Website Change Request $WCR. Approve or send back from the ERP: $ERP_URL/app/website-change-request/$WCR")
+          fi
+          echo "url=$url" >> "$GITHUB_OUTPUT"
+
+      - name: Upload the preview
+        id: preview
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mapfile -t changed < <(git diff --name-only --diff-filter=AMR origin/website...HEAD)
+          PAGE=$(jq -r '.page_url // ""' "$RUNNER_TEMP/request.json")
+          path=$(python3 "$RUNNER_TEMP/build_preview.py" "$WCR" "$PAGE" "$RUNNER_TEMP/preview" "${changed[@]}")
+          cd "$RUNNER_TEMP/preview"
+          # Hostinger's FTP certificate is not issued for the FTP host name, hence -k; the session is still encrypted.
+          find . -type f | sed 's|^\./||' | while IFS= read -r f; do
+            enc=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$f")
+            curl -sS --ssl-reqd -k --ftp-create-dirs --user "$FTP_USER:$FTP_PASSWORD" -T "$f" "ftp://$FTP_HOST/preview/$WCR/$enc"
+            echo "uploaded $f"
+          done
+          echo "url=https://wecanwewillfdn.org$path" >> "$GITHUB_OUTPUT"
+          code=$(curl -s -o /dev/null -w '%{http_code}' "https://wecanwewillfdn.org$path")
+          [ "$code" = 200 ] || { echo "Preview returned HTTP $code"; exit 1; }
+
+      - name: Report back to the ERP
+        run: |
+          SUMMARY=$(cat .wcr-summary.md 2>/dev/null || echo "Change made; no summary written.")
+          curl -fsS -H "Authorization: $ERP_AUTH" "$ERP_URL/api/method/techniti.website_requests.api.report" \
+            --data-urlencode "name=$WCR" --data-urlencode "stage=make" --data-urlencode "ok=1" \
+            --data-urlencode "preview_url=${{ steps.preview.outputs.url }}" \
+            --data-urlencode "pr_url=${{ steps.pr.outputs.url }}" \
+            --data-urlencode "summary=$SUMMARY" --data-urlencode "log=$RUN_URL"
+
+      - name: Report the failure to the ERP
+        if: failure()
+        run: |
+          curl -sS -H "Authorization: $ERP_AUTH" "$ERP_URL/api/method/techniti.website_requests.api.report" \
+            --data-urlencode "name=$WCR" --data-urlencode "stage=make" --data-urlencode "ok=0" \
+            --data-urlencode "log=Making the change failed. Details: $RUN_URL" || true

@@ -1,0 +1,85 @@
+# Started by the ERP when an approver clicks Publish on a Website Change Request.
+# Merges request/<WCR> into `website`, uploads only the files that merge changed, and removes the preview.
+# It never deletes anything on the live site and never uploads PHP, .htaccess or the server-only folders.
+name: Website - publish
+
+on:
+  repository_dispatch:
+    types: [wcr-publish]
+
+concurrency:
+  group: wcr-${{ github.event.client_payload.request }}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  WCR: ${{ github.event.client_payload.request }}
+  ERP_URL: ${{ secrets.ERP_URL }}
+  ERP_AUTH: token ${{ secrets.ERP_API_KEY }}:${{ secrets.ERP_API_SECRET }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  FTP_HOST: ${{ secrets.FTP_HOST }}
+  FTP_USER: ${{ secrets.FTP_USER }}
+  FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check request id
+        run: '[[ "$WCR" =~ ^WCR-[0-9]+$ ]] || { echo "Bad request id: $WCR"; exit 1; }'
+
+      - uses: actions/checkout@v4
+        with:
+          ref: website
+          fetch-depth: 0
+
+      - name: Merge the PR
+        run: |
+          PR=$(gh pr list --head "request/$WCR" --base website --state open --json number -q '.[0].number')
+          [ -n "$PR" ] || { echo "No open PR for request/$WCR"; exit 1; }
+          echo "BEFORE=$(git rev-parse origin/website)" >> "$GITHUB_ENV"
+          gh pr merge "$PR" --merge --delete-branch
+          git fetch -q origin website
+          git checkout -q origin/website
+
+      - name: Upload the changed files to the live site
+        run: |
+          git diff --name-only --diff-filter=AMR "$BEFORE" HEAD > "$RUNNER_TEMP/files.txt"
+          cat "$RUNNER_TEMP/files.txt"
+          # Same allow-list as the make-change check, plus a hard block on server code and server-only folders.
+          grep -E '^(.+\.(html|css|js)|images/.+)$' "$RUNNER_TEMP/files.txt" \
+            | grep -Ev '\.php$|(^|/)\.htaccess$|^(admin|db|erp|sym|task|cgi-bin|razorpay-php|PHPMailer|preview)/|^\.' \
+            > "$RUNNER_TEMP/upload.txt" || true
+          [ -s "$RUNNER_TEMP/upload.txt" ] || { echo "Nothing to upload."; exit 1; }
+          # Hostinger's FTP certificate is not issued for the FTP host name, hence -k; the session is still encrypted.
+          while IFS= read -r f; do
+            enc=$(python3 -c 'import sys, urllib.parse; print(urllib.parse.quote(sys.argv[1]))' "$f")
+            curl -sS --ssl-reqd -k --ftp-create-dirs --user "$FTP_USER:$FTP_PASSWORD" -T "$f" "ftp://$FTP_HOST/$enc"
+            echo "uploaded $f"
+          done < "$RUNNER_TEMP/upload.txt"
+
+      - name: Remove the preview
+        continue-on-error: true
+        run: |
+          sudo apt-get install -y -qq lftp >/dev/null
+          lftp -c "set ftp:ssl-force true; set ssl:verify-certificate no; open -u \"$FTP_USER\",\"$FTP_PASSWORD\" \"$FTP_HOST\"; rm -r -f \"preview/$WCR\""
+
+      - name: Report back to the ERP
+        run: |
+          LIST=$(sed 's/^/- /' "$RUNNER_TEMP/upload.txt")
+          curl -fsS -H "Authorization: $ERP_AUTH" "$ERP_URL/api/method/techniti.website_requests.api.report" \
+            --data-urlencode "name=$WCR" --data-urlencode "stage=publish" --data-urlencode "ok=1" \
+            --data-urlencode "log=Published these files: $LIST
+
+          Details: $RUN_URL"
+
+      - name: Report the failure to the ERP
+        if: failure()
+        run: |
+          curl -sS -H "Authorization: $ERP_AUTH" "$ERP_URL/api/method/techniti.website_requests.api.report" \
+            --data-urlencode "name=$WCR" --data-urlencode "stage=publish" --data-urlencode "ok=0" \
+            --data-urlencode "log=Publishing failed. Details: $RUN_URL" || true
