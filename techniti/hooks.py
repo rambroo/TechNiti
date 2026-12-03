@@ -88,8 +88,11 @@ doctype_js = {
 # before_install = "techniti.install.before_install"
 # after_install = "techniti.install.after_install"
 
-# Roles, the "Volunteer" Employment Type and the volunteer masters
-after_migrate = "techniti.volunteer.setup.after_migrate"
+# Roles, the "Volunteer" Employment Type and the volunteer masters; website request roles and workflow
+after_migrate = [
+	"techniti.volunteer.setup.after_migrate",
+	"techniti.website_requests.setup.after_migrate",
+]
 
 # Uninstallation
 # ------------

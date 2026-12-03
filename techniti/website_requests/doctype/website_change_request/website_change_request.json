@@ -1,0 +1,191 @@
+{
+ "actions": [],
+ "autoname": "WCR-.#####",
+ "creation": "2026-12-03 10:00:00.000000",
+ "description": "A change to wecanwewillfdn.org. Once approved, Claude makes the change and posts a preview here; Publish puts it live.",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "page_url",
+  "column_break_1",
+  "priority",
+  "requested_by",
+  "section_change",
+  "change_description",
+  "review_section",
+  "reviewer_comment",
+  "result_section",
+  "preview_url",
+  "pr_url",
+  "column_break_2",
+  "published_on",
+  "change_summary",
+  "deploy_log",
+  "workflow_state"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title",
+   "reqd": 1
+  },
+  {
+   "description": "e.g. https://wecanwewillfdn.org/our-team.html. Write \"new page\" or \"all pages\" if it is not one page.",
+   "fieldname": "page_url",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Page"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Medium",
+   "fieldname": "priority",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Priority",
+   "options": "Low\nMedium\nHigh"
+  },
+  {
+   "default": "__user",
+   "fieldname": "requested_by",
+   "fieldtype": "Link",
+   "label": "Requested By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_change",
+   "fieldtype": "Section Break",
+   "label": "What to change"
+  },
+  {
+   "description": "Say exactly what should change. Attach new photos or files to this request with the Attachments button on the left.",
+   "fieldname": "change_description",
+   "fieldtype": "Text Editor",
+   "label": "Change Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "review_section",
+   "fieldtype": "Section Break",
+   "label": "Review"
+  },
+  {
+   "description": "Needed for Request Changes: what is wrong with the preview.",
+   "fieldname": "reviewer_comment",
+   "fieldtype": "Small Text",
+   "label": "Reviewer Comment"
+  },
+  {
+   "fieldname": "result_section",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "fieldname": "preview_url",
+   "fieldtype": "Data",
+   "label": "Preview",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "pr_url",
+   "fieldtype": "Data",
+   "label": "Code Change (GitHub)",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "published_on",
+   "fieldtype": "Datetime",
+   "label": "Published On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "change_summary",
+   "fieldtype": "Long Text",
+   "label": "What Claude Changed",
+   "read_only": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "deploy_log",
+   "fieldtype": "Long Text",
+   "label": "Log",
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Workflow State",
+   "no_copy": 1,
+   "options": "Workflow State"
+  }
+ ],
+ "links": [],
+ "modified": "2026-12-03 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Website Requests",
+ "name": "Website Change Request",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Approver",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Website Requester",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Website Bot",
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}
