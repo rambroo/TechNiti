@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+<head>
+    <meta charset="utf-8">
+    <title>Donate | We Can We Will Foundation</title>
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style-2.css" rel="stylesheet">
+    <link href="css/responsive.css" rel="stylesheet">
+    <link href="css/color.css" rel="stylesheet">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <script src="https://use.fontawesome.com/6fc894b9de.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" data-auto-a11y="true"></script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TE8ZQEFN6C"></script>
+    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-TE8ZQEFN6C');</script>
+
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '1901911763674802');
+    fbq('track', 'PageView');
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1901911763674802&ev=PageView&noscript=1"
+    /></noscript>
+    <!-- End Meta Pixel Code -->
+</head>
+
+<style>
+* { box-sizing: border-box; }
+
+/* ── Hero — premium light ── */
+.lp-hero {
+    background-color: #fff;
+    background-image:
+        radial-gradient(1100px 420px at 12% -15%, #e9f8f1 0%, rgba(233,248,241,0) 62%),
+        radial-gradient(900px 400px at 100% 0%, #f4f8ff 0%, rgba(244,248,255,0) 58%),
+        linear-gradient(180deg, #ffffff 0%, #f9fcfb 100%);
+    padding: 60px 0 55px;
+    border-bottom: 1px solid #eef3f0;
+}
+.lp-hero .cert-badge {
+    display: inline-block;
+    background: #fff;
+    border: 1px solid #d9ece3;
+    color: #155738;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 30px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 10px rgba(11,51,38,0.06);
+}
+.lp-hero .cert-badge i { color: #1a9c68; }
+.lp-hero h1 { font-size: 38px; font-weight: 800; color: #101f1a; line-height: 1.3; margin-bottom: 16px; }
+.lp-hero h1 span { color: #1a9c68; }
+.lp-hero p { font-size: 16px; color: #4d5c56; line-height: 1.9; margin-bottom: 26px; }
+.lp-hero .trust-row { font-size: 13px; color: #7d8c86; margin-top: 16px; }
+.lp-hero .trust-row i { color: #1a9c68; margin-right: 5px; }
+
+/* Hero video */
+.hero-video-wrap {
+    position: relative;
+    padding-bottom: 56.15%;
+    height: 0;
+    overflow: hidden;
+    border-radius: 14px;
+    box-shadow: 0 14px 40px rgba(11,51,38,0.14);
+    background: #0b3326;
+}
+.hero-video-wrap iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; }
+.hero-video-cap { font-size: 13px; color: #7d8c86; text-align: center; margin: 12px 0 0; }
+.hero-video-cap i { color: #1a9c68; margin-right: 5px; }
+
+/* ── Donate form section ── */
+.lp-form-section { background: #f8faf9; padding: 60px 0; border-bottom: 1px solid #eaefec; }
+
+/* Donate Card */
+.dc { background: #fff; border-radius: 14px; padding: 30px 28px; box-shadow: 0 4px 24px rgba(0,0,0,0.10); border-top: 4px solid #3cc88f; }
+.dc h3 { font-size: 20px; font-weight: 700; color: #111; margin-bottom: 4px; }
+.dc .dc-sub { font-size: 13px; color: #999; margin-bottom: 20px; }
+
+/* ── Amount selector ─────────────────────────────────────── */
+.amt-head { display:flex; align-items:baseline; justify-content:space-between; gap:12px; margin: 4px 0 11px; }
+.amt-head .t { font-size:12px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; color:#6b7c75; }
+.amt-head .n { font-size:11.5px; color:#a3ada8; }
+
+.amt-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin:0 0 10px; }
+.amt-grid input[type="radio"] { position:absolute; opacity:0; width:0; height:0; pointer-events:none; }
+.amt-cell { position:relative; }
+.amt-cell--wide { grid-column:span 3; }
+
+.amt-grid label {
+    position:relative;
+    display:flex; align-items:center; justify-content:center;
+    height:60px; margin:0; padding:0 6px;
+    border:1.5px solid #e2e8e5; border-radius:13px;
+    background:linear-gradient(180deg,#fff 0%,#fcfdfc 100%);
+    font-size:21px; font-weight:800; color:#16241f; letter-spacing:-.02em;
+    font-variant-numeric:tabular-nums;
+    cursor:pointer; overflow:visible;
+    transition:border-color .2s, transform .2s cubic-bezier(.4,0,.2,1), box-shadow .2s, background .2s;
+}
+.amt-grid label .cur { font-size:15px; font-weight:600; color:#9aa5a0; margin-right:2px; transition:color .2s; }
+.amt-grid label:hover { border-color:#9adcc0; transform:translateY(-2px); box-shadow:0 8px 18px -10px rgba(11,51,38,.35); }
+
+/* selected */
+.amt-grid input:checked + label {
+    border-color:#1a7a50;
+    background:linear-gradient(135deg,#3cc88f 0%,#1a7a50 100%);
+    color:#fff;
+    box-shadow:0 10px 24px -10px rgba(26,122,80,.65);
+}
+.amt-grid input:checked + label .cur { color:rgba(255,255,255,.75); }
+.amt-grid input:checked + label::after {
+    content:'\f00c'; font-family:'Font Awesome 5 Free'; font-weight:900;
+    position:absolute; top:7px; right:9px; font-size:9px; color:rgba(255,255,255,.85);
+}
+.amt-grid input:focus-visible + label { outline:2px solid #1a7a50; outline-offset:2px; }
+
+/* most-donated tile */
+.amt-cell.is-popular label {
+    border-color:#8fd9ba;
+    background:linear-gradient(180deg,#f3fcf8 0%,#fff 100%);
+    box-shadow:0 0 0 3px rgba(60,200,143,.10);
+}
+.amt-cell.is-popular input:checked + label { box-shadow:0 10px 24px -10px rgba(26,122,80,.65); }
+.amt-ribbon {
+    position:absolute; top:-10px; left:50%; transform:translateX(-50%); z-index:3;
+    display:inline-flex; align-items:center; gap:4px;
+    background:linear-gradient(135deg,#3cc88f,#126642);
+    color:#fff; font-size:9px; font-weight:700; letter-spacing:.07em; text-transform:uppercase;
+    padding:4px 10px; border-radius:20px; white-space:nowrap; line-height:1;
+    box-shadow:0 3px 9px rgba(18,102,66,.4);
+    pointer-events:none;
+}
+.amt-ribbon i { font-size:8px; }
+
+.amt-note { display:flex; align-items:center; gap:7px; font-size:12px; color:#7d8c86; margin:0 0 16px; line-height:1.6; }
+.amt-note i { color:#3cc88f; font-size:11px; flex-shrink:0; }
+
+/* Selected total display */
+.total-pill { background: #edfaf4; border: 1px solid #b8e8d0; border-radius: 8px; padding: 10px 14px; font-size: 14px; font-weight: 600; color: #155738; margin-bottom: 14px; display: none; }
+
+/* Fields */
+.dc-field { margin-bottom: 12px; }
+.dc-field > label { font-size: 12px; font-weight: 600; color: #666; display: block; margin-bottom: 5px; }
+.dc-field input { display: block; width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 14px; color: #333; outline: none; transition: border 0.2s; }
+.dc-field input:focus { border-color: #3cc88f; }
+.dc-select { display: block; width: 100%; padding: 10px 12px; border: 1.5px solid #ddd; border-radius: 8px; font-size: 14px; color: #333; outline: none; background: #fff; transition: border 0.2s; }
+.dc-select:focus { border-color: #3cc88f; }
+.dc-field .note { font-size: 11px; color: #aaa; margin: 3px 0 0; }
+
+.dc-btn { display: block; width: 100%; padding: 15px; background: linear-gradient(135deg, #3cc88f, #1a7a50); color: #fff; border: none; border-radius: 10px; font-size: 17px; font-weight: 700; cursor: pointer; margin-top: 6px; }
+.dc-btn:hover { opacity: 0.9; }
+.secure-note { text-align: center; font-size: 11px; color: #ccc; margin-top: 10px; }
+
+/* Left: benefits */
+.form-intro h2 { font-size: 28px; font-weight: 800; color: #111; line-height: 1.35; margin-bottom: 14px; }
+.form-intro h2 span { color: #3cc88f; }
+.form-intro p { font-size: 15px; color: #555; line-height: 1.8; margin-bottom: 20px; }
+.benefit-list { list-style: none; padding: 0; margin: 0 0 26px; }
+.benefit-list li { padding: 9px 0 9px 24px; position: relative; font-size: 15px; color: #444; border-bottom: 1px solid #f0f0f0; }
+.benefit-list li:last-child { border-bottom: none; }
+.benefit-list li::before { content: '\f058'; font-family: 'Font Awesome 5 Free'; font-weight: 900; position: absolute; left: 0; color: #3cc88f; font-size: 14px; top: 11px; }
+
+/* ── Stats bar ── */
+.stats-sec { background: #fff; padding: 40px 0; border-bottom: 1px solid #eef3f0; }
+.stats-flex-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+.stats-flex-grid .stat-block {
+    flex: 1 1 calc(16.66% - 12px);
+    min-width: 0;
+    background: #f8fcfa;
+    border: 1px solid #e6efeb;
+    border-radius: 12px;
+    text-align: center;
+    padding: 20px 10px;
+    box-sizing: border-box;
+    transition: all 0.2s;
+}
+.stats-flex-grid .stat-block:hover { background: #f1f9f5; box-shadow: 0 6px 18px rgba(11,51,38,0.07); }
+.stat-num { font-size: 26px; font-weight: 800; color: #1a7a50; line-height: 1; margin-bottom: 6px; }
+.stat-lbl { font-size: 12px; color: #6b7c75; line-height: 1.5; }
+
+/* Tablet: 3 per row */
+@media (max-width: 991px) {
+    .stats-flex-grid .stat-block { flex: 1 1 calc(33.33% - 12px); }
+}
+/* Mobile: 3 per row (compact) */
+@media (max-width: 600px) {
+    .stats-flex-grid { gap: 8px; }
+    .stats-flex-grid .stat-block { flex: 1 1 calc(33.33% - 8px); padding: 14px 6px; border-radius: 8px; }
+    .stat-num { font-size: 18px !important; }
+    .stat-lbl { font-size: 10px; }
+}
+
+/* ── Common ── */
+.lp-sec { padding: 70px 0; }
+.lp-sec-sm { padding: 50px 0; }
+.bg-green-light { background: #f8faf9; }
+.bg-dark-grad { background: linear-gradient(135deg, #0b3326, #1e7a50); }
+
+.tag-label { display: inline-block; background: #edfaf4; color: #1a7a50; font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px; }
+.tag-label.light { background: rgba(255,255,255,0.12); color: #a8f0d4; }
+
+.sec-h { font-size: 30px; font-weight: 800; color: #111; line-height: 1.35; margin-bottom: 12px; }
+.sec-h span { color: #3cc88f; }
+.sec-h.white { color: #fff; }
+.sec-p { font-size: 15px; color: #666; line-height: 1.85; margin-bottom: 24px; }
+.sec-p.white { color: rgba(255,255,255,0.8); }
+
+/* Checklist */
+.chk-list { list-style: none; padding: 0; margin: 0 0 28px; }
+.chk-list li { display: flex; gap: 10px; padding: 9px 0; font-size: 15px; color: #444; border-bottom: 1px solid #f2f2f2; align-items: flex-start; }
+.chk-list li:last-child { border-bottom: none; }
+.chk-dot { width: 20px; height: 20px; background: #3cc88f; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px; }
+.chk-dot i { color: #fff; font-size: 10px; }
+
+/* Program cards */
+.prog-card { background: #fff; border-radius: 12px; padding: 24px 20px; box-shadow: 0 2px 14px rgba(0,0,0,0.07); border-top: 4px solid #3cc88f; margin-bottom: 24px; }
+.prog-icon { width: 48px; height: 48px; background: #edfaf4; border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+.prog-icon i { font-size: 20px; color: #3cc88f; }
+.prog-icon .emo { font-size: 24px; line-height: 1; }
+.prog-card h4 { font-size: 16px; font-weight: 700; color: #111; margin-bottom: 8px; }
+.prog-card p { font-size: 14px; color: #666; line-height: 1.7; margin: 0; }
+
+/* Impact list */
+.imp-list { list-style: none; padding: 0; margin: 0 0 26px; }
+.imp-list li { padding: 8px 0 8px 22px; position: relative; font-size: 15px; color: #444; border-bottom: 1px solid #f2f2f2; }
+.imp-list li:last-child { border-bottom: none; }
+.imp-list li::before { content: ''; position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 8px; height: 8px; background: #3cc88f; border-radius: 50%; }
+
+/* Emotional */
+.emo-sec {
+    padding: 80px 0;
+    background-color: #fff;
+    background-image:
+        radial-gradient(900px 380px at 50% -20%, #eaf8f1 0%, rgba(234,248,241,0) 65%),
+        linear-gradient(180deg, #fbfefd 0%, #f2faf6 100%);
+    text-align: center;
+    border-top: 1px solid #eef3f0;
+    border-bottom: 1px solid #eef3f0;
+}
+.emo-sec p { font-size: 18px; line-height: 2; color: #4d5c56; margin-bottom: 14px; }
+.emo-sec .em-big { font-size: 22px; font-weight: 700; color: #0b3326; }
+.emo-sec .em-green { color: #1a7a50; }
+
+/* Trust */
+.trust-row-item { display: flex; align-items: center; gap: 9px; padding: 8px 0; font-size: 14px; color: #444; border-bottom: 1px solid #f2f2f2; }
+.trust-row-item:last-child { border-bottom: none; }
+.trust-row-item i { color: #3cc88f; font-size: 14px; flex-shrink: 0; }
+.partner-pill { display: inline-block; background: #edfaf4; border: 1px solid #b8e8d0; color: #155738; font-size: 13px; font-weight: 600; padding: 6px 14px; border-radius: 20px; margin: 4px 4px 4px 0; }
+
+/* Steps */
+.step-box { text-align: center; padding: 0 12px; margin-bottom: 30px; }
+.step-num { width: 54px; height: 54px; background: #3cc88f; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: #fff; margin: 0 auto 16px; box-shadow: 0 4px 14px rgba(60,200,143,0.3); }
+.step-box h4 { font-size: 15px; font-weight: 700; color: #111; margin-bottom: 8px; }
+.step-box p { font-size: 14px; color: #666; line-height: 1.7; }
+
+/* FAQ */
+.faq-wrap { max-width: 750px; margin: 0 auto; }
+.faq-item { border: 1px solid #e5e5e5; border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+.faq-btn { width: 100%; background: #fff; border: none; text-align: left; padding: 17px 20px; font-size: 15px; font-weight: 600; color: #111; cursor: pointer; display: flex; justify-content: space-between; align-items: center; }
+.faq-btn:hover { background: #f9fdf9; }
+.faq-btn i { color: #3cc88f; font-size: 13px; transition: transform 0.2s; flex-shrink: 0; }
+.faq-btn.open i { transform: rotate(180deg); }
+.faq-ans { display: none; padding: 4px 20px 18px; font-size: 14px; color: #555; line-height: 1.85; }
+.faq-ans.open { display: block; }
+
+/* Final CTA */
+.cta-sec {
+    background-color: #fff;
+    background-image:
+        radial-gradient(800px 340px at 50% 0%, #eef9f4 0%, rgba(238,249,244,0) 65%),
+        linear-gradient(180deg, #fbfdfc 0%, #f4f9f7 100%);
+    padding: 80px 0;
+    text-align: center;
+    border-top: 1px solid #eef3f0;
+}
+.cta-sec h2 { font-size: 32px; font-weight: 800; color: #0b3326; margin-bottom: 14px; line-height: 1.3; }
+.cta-sec p { font-size: 16px; color: #444; max-width: 600px; margin: 0 auto 30px; line-height: 1.85; }
+
+/* Buttons */
+.btn-cta { display: inline-block; background: linear-gradient(135deg, #3cc88f, #1a7a50); color: #fff; font-size: 16px; font-weight: 700; padding: 14px 40px; border-radius: 50px; text-decoration: none; box-shadow: 0 6px 20px rgba(60,200,143,0.3); transition: all 0.2s; }
+.btn-cta:hover { color: #fff; text-decoration: none; transform: translateY(-2px); }
+.btn-outline { display: inline-block; border: 2px solid #3cc88f; color: #3cc88f; font-size: 15px; font-weight: 700; padding: 12px 32px; border-radius: 50px; text-decoration: none; margin-left: 12px; transition: all 0.2s; }
+.btn-outline:hover { background: #3cc88f; color: #fff; text-decoration: none; }
+
+/* Instagram reels row */
+.reel-row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+.reel-item { flex: 1; min-width: 0; }
+.reel-label {
+    font-size: 13px;
+    font-weight: 700;
+    color: #1a7a50;
+    margin-bottom: 10px;
+}
+.reel-label i { margin-right: 6px; }
+@media (max-width: 767px) {
+    .reel-row {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        flex-wrap: nowrap;
+        gap: 14px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+    }
+    .reel-row::-webkit-scrollbar { display: none; }
+    .reel-item { flex: 0 0 80vw; min-width: 80vw; }
+}
+
+/* Logo bar (no header) */
+.lp-logo-bar { background: #fff; padding: 14px 0; border-bottom: 1px solid #eee; }
+.lp-logo-bar img { height: 50px; }
+
+/* Photo scroll strip — desktop grid, mobile horizontal scroll */
+.photo-scroll-wrap {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.photo-scroll-wrap .ps-img {
+    flex: 1 1 calc(25% - 12px);
+    min-width: 0;
+}
+.photo-scroll-wrap .ps-img img {
+    width: 100%;
+    border-radius: 12px;
+    aspect-ratio: 1;
+    object-fit: cover;
+    display: block;
+}
+@media (max-width: 600px) {
+    .lp-logo-bar { display: none; }
+    .photo-scroll-wrap {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 10px;
+        padding-bottom: 8px;
+        scrollbar-width: none;
+    }
+    .photo-scroll-wrap::-webkit-scrollbar { display: none; }
+    .photo-scroll-wrap .ps-img {
+        flex: 0 0 65vw;
+        min-width: 65vw;
+    }
+}
+
+@media (max-width: 767px) {
+    .lp-hero { padding: 40px 0 40px; }
+    .lp-hero h1 { font-size: 26px; }
+    .btn-outline { margin-left: 0; margin-top: 10px; }
+    .form-intro { margin-bottom: 30px; }
+    .amt-grid label { font-size: 18px; height: 54px; }
+    .amt-grid { gap: 8px; }
+
+}
+
+@media (max-width: 400px) {
+    .amt-ribbon { font-size: 8px; padding: 3px 7px; letter-spacing: 0.03em; }
+    .amt-grid label { font-size: 17px; }
+}
+</style>
+
+<body>
+<div class="page-wrapper">
+
+<!-- ═══ LOGO BAR (no full header — LP style) ══════════════════════ -->
+<div class="lp-logo-bar">
+    <div class="auto-container">
+        <div class="row clearfix" style="align-items:center;">
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                <a href="index.html"><img src="images/logo_4.png" alt="We Can We Will Foundation"></a>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6" style="text-align:right;">
+                <a href="#donate-section" class="btn-cta" style="font-size:14px;padding:10px 24px;">Donate Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- ═══ HERO BANNER ══════════════════════════════════════════════ -->
+<section class="lp-hero">
+    <div class="auto-container">
+        <div class="row clearfix" style="align-items:center;">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <span class="cert-badge"><i class="fas fa-certificate"></i>&nbsp; 12A &amp; 80G Certified NGO &nbsp;|&nbsp; Mumbai-based nonprofit since 2016</span>
+                <h1>Small Contributions.<br>Big Changes. <span>Real Impact.</span></h1>
+                <p>Join We Can We Will Foundation in creating meaningful change through education, food support, healthcare assistance and social welfare programs.</p>
+                <a href="#donate-section" class="btn-cta">Donate Now</a>
+                <div class="trust-row" style="margin-top:18px;">
+                    <i class="fas fa-shield-alt"></i> Secure payment &nbsp;&nbsp;
+                    <i class="fas fa-file-invoice"></i> 80G tax receipt &nbsp;&nbsp;
+                    <i class="fas fa-lock"></i> Secured by Razorpay
+                </div>
+            </div>
+
+            <!-- 10 Years Journey video -->
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="hero-video-wrap" style="margin-top:20px;">
+                    <iframe loading="lazy" srcdoc="<style>
+                        *{padding:0;margin:0;overflow:hidden;}
+                        body, html{height:100%;}
+                        img, svg{position:absolute;width:100%;top:0;bottom:0;margin:auto;}
+                        svg{filter: drop-shadow(1px 1px 10px hsl(206.5, 70.7%, 8%));transition: all 250ms ease-in-out;}
+                        body:hover svg{filter: drop-shadow(1px 1px 10px hsl(206.5, 0%, 10%));transform:scale(1.2);}
+                    </style>
+                    <a href='https://www.youtube.com/embed/pGUYR_MUFJ0?autoplay=1'>
+                        <img src='images/projects/index/10years.png' alt='WE CAN WE WILL FOUNDATION 10 YEARS JOURNEY'>
+                        <svg xmlns='http://www.w3.org/2000/svg' width='64' height='64' stroke='#ffffff' viewBox='0 0 512 512'><path fill='#63E6BE' d='M464 256A208 208 0 1 0 48 256a208 208 0 1 0 416 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zM188.3 147.1c7.6-4.2 16.8-4.1 24.3 .5l144 88c7.1 4.4 11.5 12.1 11.5 20.5s-4.4 16.1-11.5 20.5l-144 88c-7.4 4.5-16.7 4.7-24.3 .5s-12.3-12.2-12.3-20.9V168c0-8.7 4.7-16.7 12.3-20.9z'/></svg>
+                    </a>" src="https://www.youtube.com/embed/pGUYR_MUFJ0?si=XrUuD_2QO-ttS_Gf"
+                        title="WE CAN WE WILL FOUNDATION 10 YEARS JOURNEY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                </div>
+                <p class="hero-video-cap"><i class="fas fa-play-circle"></i> Watch our 10 years journey</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ STATS — dark blocks, 3 per row on all screen sizes ══════ -->
+<section class="stats-sec">
+    <div class="auto-container">
+        <div class="stats-flex-grid">
+            <div class="stat-block">
+                <div class="stat-num">500+</div>
+                <div class="stat-lbl">Children impacted<br>every week</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num">5,000+</div>
+                <div class="stat-lbl">Students supported<br>since 2016</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num" style="font-size:18px;">1,88,920+</div>
+                <div class="stat-lbl">Hours of learning<br>completed</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num">2,500+</div>
+                <div class="stat-lbl">Educators<br>associated</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num">350+</div>
+                <div class="stat-lbl">Google<br>reviews</div>
+            </div>
+            <div class="stat-block">
+                <div class="stat-num" style="font-size:16px;">12A &amp; 80G</div>
+                <div class="stat-lbl">Certified<br>foundation</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ DONATE FORM SECTION ══════════════════════════════════════ -->
+<section class="lp-form-section" id="donate-section">
+    <div class="auto-container">
+        <div class="row clearfix">
+
+            <!-- Left: benefits -->
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="form-intro">
+                    <span class="tag-label">Make a Difference</span>
+                    <h2 class="sec-h">Your Support Can <span>Create Real Change</span></h2>
+                    <p>Your support helps We Can We Will Foundation provide essential support, care and opportunities to children, families and communities in need.</p>
+                    <h4 style="font-size:15px;font-weight:700;color:#111;margin:0 0 8px;">Your Donation Can Support:</h4>
+                    <ul class="benefit-list">
+                        <li>Student Education &amp; Learning Support</li>
+                        <li>Food Drives &amp; Essential Nutrition</li>
+                        <li>Elder Care &amp; Senior Support</li>
+                        <li>Medical Equipment &amp; Healthcare Support</li>
+                        <li>Skill Development &amp; Mentorship</li>
+                        <li>Community Welfare &amp; Essential Needs</li>
+                        <li>Support for Children &amp; Families in Need</li>
+                        <li>80G Tax Exemption Receipt</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Right: donate card — ONE-TIME ONLY -->
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <div class="dc" id="donate-form-card">
+                    <h3>Make a Donation</h3>
+                    <p class="dc-sub">Support our work — choose your amount</p>
+
+                    <!-- Shown when donate-payment-db.php bounces back with ?msg=1 -->
+                    <div id="submit-notice" style="display:none;background:#fdf2f2;border:1px solid #f3c9c9;border-radius:8px;padding:12px 14px;margin-bottom:16px;font-size:13px;color:#a33;line-height:1.6;">
+                        <strong>We couldn't start your payment.</strong><br>Please check your name, mobile number, email and donation amount, then try again.
+                    </div>
+
+                    <!-- Amount table: guaranteed 3 cols via HTML table -->
+                    <form method="post" id="lp-form" action="donate-payment-db.php">
+                        <input type="hidden" id="f-amt"  name="donateAmount" value="">
+                        <input type="hidden" name="moneyMaterial" value="Donation">
+                        <input type="hidden" name="paymentMode"   value="Online">
+                        <input type="hidden" name="returnTo"      value="donate.html">
+
+                        <div class="amt-head">
+                            <span class="t">Choose an amount</span>
+                            <span class="n">One-time or monthly</span>
+                        </div>
+
+                        <div class="amt-grid">
+                            <div class="amt-cell"><input type="radio" name="a" id="a1"><label for="a1"><span class="cur">₹</span>100</label></div>
+                            <div class="amt-cell is-popular"><input type="radio" name="a" id="a2"><label for="a2"><span class="amt-ribbon"><i class="fas fa-star"></i> Most donated</span><span class="cur">₹</span>250</label></div>
+                            <div class="amt-cell"><input type="radio" name="a" id="a3"><label for="a3"><span class="cur">₹</span>300</label></div>
+                            <div class="amt-cell"><input type="radio" name="a" id="a4"><label for="a4"><span class="cur">₹</span>500</label></div>
+                            <div class="amt-cell"><input type="radio" name="a" id="a5"><label for="a5"><span class="cur">₹</span>1,000</label></div>
+                            <div class="amt-cell"><input type="radio" name="a" id="a6"><label for="a6"><span class="cur">₹</span>2,000</label></div>
+                            <div class="amt-cell amt-cell--wide"><input type="radio" name="a" id="a7"><label for="a7"><span class="cur">₹</span>4,500</label></div>
+                        </div>
+
+                        <p class="amt-note"><i class="fas fa-heart"></i> <span>&#8377;250 is the amount most of our donors choose.</span></p>
+
+                        <!-- Custom amount -->
+                        <div class="dc-field" style="margin-bottom:14px;">
+                            <label>Or enter a custom amount (₹)</label>
+                            <input type="number" id="custom-amt" placeholder="e.g. 750" min="1" style="border:2px solid #ddd;">
+                        </div>
+
+                        <div class="total-pill" id="total-pill">
+                            You are donating: <strong id="total-val">₹0</strong>
+                        </div>
+
+                        <div class="dc-field">
+                            <label>Preferred cause <span style="color:#aaa;font-weight:400;">(optional)</span></label>
+                            <select name="donateCategory" class="dc-select">
+                                <option value="Where Needed Most">Where needed most</option>
+                                <option value="Student Education Support">Student Education Support</option>
+                                <option value="Food Drive Initiatives">Food Drive Initiatives</option>
+                                <option value="Old Age Care Support">Old Age Care Support</option>
+                                <option value="Medical &amp; Healthcare Support">Medical &amp; Healthcare Support</option>
+                                <option value="Community Welfare">Community Welfare</option>
+                            </select>
+                        </div>
+                        <div class="dc-field">
+                            <label>Full Name *</label>
+                            <input type="text" name="name" placeholder="Your full name" required>
+                        </div>
+                        <div class="dc-field">
+                            <label>Mobile Number *</label>
+                            <input type="number" name="contact" placeholder="10-digit mobile number" required>
+                        </div>
+                        <div class="dc-field">
+                            <label>Email Address *</label>
+                            <input type="email" name="email" placeholder="your@email.com" required>
+                        </div>
+                        <div class="dc-field">
+                            <label>PAN Card Number <span style="color:#aaa;font-weight:400;">(optional — for 80G receipt)</span></label>
+                            <input type="text" name="pan" placeholder="ABCDE1234F">
+                            <p class="note"><i class="fas fa-info-circle"></i> You can share this later to get your tax exemption receipt</p>
+                        </div>
+
+                        <!-- Monthly subscription toggle -->
+                        <div style="background:#f0faf6; border:1px solid #b8e8d0; border-radius:10px; padding:12px 14px; margin-bottom:14px;">
+                            <div style="display:flex; align-items:flex-start; gap:8px;">
+                                <input type="checkbox" id="monthly-toggle" name="accept-autodebit" style="margin-top:3px; accent-color:#3cc88f; flex-shrink:0;">
+                                <label for="monthly-toggle" style="font-size:13px; color:#155738; cursor:pointer; line-height:1.6;">
+                                    <strong>Make this a monthly donation</strong><br>
+                                    <!-- <span style="font-size:12px; color:#666;">Your selected amount will be auto-debited every month. First charge after 30 days (free trial). Cancel anytime.</span> -->
+                                </label>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="dc-btn" id="donate-btn">
+                            <i class="fas fa-heart" style="margin-right:7px;"></i> <span id="btn-text">Donate Now</span>
+                        </button>
+                    </form>
+
+                    <p class="secure-note"><i class="fas fa-lock"></i> Secured by Razorpay &nbsp;|&nbsp; 80G tax receipt provided</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ BHOOMI SECTION ══════════════════════════════════════════ -->
+<section class="lp-sec">
+    <div class="auto-container">
+        <div class="row clearfix">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <span class="tag-label">Our On-Ground Program</span>
+                <h2 class="sec-h">Bhoomi: Structured Education <span>For Every Child</span></h2>
+                <p class="sec-p">Bhoomi is our on-ground education initiative for children who need structured academic support and consistent guidance. Students receive daily academic learning, mentoring, skill exposure, and holistic development support.</p>
+                <ul class="chk-list">
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Assessing the student's learning capabilities</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Helping students develop regular learning habits</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Daily academic lectures at our premises</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Support for students from Standard 9th to 12th</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Activities like dance, MMA, meditation, and fitness</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Art and craft activities for creative development</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Mentorship for emotional and personal growth</li>
+                    <li><span class="chk-dot"><i class="fas fa-check"></i></span>Digital records to track lectures by volunteers</li>
+                </ul>
+                <a href="#donate-section" class="btn-cta">Donate to Support Education</a>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <img src="images/gallery/onground-education.jpg" style="width:100%;border-radius:14px;display:block;object-fit:cover;max-height:420px;margin-top:20px;" alt="Bhoomi on-ground education">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ PHOTO ROW ════════════════════════════════════════════════ -->
+<section class="lp-sec-sm bg-green-light">
+    <div class="auto-container">
+        <div class="row clearfix" style="margin-bottom:30px;">
+            <div class="col-lg-12" style="text-align:center;">
+                <span class="tag-label">Real Impact</span>
+                <h2 class="sec-h">Your donation helps create <span>more moments like these</span></h2>
+            </div>
+        </div>
+        <div class="photo-scroll-wrap">
+            <div class="ps-img"><img src="images/gallery/IMG_8892.jpg"    alt="Children learning"></div>
+            <div class="ps-img"><img src="images/gallery/IMG_8889.jpg"    alt="Education activity"></div>
+            <div class="ps-img"><img src="images/gallery/24_11_2025.jpeg" alt="Foundation program"></div>
+            <div class="ps-img"><img src="images/gallery/udaan_sunday.jpg" alt="Udaan program"></div>
+            <div class="ps-img"><img src="images/gallery/IMG_8891.jpg"    alt="Student activity"></div>
+            <div class="ps-img"><img src="images/gallery/24_11_2025_3.jpg" alt="Foundation event"></div>
+            <div class="ps-img"><img src="images/gallery/IMG_8894.jpg"    alt="Learning session"></div>
+            <div class="ps-img"><img src="images/gallery/24_11_2025_9.jpg" alt="Children program"></div>
+        </div>
+    </div>
+</section>
+<!-- ═══ INSTAGRAM REELS ══════════════════════════════════════════ -->
+<section class="lp-sec bg-green-light">
+    <div class="auto-container">
+        <div class="row clearfix" style="margin-bottom:36px; text-align:center;">
+            <div class="col-lg-12">
+                <span class="tag-label">See Our Work</span>
+                <h2 class="sec-h">Real Stories From <span>Our Programs</span></h2>
+                <p class="sec-p" style="max-width:560px; margin:0 auto;">Watch how we are making a difference — students sharing their experiences, learning in action, and your donations at work.</p>
+            </div>
+        </div>
+
+        <!-- Horizontal scroll on mobile, 3-col grid on desktop -->
+        <div class="reel-row">
+
+            <div class="reel-item">
+                <p class="reel-label"><i class="fas fa-play-circle"></i> Student sharing experience</p>
+                <blockquote class="instagram-media"
+                    data-instgrm-permalink="https://www.instagram.com/reel/DUBRDuViN_-/?utm_source=ig_embed"
+                    data-instgrm-version="14"
+                    style="background:#FFF;border:0;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,0.1);margin:0;max-width:100%;width:100%;">
+                </blockquote>
+            </div>
+
+            <div class="reel-item">
+                <p class="reel-label"><i class="fas fa-play-circle"></i> Distributing books</p>
+                <blockquote class="instagram-media"
+                    data-instgrm-permalink="https://www.instagram.com/reel/DK9yq40S_JV/?utm_source=ig_embed"
+                    data-instgrm-version="14"
+                    style="background:#FFF;border:0;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,0.1);margin:0;max-width:100%;width:100%;">
+                </blockquote>
+            </div>
+
+            <div class="reel-item">
+                <p class="reel-label"><i class="fas fa-play-circle"></i> Foundation in action</p>
+                <blockquote class="instagram-media"
+                    data-instgrm-permalink="https://www.instagram.com/reel/DXhBCv5jUHn/?utm_source=ig_embed"
+                    data-instgrm-version="14"
+                    style="background:#FFF;border:0;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,0.1);margin:0;max-width:100%;width:100%;">
+                </blockquote>
+            </div>
+
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <a href="https://www.instagram.com/wecanwewillfdn" target="_blank" class="btn-outline" style="margin-left:0;">
+                <i class="fab fa-instagram" style="margin-right:6px;"></i> Follow us on Instagram
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══ PROGRAMS GRID ════════════════════════════════════════════ -->
+<section class="lp-sec">
+    <div class="auto-container">
+        <div class="row clearfix" style="margin-bottom:40px;">
+            <div class="col-lg-10 col-md-12" style="margin:0 auto;float:none;text-align:center;">
+                <span class="tag-label">What We Offer</span>
+                <h2 class="sec-h">Your Donation Supports <span>More Than One Cause</span></h2>
+                <p class="sec-p">Your contribution helps us create meaningful change through education, care, support, and community development initiatives.</p>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="prog-card"><div class="prog-icon"><span class="emo">📚</span></div><h4>Student Education Support</h4><p>Helping students with educational resources, learning opportunities, and support for a better future.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="prog-card"><div class="prog-icon"><span class="emo">🍱</span></div><h4>Food Drive Initiatives</h4><p>Supporting food distribution drives and providing essential meals to communities in need.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="prog-card"><div class="prog-icon"><span class="emo">👵</span></div><h4>Old Age Care Support</h4><p>Providing care, assistance, and essential support to senior citizens.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="prog-card"><div class="prog-icon"><span class="emo">🏥</span></div><h4>Medical Equipment &amp; Healthcare Support</h4><p>Helping individuals with essential medical equipment and healthcare assistance.</p></div></div>
+        </div>
+        <div class="row clearfix" style="margin-top:16px;text-align:center;">
+            <div class="col-lg-12"><a href="#donate-section" class="btn-cta">Donate Now</a></div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- ═══ WHAT DONATION SUPPORTS ══════════════════════════════════ -->
+<section class="lp-sec bg-green-light">
+    <div class="auto-container">
+        <div class="row clearfix">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <span class="tag-label">Your Impact</span>
+                <h2 class="sec-h">What Your Donation <span>Can Support</span></h2>
+                <p class="sec-p">Your contribution helps us create meaningful change across education, food support, healthcare, and community welfare initiatives. A one-time donation can support:</p>
+                <ul class="imp-list">
+                    <li>Student education support &amp; learning resources</li>
+                    <li>Food drives and essential meal distribution</li>
+                    <li>Old age care and support initiatives</li>
+                    <li>Medical equipment and healthcare assistance</li>
+                </ul>
+                <p style="font-size:15px;color:#555;font-style:italic;margin-bottom:24px;">Every contribution helps us reach more people, provide essential support, and create a positive impact where it is needed the most.</p>
+                <a href="#donate-section" class="btn-cta">Donate Now</a>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <img src="images/projects/gyanjot_new.jpg" style="width:100%;border-radius:14px;display:block;object-fit:cover;max-height:420px;margin-top:20px;" alt="Education impact">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ EMOTIONAL ════════════════════════════════════════════════ -->
+<section class="emo-sec">
+    <div class="auto-container">
+        <div class="row clearfix">
+            <div class="col-lg-8 col-md-12" style="margin:0 auto;float:none;text-align:center;">
+                <span class="tag-label">Why It Matters</span>
+                <h2 class="sec-h" style="margin:14px 0 28px;">Every Person Deserves A Chance.<br><span>Your Support Makes That Possible.</span></h2>
+                <p>Every day, many individuals and families face challenges — lack of education, food insecurity, healthcare needs, and limited access to essential support.</p>
+                <p>With your c  ontribution, we can provide meaningful assistance through education support, food drives, healthcare initiatives, old age care, and community welfare programs.</p>
+                <p class="em-big">That is where your donation matters.</p>
+                <p class="em-green">You are not just making a donation.<br>You are giving hope, dignity, and an opportunity for a better tomorrow.<br>Together, we can create lasting change.</p>
+                <div style="margin-top:32px;"><a href="#donate-section" class="btn-cta">❤️ Support Our Mission</a></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ TRUST ════════════════════════════════════════════════════ -->
+<section class="lp-sec">
+    <div class="auto-container">
+        <div class="row clearfix">
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <span class="tag-label">About Us</span>
+                <h2 class="sec-h">Why You Can Trust <span>We Can We Will Foundation</span></h2>
+                <p class="sec-p">We have been working since 2016 to support disadvantaged children and communities through education and social welfare initiatives.</p>
+                <div class="row clearfix">
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> Mumbai-based nonprofit</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> Serving children since 2016</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> 12A &amp; 80G Certified</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> 500+ children weekly</div>
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-12">
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> 5,000+ students supported</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> 350+ Google reviews</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> Partnered with NGOs &amp; schools</div>
+                        <div class="trust-row-item"><i class="fas fa-check-circle"></i> Education, hunger care &amp; more</div>
+                    </div>
+                </div>
+                <h4 style="font-size:14px;font-weight:700;color:#111;margin:20px 0 10px;">Our Network Includes</h4>
+                <div>
+                    <span class="partner-pill">First Light Social Foundation</span>
+                    <span class="partner-pill">Rise Against Hunger India</span>
+                    <span class="partner-pill">Naravane School</span>
+                    <span class="partner-pill">Meet India Foundation</span>
+                </div>
+            </div>
+            <div class="col-lg-6 col-md-12 col-sm-12">
+                <img src="images/projects/himalaya.webp" style="width:100%;border-radius:14px;display:block;object-fit:cover;max-height:420px;margin-top:20px;" alt="We Can We Will Foundation team">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ STEPS ════════════════════════════════════════════════════ -->
+<section class="lp-sec bg-green-light">
+    <div class="auto-container">
+        <div class="row clearfix" style="margin-bottom:44px;text-align:center;">
+            <div class="col-lg-12">
+                <span class="tag-label">Process</span>
+                <h2 class="sec-h">What Happens After <span>You Donate?</span></h2>
+            </div>
+        </div>
+        <div class="row clearfix">
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="step-box"><div class="step-num">1</div><h4>You Make a Donation</h4><p>Choose your amount and complete your donation securely through Razorpay.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="step-box"><div class="step-num">2</div><h4>Donation Supports Programs</h4><p>Your contribution funds academic support, learning resources, mentorship, and skill development.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="step-box"><div class="step-num">3</div><h4>Children Receive Support</h4><p>Students benefit from structured learning, guidance, activities, and a supportive environment.</p></div></div>
+            <div class="col-lg-3 col-md-6 col-sm-12"><div class="step-box"><div class="step-num">4</div><h4>You Stay Connected</h4><p>Follow our journey through updates, social media, stories, and foundation communication.</p></div></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ FAQ ══════════════════════════════════════════════════════ -->
+<section class="lp-sec">
+    <div class="auto-container">
+        <div class="row clearfix" style="margin-bottom:40px;text-align:center;">
+            <div class="col-lg-12">
+                <span class="tag-label">FAQ</span>
+                <h2 class="sec-h">Frequently Asked <span>Questions</span></h2>
+            </div>
+        </div>
+        <div class="faq-wrap">
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">What areas does We Can We Will Foundation support? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">We support student education, food drives, elder care, medical equipment, skill development, mentorship, and essential community needs.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">How will my donation help children, families and communities? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Your donation helps provide education, nutritious meals, care for senior citizens, medical support, learning resources, and other essential assistance to those who need it most.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Can I choose which cause my donation supports? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Yes. You can indicate your preferred cause while donating, and we will make every effort to direct your contribution accordingly, based on the organisation's current needs.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Will I receive a donation receipt and 80G tax benefit? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Yes, an official donation receipt is provided. Donations are eligible for 80G tax benefits as applicable under prevailing income-tax rules.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Can I sponsor a child's education? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Yes. You can financially support a child's education by contributing towards academic support, learning resources, school supplies, and other education-related needs.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Is We Can We Will Foundation 12A and 80G certified? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Yes. We Can We Will Foundation is 12A and 80G certified. You will receive a tax exemption receipt after your donation.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Can companies support through CSR? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">Yes. The foundation is open to CSR partnerships for education, skill development, digital learning, and community welfare initiatives.</div></div>
+            <div class="faq-item"><button class="faq-btn" onclick="toggleFaq(this)">Where can I see your work? <i class="fas fa-chevron-down"></i></button><div class="faq-ans">You can follow We Can We Will Foundation on Instagram, Facebook, YouTube, and LinkedIn to see regular updates and impact stories.</div></div>
+        </div>
+    </div>
+</section>
+
+
+<!-- ═══ FINAL CTA ════════════════════════════════════════════════ -->
+<section class="cta-sec">
+    <div class="auto-container">
+        <span class="tag-label">Act Now</span>
+        <h2>Your Small Contribution<br>Can Create A Big Impact</h2>
+        <p>Your donation helps We Can We Will Foundation support education, food drives, healthcare assistance, old age care, and community welfare initiatives for those who need it the most.<br><br>Donate today and become a part of someone's journey towards a better tomorrow.</p>
+        <a href="#donate-section" class="btn-cta">Donate Now</a>
+        <a href="contact-us.html" class="btn-outline">Contact Us</a>
+        <p style="margin-top:24px;font-size:14px;color:#888;">Together, We Can Create Hope, Support Lives, and Build A Better Future.</p>
+    </div>
+</section>
+
+<!-- Simple footer strip — no full footer -->
+<div style="background:#111;padding:20px 0;text-align:center;">
+    <p style="color:#888;font-size:13px;margin:0;">We Can We Will Foundation &copy; <script>document.write(new Date().getFullYear())</script> &nbsp;|&nbsp; <a href="index.html" style="color:#3cc88f;text-decoration:none;">Visit main website</a> &nbsp;|&nbsp; 12A &amp; 80G Certified</p>
+</div>
+
+</div><!-- end page-wrapper -->
+
+<script async src="//www.instagram.com/embed.js"></script>
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.min.js"></script>
+
+<script>
+// Preset amount selection
+var amtMap = {a1:100, a2:250, a3:300, a4:500, a5:1000, a6:2000, a7:4500};
+document.querySelectorAll('[name="a"]').forEach(function(r){
+    r.addEventListener('change', function(){
+        document.getElementById('f-amt').value = amtMap[this.id];
+        var suffix = document.getElementById('monthly-toggle').checked ? '/month' : '';
+        document.getElementById('total-val').textContent = '₹' + amtMap[this.id].toLocaleString('en-IN') + suffix;
+        document.getElementById('total-pill').style.display = 'block';
+        document.getElementById('custom-amt').value = '';
+        document.getElementById('custom-amt').style.border = '2px solid #ddd';
+    });
+});
+
+// Custom amount input
+document.getElementById('custom-amt').addEventListener('input', function(){
+    var val = parseInt(this.value);
+    if (val > 0) {
+        // Deselect all preset radios
+        document.querySelectorAll('[name="a"]').forEach(function(r){ r.checked = false; });
+        document.getElementById('f-amt').value = val;
+        document.getElementById('total-val').textContent = '₹' + val.toLocaleString('en-IN');
+        document.getElementById('total-pill').style.display = 'block';
+        document.getElementById('custom-amt').style.border = '2px solid #3cc88f';
+    } else {
+        document.getElementById('f-amt').value = '';
+        document.getElementById('total-pill').style.display = 'none';
+        document.getElementById('custom-amt').style.border = '2px solid #ddd';
+    }
+});
+
+// Monthly toggle — switch form action + button text
+document.getElementById('monthly-toggle').addEventListener('change', function(){
+    var form = document.getElementById('lp-form');
+    var btnText = document.getElementById('btn-text');
+    var totalPill = document.getElementById('total-pill');
+    if (this.checked) {
+        form.action = 'donate-subscribe-db.php';
+        btnText.textContent = 'Subscribe Monthly';
+        if (document.getElementById('f-amt').value) {
+            document.getElementById('total-val').textContent = '₹' + parseInt(document.getElementById('f-amt').value).toLocaleString('en-IN') + '/month';
+            totalPill.style.display = 'block';
+        }
+    } else {
+        form.action = 'donate-payment-db.php';
+        btnText.textContent = 'Donate Now';
+        if (document.getElementById('f-amt').value) {
+            document.getElementById('total-val').textContent = '₹' + parseInt(document.getElementById('f-amt').value).toLocaleString('en-IN');
+            totalPill.style.display = 'block';
+        }
+    }
+});
+
+// Form validation
+document.getElementById('lp-form').addEventListener('submit', function(e){
+    if (!document.getElementById('f-amt').value) {
+        e.preventDefault();
+        var tbl = document.querySelector('.amt-grid');
+        tbl.style.outline = '2px solid #e44';
+        tbl.style.borderRadius = '10px';
+        var msg = document.getElementById('amt-error');
+        if (!msg) {
+            msg = document.createElement('p');
+            msg.id = 'amt-error';
+            msg.style.cssText = 'color:#e44;font-size:13px;margin:-10px 0 12px;font-weight:600;';
+            msg.textContent = '⚠ Please select an amount above to continue.';
+            tbl.parentNode.insertBefore(msg, tbl.nextSibling);
+        }
+        tbl.scrollIntoView({behavior:'smooth', block:'center'});
+        return;
+    }
+    // If monthly is checked, validate amount is a valid plan (subscription only supports fixed amounts)
+    if (document.getElementById('monthly-toggle').checked) {
+        // Monthly plans exist on Razorpay only for these amounts (see donate-subscribe-db.php)
+        var validPlans = [300, 500, 1000, 2000, 4500];
+        var amt = parseInt(document.getElementById('f-amt').value);
+        if (validPlans.indexOf(amt) === -1) {
+            e.preventDefault();
+            alert('Monthly donation is only available for ₹300, ₹500, ₹1,000, ₹2,000, or ₹4,500. Please select one of these amounts, or uncheck the monthly option to donate this amount once.');
+            return;
+        }
+    }
+});
+
+// Smooth scroll — on mobile go straight to form card, on desktop go to section
+document.querySelectorAll('a[href="#donate-section"]').forEach(function(a){
+    a.addEventListener('click', function(e){
+        e.preventDefault();
+        var target = window.innerWidth <= 767
+            ? document.getElementById('donate-form-card')
+            : document.getElementById('donate-section');
+        target.scrollIntoView({behavior:'smooth', block:'start'});
+    });
+});
+
+// Show the failure notice if the payment page bounced us back
+if (window.location.search.indexOf('msg=1') !== -1) {
+    var notice = document.getElementById('submit-notice');
+    if (notice) {
+        notice.style.display = 'block';
+        notice.scrollIntoView({behavior:'smooth', block:'center'});
+    }
+}
+
+// FAQ
+function toggleFaq(btn){
+    var ans = btn.nextElementSibling;
+    var open = ans.classList.contains('open');
+    document.querySelectorAll('.faq-ans.open').forEach(function(a){ a.classList.remove('open'); });
+    document.querySelectorAll('.faq-btn.open').forEach(function(b){ b.classList.remove('open'); });
+    if (!open) { ans.classList.add('open'); btn.classList.add('open'); }
+}
+</script>
+</body>
+</html>

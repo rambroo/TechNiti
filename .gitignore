@@ -1,0 +1,11 @@
+ftp.txt
+passwd.txt
+cssprompt.txt
+**/conn.php
+*.zip
+__MACOSX/
+.DS_Store
+.claude/
+.vscode/
+.wcr-attachments/
+.wcr-summary.md

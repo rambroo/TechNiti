@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <meta charset="utf-8">
+    <title>Play For Cause | We Can We Will Foundation</title>
+    <!-- Stylesheets -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style-2.css" rel="stylesheet">
+    <!-- Responsive File -->
+    <link href="css/responsive.css" rel="stylesheet">
+    <!-- Color File -->
+    <link href="css/color.css" rel="stylesheet">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <script src="https://use.fontawesome.com/6fc894b9de.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" data-auto-a11y="true"></script>
+
+    <style type="text/css">
+        header .auto-container {
+            max-width: 1220px !important;
+        }
+
+        .page-banner {
+            padding: 230px 0;
+        }
+
+        .second-text {
+            float: left !important;
+        }
+
+        .second-image {
+            float: right !important;
+            right: 0 !important;
+            left: unset !important;
+        }
+
+        #certified-bottom {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .certified-bottom {
+            display: block;
+            width: 250px;
+            margin: 0 auto;
+            height: auto;
+            background: #e43;
+            text-align: center;
+            padding: 0 10px;
+            letter-spacing: 0px;
+            color: #f0f0f0;
+            font-family: "Lato", "OpenSans", Arial, sans-serif;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 2px solid #fff;
+        }
+
+        .modal-header {
+            background: #3cc88f;
+            color: #fff;
+        }
+
+        .modal-header h5 {
+            font-family: "Lato", "OpenSans", Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        /* Photo gallery grid */
+        .pfc-photo-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin: 40px 0;
+        }
+
+        .pfc-photo-grid img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+            transition: transform 0.3s ease;
+        }
+
+        .pfc-photo-grid img:hover {
+            transform: scale(1.03);
+        }
+
+        /* Video grid */
+        .pfc-video-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .pfc-video-grid video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+        }
+
+        .pfc-section-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: #222;
+        }
+
+        .pfc-section-subtitle {
+            font-size: 1.1rem;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        @media only screen and (max-width: 991px) {
+            .pfc-photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pfc-video-grid {
+                grid-template-columns: repeat(1, 1fr);
+            }
+        }
+
+        @media only screen and (max-width: 576px) {
+            .pfc-photo-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .pfc-photo-grid img {
+                height: 160px;
+            }
+        }
+    </style>
+
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TE8ZQEFN6C"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TE8ZQEFN6C');
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16988978509"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-16988978509');
+    </script>
+</head>
+
+<body>
+
+    <!-- Terms of Service Modal -->
+    <div class="modal fade" id="termsService" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Terms of Service</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-content-2-wrapper soft">
+                        <div class="css-0">
+                            <div class="css-1kuy7z7">
+                                <div class="css-1dcxyhr">
+                                    <div class="quill">
+                                        <div class="ql-container ql-bubble ql-disabled">
+                                            <div class="ql-editor" data-gramm="false" contenteditable="false">
+                                                <p>By accessing this webpage, you are agreeing to be bound by these
+                                                    Terms and Conditions ("<strong>Terms</strong>") in a legally binding
+                                                    agreement between us ("<strong>Merchant</strong>" or
+                                                    "<strong>us</strong>" or "<strong>we</strong>" or
+                                                    "<strong>our</strong>") and the User ("<strong>you</strong>" or
+                                                    "<strong>your</strong>"). Please read these Terms carefully before
+                                                    accessing or using the Website. If you do not agree to the Terms,
+                                                    you may not access the Platform.</p>
+                                                <p>We reserve the right to update and change the Terms and Conditions by
+                                                    posting updates and changes to the Platform. You are advised to check
+                                                    the Terms and Conditions from time to time for any updates or changes
+                                                    that may impact you.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade" id="privacyPolicy" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Privacy Policy</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="modal-content-2-wrapper soft">
+                        <div class="css-0">
+                            <div class="css-1kuy7z7">
+                                <div class="css-1dcxyhr">
+                                    <div class="quill">
+                                        <div class="ql-container ql-bubble ql-disabled">
+                                            <div class="ql-editor" data-gramm="false" contenteditable="false">
+                                                <p>Welcome to We Can We Will's Privacy Policy. This Policy outlines our
+                                                    practices in relation to the storage, use, processing, and disclosure
+                                                    of personal data that you have chosen to share with us. By using our
+                                                    Services, you consent to the collection, storage, use, and disclosure
+                                                    of your personal data in accordance with this Policy.</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiry Form Modal -->
+    <div class="modal fade" id="enquiryForm" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Enquiry Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="contact-form">
+                        <form method="post" id="enquiryFormForm" action="sendemail.php">
+                            <div class="row clearfix">
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="text" id="name" name="name" placeholder="Full Name" required="">
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="number" id="mobile" name="mobile" placeholder="Mobile Number" required="">
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="email" id="email" name="email" placeholder="Email Address" required="">
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <textarea name="message" placeholder="Write your message"></textarea>
+                                </div>
+                                <div class="col-md-12 col-sm-12 form-group text-center">
+                                    <button class="theme-btn btn-style-one" type="submit" name="submit-form">
+                                        <span class="btn-title">Send Message</span>
+                                    </button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- Main Header -->
+        <header class="main-header header-style-two">
+
+            <!-- Header Upper -->
+            <div class="header-upper">
+                <div class="auto-container">
+                    <div class="inner-container clearfix">
+                        <!--Logo-->
+                        <div class="logo-box">
+                            <div class="logo"><a href="https://wecanwewillfdn.org"
+                                    title="We Can We Will Foundation has been working towards creating a carefree & well-lived childhood for the disadvantaged children."
+                                    title="We Can We Will"><img src="images/logo_4.png" alt="We Can We Will"
+                                        title="We Can We Will"></a></div>
+                        </div>
+
+                        <!--Nav Box-->
+                        <div class="nav-outer clearfix">
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler"><span class="icon flaticon-menu-1"></span></div>
+
+                            <!-- Main Menu -->
+                            <nav class="main-menu navbar-expand-md navbar-light">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                        <li class="dropdown"><a href="#">About Us</a>
+                                            <ul>
+                                                <li><a href="about-us.html">About Us</a></li>
+                                                <li><a href="our-supporters.html">Supporter</a></li>
+                                                <li><a href="media-coverage.html">Media Coverage</a></li>
+                                                <li><a href="gallery.html">Gallery</a></li>
+                                                <li><a href="our-team.html">Meet Our Team</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown"><a href="project-education.html">Projects</a>
+                                            <ul>
+                                                <li><a href="project-education.html">Education</a></li>
+                                                <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                                <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                                <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                                <li><a href="project-community-care.html">Community Care</a></li>
+                                                <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                                <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                                <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                                <li><a href="project-manavta.html">Manavta</a></li>
+                                                <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="blog.html">Success Stories</a></li>
+                                        <li><a target="_blank"
+                                                href="https://linktr.ee/volunteering_sheet">Get
+                                                Involved</a></li>
+                                        <li class="dropdown"><a href="#">Login</a>
+                                            <ul>
+                                                <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                                <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="contact-us.html">Contact Us</a></li>
+                                        <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                        <li class="mobile_donate"><a href="donate-wcww.html">Donate Now</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                            <!-- Main Menu End-->
+
+                            <div class="link-box clearfix">
+                                <div class="donate-link"><a href="donate-wcww.html" class="theme-btn btn-style-one"><span
+                                            class="btn-title">Donate Now</span></a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Header Upper-->
+
+            <!-- Sticky Header  -->
+            <div class="sticky-header">
+                <div class="auto-container clearfix">
+                    <!--Logo-->
+                    <div class="logo pull-left" style="text-align: center;">
+                        <a href="https://wecanwewillfdn.org" title="">
+                            <img src="images/sticky-logo_4.png" alt="" title="" style="height: 52px; width: auto;">
+                        </a>
+                        <!-- Tagline -->
+                        <div class="tagline" >
+                            <strong>Equal Opportunity for all</strong>
+                        </div>
+                    </div>
+                    <!--Right Col-->
+                    <div class="pull-left" style="margin-left: 50px;">
+                        <!-- Main Menu -->
+                        <nav class="main-menu clearfix">
+                            <!--Keep This Empty / Menu will come through Javascript-->
+                            <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                <ul class="navigation clearfix">
+                                    <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                    <li class="dropdown"><a href="#">About Us</a>
+                                        <ul>
+                                            <li><a href="about-us.html">About Us</a></li>
+                                            <li><a href="our-supporters.html">Supporter</a></li>
+                                            <li><a href="media-coverage.html">Media Coverage</a></li>
+                                            <li><a href="gallery.html">Gallery</a></li>
+                                            <li><a href="our-team.html">Meet Our Team</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown"><a href="project-education.html">Projects</a>
+                                        <ul>
+                                            <li><a href="project-education.html">Education</a></li>
+                                            <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                            <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                            <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                            <li><a href="project-community-care.html">Community Care</a></li>
+                                            <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                            <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                            <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                            <li><a href="project-manavta.html">Manavta</a></li>
+                                            <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="blog.html">Success Stories</a></li>
+                                    <li><a target="_blank" href="https://linktr.ee/volunteering_sheet">Get Involved</a></li>
+                                    <li class="dropdown"><a href="#">Login</a>
+                                        <ul>
+                                            <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                            <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                    <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                    <li><a href="donate-wcww.html" class="theme-btn btn-style-one" style="margin-top: -5px;">
+                                        <span class="btn-title" style="padding: 5px 20px; color: #fff;">Donate Now</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav><!-- Main Menu End-->
+                    </div>
+                </div>
+            </div><!-- End Sticky Menu -->
+
+
+            <!-- Mobile Menu  -->
+            <div class="mobile-menu">
+                <div class="menu-backdrop"></div>
+                <div class="close-btn"><span class="icon flaticon-cancel"></span></div>
+
+                <nav class="menu-box">
+                    <div class="nav-logo"><a href="https://wecanwewillfdn.org"><img src="images/logo-mobile-nav.webp"
+                                alt="" title=""></a></div>
+                    <div class="menu-outer">
+                        <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                    </div>
+                    <!--Social Links-->
+                    <div class="social-links">
+                        <ul class="clearfix">
+                            <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span
+                                        class="fab fa-facebook-square"></span></a></li>
+                            <li><a href="https://www.instagram.com/wecanwewillfdn"><span
+                                        class="fab fa-instagram"></span></a></li>
+                            <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span
+                                        class="fab fa-youtube"></span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div><!-- End Mobile Menu -->
+        </header>
+        <!-- End Main Header -->
+
+        <!-- Page Banner Section -->
+        <section class="page-banner">
+            <div class="image-layer lazy-image" data-bg="url('images/projects/play_for_cause/1.jpeg')"></div>
+        </section>
+        <!--End Banner Section -->
+
+        <!-- Intro Section -->
+        <section class="about-section style-two alternate" style="padding: 60px 0; background: #fff;">
+            <div class="circle-one"></div>
+            <div class="auto-container">
+                <div class="row clearfix">
+                    <div class="left-column col-lg-12 col-md-12 col-sm-12">
+                        <div class="inner">
+                            <div class="sec-title">
+                                <h2>Play For Cause</h2>
+                                <div class="text">
+                                    Play For Cause is We Can We Will Foundation's annual fundraising event — a celebration
+                                    where fun meets purpose. It is an evening designed not just to entertain, but to
+                                    make a real difference in the lives of underprivileged children and communities
+                                    we serve.
+                                </div>
+                                <div class="text" style="margin-top: 15px;">
+                                    Every ticket purchased by a guest directly contributes to the welfare of students
+                                    and the ongoing NGO work carried out by WCWW across Mumbai. From supporting
+                                    education programs and hunger care to funding medical aid and community
+                                    development — every rupee raised at Play For Cause goes back to those who need it most.
+                                </div>
+                                <div class="text" style="margin-top: 15px;">
+                                    Over the past four years, Play For Cause has grown into one of our most anticipated
+                                    events, drawing an enthusiastic and warm-hearted crowd whose generosity continues
+                                    to fuel our mission. The response from attendees has been overwhelmingly positive
+                                    year after year, making it a truly special occasion for both our supporters and
+                                    our beneficiaries.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2026 Event Section -->
+        <section class="about-section style-two alternate" style="padding: 80px 0 120px;">
+            <div class="auto-container">
+                <div class="carousel-box">
+
+                    <!-- 2026 - Main Feature -->
+                    <div class="slide-item">
+                        <div class="cause-block-three">
+                            <div class="inner-box clearfix">
+                                <div class="image-column">
+                                    <div class="image-box">
+                                        <img class="lazy-image owl-lazy"
+                                            src="images/projects/play_for_cause/6.jpg"
+                                            data-src="images/projects/play_for_cause/6.jpg"
+                                            alt="Play For Cause 2026">
+                                    </div>
+                                    <div class="bg-image-layer lazy-image"
+                                        data-bg="url('images/projects/play_for_cause/6.jpg')"></div>
+                                </div>
+                                <div class="text-column">
+                                    <div class="inner">
+                                        <h3>Play For Cause 2026</h3>
+                                        <div class="text">
+                                            Held on <strong>1st May 2026</strong> at <strong>Prabodhan Thackeray Hall</strong>
+                                            (7:30 PM – 11:00 PM), Play For Cause 2026 brought together a spirited crowd of donors,
+                                            supporters, and well-wishers under one roof for an evening filled
+                                            with energy, connection, and purpose. Games, activities, and
+                                            entertainment set the stage for an event that reminded everyone
+                                            present why community action matters.
+                                        </div>
+                                        <div class="text">
+                                            This year's edition was a resounding success, with guests turning
+                                            out in great numbers and responding with generosity that exceeded
+                                            expectations. The funds raised will directly support WCWW's active
+                                            projects — ensuring children continue to receive quality education,
+                                            nutritious meals, and the care they deserve.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+
+                    <!-- Impact Section -->
+                    <div class="slide-item">
+                        <div class="cause-block-three">
+                            <div class="inner-box clearfix">
+                                <div class="image-column second-image">
+                                    <div class="image-box">
+                                        <img class="lazy-image owl-lazy"
+                                            src="images/projects/play_for_cause/4.jpg"
+                                            data-src="images/projects/play_for_cause/4.jpg"
+                                            alt="Play For Cause - Community Impact">
+                                    </div>
+                                    <div class="bg-image-layer lazy-image"
+                                        data-bg="url('images/projects/play_for_cause/4.jpg')"></div>
+                                </div>
+                                <div class="text-column second-text">
+                                    <div class="inner">
+                                        <h3>Where Every Ticket Makes a Difference</h3>
+                                        <div class="text">
+                                            Play For Cause is built on a simple yet powerful idea — that having
+                                            fun and doing good do not have to be separate things. When guests
+                                            buy a ticket, they are not just securing an evening of great
+                                            company and activities. They are choosing to invest in a child's
+                                            future, a family's hope, and a community's growth.
+                                        </div>
+                                        <div class="text">
+                                            Every rupee collected goes toward WCWW's welfare programs, directly
+                                            benefiting the students we teach, the families we support through
+                                            hunger care, and the individuals we assist through our various
+                                            outreach initiatives. It is philanthropy made joyful.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+
+                    <!-- Crowd & Community Section -->
+                    <div class="slide-item">
+                        <div class="cause-block-three">
+                            <div class="inner-box clearfix">
+                                <div class="image-column">
+                                    <div class="image-box">
+                                        <img class="lazy-image owl-lazy"
+                                            src="images/projects/play_for_cause/2.jpeg"
+                                            data-src="images/projects/play_for_cause/2.jpeg"
+                                            alt="Play For Cause - Crowd">
+                                    </div>
+                                    <div class="bg-image-layer lazy-image"
+                                        data-bg="url('images/projects/play_for_cause/2.jpeg')"></div>
+                                </div>
+                                <div class="text-column">
+                                    <div class="inner">
+                                        <h3>A Crowd That Cares</h3>
+                                        <div class="text">
+                                            One of the most beautiful aspects of Play For Cause is the people
+                                            who show up. Year after year, our attendees come not just for the
+                                            event but for the cause. Families, professionals, long-time
+                                            supporters, and first-timers alike gather together to be part of
+                                            something meaningful.
+                                        </div>
+                                        <div class="text">
+                                            The warmth, enthusiasm, and generosity shown by the crowd at
+                                            every edition of Play For Cause is a powerful reminder that
+                                            compassion is never in short supply — it only needs the right
+                                            platform to shine.
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="clearfix">&nbsp;</div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Photo Gallery Section -->
+        <section class="about-section style-two alternate" style="padding: 60px 0; background: #fff;">
+            <div class="auto-container">
+                <h2 class="pfc-section-title" style="text-align: center;">Moments From Play For Cause 2026</h2>
+                <p class="pfc-section-subtitle" style="text-align: center;">A glimpse into an evening filled with joy, games, and purpose</p>
+
+                <div class="pfc-photo-grid">
+                    <img src="images/projects/play_for_cause/1.jpeg" alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/2.jpeg" alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/3.jpg"  alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/4.jpg"  alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/5.jpg"  alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/6.jpg"  alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/7.jpg"  alt="Play For Cause 2026" loading="lazy">
+                    <img src="images/projects/play_for_cause/8.jpg"  alt="Play For Cause 2026" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Section -->
+        <section class="call-to-action" style="padding: 60px 0;">
+            <div class="auto-container">
+                <h2 style="color: #fff; text-align: center; margin-bottom: 10px;">Play For Cause 2026 — In Action</h2>
+                <p style="color: rgba(255,255,255,0.85); text-align: center; margin-bottom: 40px; font-size: 1.1rem;">
+                    Watch the moments that made the evening unforgettable
+                </p>
+                <div class="pfc-video-grid">
+                    <video controls preload="metadata" poster="images/projects/play_for_cause/1.jpeg">
+                        <source src="images/projects/play_for_cause/1v.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <video controls preload="metadata" poster="images/projects/play_for_cause/3.jpg">
+                        <source src="images/projects/play_for_cause/2v.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                    <video controls preload="metadata" poster="images/projects/play_for_cause/5.jpg">
+                        <source src="images/projects/play_for_cause/3v.mp4" type="video/mp4">
+                        Your browser does not support the video tag.
+                    </video>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stats Section -->
+        <section class="facts-section">
+            <div class="auto-container">
+                <div class="inner-container">
+                    <div class="fact-counter">
+                        <div class="facts-row">
+                            <div class="column counter-column col-lg-3 col-md-6 col-sm-12">
+                                <div class="inner wow fadeInLeft" data-wow-delay="0ms" data-wow-duration="1500ms">
+                                    <div class="content">
+                                        <div class="count-outer count-box">
+                                            <span class="count-text" data-speed="3000" data-stop="4">0</span>+
+                                        </div>
+                                        <div class="counter-title">Play For Cause<br />Editions Hosted</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column counter-column col-lg-3 col-md-6 col-sm-12">
+                                <div class="inner wow fadeInLeft" data-wow-delay="300ms" data-wow-duration="1500ms">
+                                    <div class="content">
+                                        <div class="count-outer count-box alternate">
+                                            <span class="count-text people_served" data-speed="3000" data-stop="159250">0</span>
+                                        </div>
+                                        <div class="counter-title">No. people served food<br />(Till Date)</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column counter-column col-lg-3 col-md-6 col-sm-12">
+                                <div class="inner wow fadeInLeft" data-wow-delay="600ms" data-wow-duration="1500ms">
+                                    <div class="content">
+                                        <div class="count-outer count-box">
+                                            <span class="count-text" data-speed="3000" data-stop="500">0</span>+
+                                        </div>
+                                        <div class="counter-title">No. of children impacted</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="column counter-column col-lg-3 col-md-6 col-sm-12">
+                                <div class="inner wow fadeInLeft" data-wow-delay="900ms" data-wow-duration="1500ms">
+                                    <div class="content">
+                                        <div class="count-outer count-box">
+                                            <span class="count-text" data-speed="3000" data-stop="400">0</span>+
+                                        </div>
+                                        <div class="counter-title">No. of Google reviews</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonial Section -->
+        <section class="testimonial-section-two">
+            <div class="auto-container">
+                <div class="wrapper-box">
+                    <div class="sec-title">
+                        <h2>Testimonials</h2>
+                    </div>
+                    <div class="quote-icon"><span class="flaticon-left-quote"></span></div>
+                    <div class="testimonials-carousel love-carousel owl-theme owl-carousel"
+                        data-options='{"loop": true, "margin": 30, "autoheight":true, "lazyload":true, "nav": true, "dots": true, "autoplay": true, "autoplayTimeout": 5000, "smartSpeed": 700, "responsive":{ "0" :{ "items": "1" },"600" :{ "items": "1" }, "800" :{ "items" : "1" }, "1024":{ "items" : "1" }, "1366":{ "items" : "1" }}}'>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">I've been volunteering with We Can We Will Foundation for a while now, and it's honestly one of the best decisions I've made. The kids are so eager to learn and their smiles light up the whole room every time. The team and other volunteers feel like a real family - everyone is supportive, kind, and truly passionate about helping underprivileged children with education and food drives. Every visit leaves me feeling hopeful, peaceful, and recharged.</div>
+                            <div class="author">Shipra Gupta – Google Review</div>
+                        </div>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">Celebrated my birthday with a food distribution drive, and it turned out to be truly meaningful. The team was supportive, well-organized, and made everything seamless. Seeing the smiles of kids and the gratitude from hospital patients reminded me that small acts can create a big impact. Truly inspiring work - this experience motivates me to keep giving back.</div>
+                            <div class="author">Kavita Singh – Google Review</div>
+                        </div>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">My experience with the WCWW has been both meaningful and rewarding. I participated in food drives, helping distribute meals to those in need, and taught basic computer skills to underprivileged children. Through these activities, I developed stronger communication, leadership, and teamwork skills while gaining a deeper understanding of the importance of community service.</div>
+                            <div class="author">Mitansh Dave – Google Review</div>
+                        </div>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">Volunteering with We Can We Will Foundation has been a truly meaningful experience. The team is well-organized, supportive and genuinely committed to making a difference in the community. Every food distribution drive was planned with care and it was inspiring to see the dedication of the volunteers and coordinators in ensuring help reached those who needed it most.</div>
+                            <div class="author">Jhanvi Shah – Google Review</div>
+                        </div>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">We Can We Will is all about making impact not only in the life of society but also in the life of volunteers who want to do something for society at their own pace and convenience, which makes a huge difference in people's life.</div>
+                            <div class="author">Sanjay Vyas – Google Review</div>
+                        </div>
+                        <!--Slide Item (Google review)-->
+                        <div class="slide-item">
+                            <div class="text">We Can We Will Foundation is doing truly inspiring work. Their commitment to education, food support, and senior citizen care shows real heart and consistency. A trustworthy organisation making a genuine difference in the community. Highly recommended.</div>
+                            <div class="author">Mahak Baid – Google Review</div>
+                        </div>
+                        <div class="slide-item">
+                            <div class="text">One fine Sunday Saw this Volunteers Teaching all the kids of Eskay Village
+                                and that touched our hearts. So this is how our journey started with We Can We Will.
+                                These Youngters are doing Great Job and we as a responsible citizens feel we should help
+                                them in this noble cause in whichever manner we can. With a dream to do something for
+                                the society, we did our part.</div>
+                            <div class="author">Muchhala Parivar - Donor</div>
+                        </div>
+                        <div class="slide-item">
+                            <div class="text">When these teenagers came together and decided to do something for the
+                                society, they needed resources, a place (to teach underprivileged kids), finance etc.
+                                All they had with them was a strong will power which one can easily notice and hence I
+                                will always be there to help them financially. We always speak that children from this
+                                generation are our future, so to keep them going we all must support them in this
+                                initiative to make our country's bright future.</div>
+                            <div class="author">Meena Kundanani – Donor</div>
+                        </div>
+                        <div class="slide-item">
+                            <div class="text">I feel very grateful in volunteering and donating for this initiative as
+                                it comes directly from my heart. Hence I feel very nice to help whatever least I can.</div>
+                            <div class="author">Maheshwari Domala – Donor &amp; Volunteer (Food Team)</div>
+                        </div>
+                        <div class="slide-item">
+                            <div class="text">Poverty cannot be vanished, but you can always try to create an
+                                environment where we can make people happy by monetary or non-monetary means. We must
+                                treat everyone equally and make this society a better place to live.</div>
+                            <div class="author">Hiten Sarvaiya – Donor &amp; CA Consultant</div>
+                        </div>
+                        <div class="slide-item">
+                            <div class="text">All human beings have an inbuilt nature to help others but are unable to
+                                find a platform most of the times. We Can We Will Foundation is a very different place,
+                                I really like the way the team works. With help of my contribution to the NGO, I touch
+                                many lives via WCWW team.</div>
+                            <div class="author">Bhavin Mehta – Donor</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Footer -->
+        <footer class="main-footer">
+            <div class="auto-container">
+                <div class="widgets-section" style="padding: 70px 0px 0 0">
+                    <div class="row clearfix">
+                        <div class="column col-lg-6 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Stay Connected</h3>
+                                    <form method="post" id="newsLetter" action="send-newsletter.php">
+                                        <div class="row">
+                                            <div class="col-sm-10 form-group">
+                                                <input type="text" id="nl_name" name="name" placeholder="Full Name"
+                                                    class="form-control" required>
+                                            </div>
+                                            <div class="col-sm-10 form-group">
+                                                <input type="email" id="nl_email" name="email"
+                                                    placeholder="Email Address" class="form-control" required>
+                                            </div>
+                                            <div class="col-sm-10 form-group">
+                                                <button class="theme-btn btn-style-one" style="width: 100%;"
+                                                    type="submit" name="submit-form"><span class="btn-title"
+                                                        style="padding: 5px 15px;">Subscribe</span></button>
+                                            </div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column col-lg-3 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Connect with Us</h3>
+                                    <ul>
+                                        <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span class="fab fa-facebook-square"></span> &nbsp;Facebook</a></li>
+                                        <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span class="fab fa-youtube"></span> YouTube</a></li>
+                                        <li><a href="https://www.instagram.com/wecanwewillfdn"><span class="fab fa-instagram"></span> &nbsp;Instagram</a></li>
+                                        <li><a href="https://twitter.com/wecanwewillfdn?s=11&t=Gvcd5ZNUDRNOZrVk0cIOjQ"><span class="fab fa-twitter"></span> &nbsp;Twitter</a></li>
+                                        <li><a href="https://www.linkedin.com/company/we-can-we-will-foundation/"><span class="fab fa-linkedin"></span> &nbsp;LinkedIn</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column col-lg-3 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Become A Volunteer</h3>
+                                    <div class="link-box wow fadeInRight animated" data-wow-delay="0ms">
+                                        <a href="https://linktr.ee/volunteering_sheet" target="_blank"
+                                            class="theme-btn btn-style-five"><span class="btn-title">Get Involved</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="auto-container">
+                    <div class="clearfix">
+                        <div class="copyright">We Can We Will Foundation &copy;
+                            <script>document.write(new Date().getFullYear())</script> All Right Reserved
+                        </div>
+                        <ul class="bottom-links">
+                            <li><a href="#" data-toggle="modal" data-target="#termsService">Terms of Service</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#privacyPolicy">Privacy Policy</a></li>
+                        </ul>
+                        <div class="clearfix"></div>
+                        <div id="certified-bottom">
+                            <div class="certified-bottom"><i class="fas fa-certificate"></i> 12A &amp; 80G Certified <i class="fas fa-certificate"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+    <!--End pagewrapper-->
+
+    <div class="scroll-to-top scroll-to-target" data-target="html"><span class="flaticon-up-arrow"></span></div>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/jquery.fancybox.js"></script>
+    <script src="js/owl.js"></script>
+    <script src="js/appear.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/lazyload.js"></script>
+    <script src="js/scrollbar.js"></script>
+    <script src="js/script.js"></script>
+
+    <script type="text/javascript">
+        windowSize = $(window).width();
+        if (windowSize >= 721) {
+            $(".mobile_donate").remove();
+        }
+        $(window).resize(function () {
+            windowSize = $(window).width();
+            if (windowSize >= 721) {
+                $(".mobile_donate").remove();
+            }
+        });
+
+        function validateEmail(email) {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+            return emailReg.test(email);
+        }
+
+        $("#newsLetter").submit(function (e) {
+            if ($("#nl_name").val() == "") { alert("Enter Name"); return false; }
+            if ($("#nl_email").val() == "") { alert("Enter Email"); return false; }
+            else { if (!validateEmail($("#nl_email").val())) { alert("Enter Valid Email"); return false; } }
+        });
+    </script>
+</body>
+
+</html>

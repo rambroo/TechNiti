@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <meta charset="utf-8">
+    <title>Media Coverage | We Can We Will Foundation</title>
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/responsive.css" rel="stylesheet">
+    <link href="css/color.css" rel="stylesheet">
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <script src="https://use.fontawesome.com/6fc894b9de.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" data-auto-a11y="true"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style type="text/css">
+        /* ─── Base overrides ─── */
+        header .auto-container { max-width: 1220px !important; }
+        .page-banner { padding: 230px 0; }
+        ol { margin: 25px 0 0 25px; }
+        ol li { list-style: decimal; }
+        .fa-rupee-sign { font-weight: normal !important; }
+        .call-to-action .inner { max-width: 100%; }
+        .corner-ribbon { width: 300px; height: 40px; background: #e43; position: absolute; text-align: center; padding: 5px 0; color: #f0f0f0; font-family: "Lato", Arial, sans-serif; font-size: 17px; font-weight: bold; border-radius: 50px; border: 2px solid #fff; }
+        .corner-ribbon.top-right { position: fixed; z-index: 100; top: 60px; right: -70px; transform: rotate(45deg); }
+        #certified-bottom { position: relative; display: block; width: 100%; }
+        .certified-bottom { display: block; width: 250px; margin: 0 auto; background: #e43; text-align: center; padding: 0 10px; color: #f0f0f0; font-family: "Lato", Arial, sans-serif; font-size: 17px; font-weight: bold; border-radius: 50px; border: 2px solid #fff; }
+        .msg_box { position: fixed; top: calc(50% - 20px); right: 0; font-size: 24px; color: #fff; background: #20c997; z-index: 100; padding: 5px 10px; cursor: pointer; }
+        .modal-header { background: #3cc88f; color: #fff; }
+        .modal-header h5 { font-family: "Lato", Arial, sans-serif; font-weight: bold; }
+        .newsletter .form-group { margin-bottom: 0; }
+        @media only screen and (max-width: 991px) {
+            .corner-ribbon.top-right { position: fixed; z-index: 100; top: auto; right: auto; bottom: 20px; left: calc(50% - 150px); transform: rotate(0); }
+        }
+        @media only screen and (max-width: 768px) {
+            #certified-bottom { margin-top: 10px; }
+            .newsletter .form-group { margin-bottom: 15px !important; }
+        }
+
+        /* ─── Gallery Section ─── */
+        .gallery-page-section {
+            background: #f7faf9;
+            padding: 60px 0 80px;
+        }
+
+        /* ─── Section Title Pill ─── */
+        .mc-card--text .mc-card__img-wrap { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #f0fdf8, #e6f9f3); }
+        .mc-card--text .mc-card__img-wrap i { font-size: 44px; color: #20c997; }
+        .mc-card--text .mc-card__img-wrap::after { display: none; }
+        .mc-card__desc { font-size: 13px; line-height: 1.6; color: #666; margin: 6px 0 0; }
+        .mc-collapsible.is-collapsed { display: none; }
+        .mc-section-header {
+            width: 100%;
+            margin: 40px 0 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            border: 0;
+            background: none;
+            padding: 6px 4px;
+            cursor: pointer;
+            text-align: left;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .mc-section-header:hover { background: rgba(32, 201, 151, 0.06); }
+        .mc-section-header:focus-visible { outline: 2px solid #20c997; outline-offset: 2px; }
+        .mc-section-header:first-of-type { margin-top: 0; }
+        .mc-section-header .mc-chevron {
+            flex: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 26px; height: 26px;
+            border-radius: 50%;
+            background: rgba(32, 201, 151, 0.12);
+            color: #0fa679;
+            font-size: 12px;
+            transition: transform 0.3s ease, background 0.2s ease;
+        }
+        .mc-section-header[aria-expanded="true"] .mc-chevron { transform: rotate(180deg); background: rgba(32, 201, 151, 0.2); }
+        .mc-section-header .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: linear-gradient(135deg, #20c997 0%, #0fa679 100%);
+            color: #fff;
+            font-family: 'Nunito', sans-serif;
+            font-weight: 800;
+            font-size: 13px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 6px 18px 6px 12px;
+            border-radius: 40px;
+            white-space: nowrap;
+            box-shadow: 0 4px 12px rgba(32,201,151,0.30);
+        }
+        .mc-section-header .pill i {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+        .mc-section-header .line {
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(to right, rgba(32,201,151,0.25), transparent);
+            border-radius: 2px;
+        }
+
+        /* ─── Media Card Grid ─── */
+        .mc-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 1199px) { .mc-grid { grid-template-columns: repeat(3, 1fr); } }
+        @media (max-width: 767px)  { .mc-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; } }
+        @media (max-width: 480px)  { .mc-grid { grid-template-columns: 1fr 1fr; gap: 10px; } }
+
+        .mc-grid.mc-grid--wide {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        @media (max-width: 767px) { .mc-grid.mc-grid--wide { grid-template-columns: 1fr; } }
+
+        /* ─── Individual Card ─── */
+        .mc-card {
+            background: #fff;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            transition: transform 0.22s ease, box-shadow 0.22s ease;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+        .mc-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(32,201,151,0.18), 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .mc-card::before {
+            content: '';
+            display: block;
+            height: 3px;
+            background: linear-gradient(90deg, #20c997, #0fa679);
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            opacity: 0;
+            transition: opacity 0.22s;
+            z-index: 2;
+        }
+        .mc-card:hover::before { opacity: 1; }
+
+        .mc-card__img-wrap {
+            width: 100%;
+            height: 180px;
+            overflow: hidden;
+            background: #e8f5f1;
+            position: relative;
+        }
+        @media (max-width: 767px) { .mc-card__img-wrap { height: 140px; } }
+
+        .mc-card__img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top center;
+            transition: transform 0.35s ease;
+            display: block;
+        }
+        .mc-card:hover .mc-card__img-wrap img { transform: scale(1.05); }
+
+        .mc-card__img-wrap::after {
+            content: '\f065';
+            font-family: 'Font Awesome 5 Free';
+            font-weight: 900;
+            position: absolute;
+            bottom: 10px; right: 10px;
+            width: 30px; height: 30px;
+            background: rgba(32,201,151,0.85);
+            color: #fff;
+            border-radius: 50%;
+            font-size: 11px;
+            line-height: 30px;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.7);
+            transition: opacity 0.22s, transform 0.22s;
+        }
+        .mc-card:hover .mc-card__img-wrap::after { opacity: 1; transform: scale(1); }
+
+        .mc-card__body {
+            padding: 12px 14px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .mc-card__title {
+            font-family: 'Nunito', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            color: #1a2e28;
+            line-height: 1.4;
+            margin: 0 0 8px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .mc-card__title a { color: inherit; text-decoration: none; }
+        .mc-card__title a:hover { color: #20c997; }
+
+        .mc-card__link {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-family: 'Nunito', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            color: #20c997;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-decoration: none;
+            margin-top: 4px;
+        }
+        .mc-card__link:hover { color: #0fa679; }
+        .mc-card__link i { font-size: 10px; }
+
+        /* Logo card variant */
+        .mc-card--logo .mc-card__img-wrap {
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f0faf7;
+            padding: 20px;
+        }
+        .mc-card--logo .mc-card__img-wrap::after { display: none; }
+        .mc-card--logo .mc-card__img-wrap img {
+            object-fit: contain;
+            height: 100%;
+            width: auto;
+            max-width: 100%;
+        }
+        .mc-card--logo:hover .mc-card__img-wrap img { transform: none; }
+
+        /* Video card */
+        .mc-card--video .mc-card__img-wrap { height: 240px; }
+        .mc-card--video .mc-card__img-wrap::after { display: none; }
+        .mc-card--video iframe { width: 100%; height: 100%; border: none; display: block; }
+
+        /* ─── Entrance animation ─── */
+        .mc-card {
+            opacity: 0;
+            transform: translateY(18px);
+            animation: cardIn 0.45s ease forwards;
+        }
+        @keyframes cardIn { to { opacity: 1; transform: translateY(0); } }
+        .mc-grid .mc-card:nth-child(1)  { animation-delay: 0.05s; }
+        .mc-grid .mc-card:nth-child(2)  { animation-delay: 0.10s; }
+        .mc-grid .mc-card:nth-child(3)  { animation-delay: 0.15s; }
+        .mc-grid .mc-card:nth-child(4)  { animation-delay: 0.20s; }
+        .mc-grid .mc-card:nth-child(5)  { animation-delay: 0.25s; }
+        .mc-grid .mc-card:nth-child(6)  { animation-delay: 0.30s; }
+        .mc-grid .mc-card:nth-child(7)  { animation-delay: 0.35s; }
+        .mc-grid .mc-card:nth-child(8)  { animation-delay: 0.40s; }
+        .mc-grid .mc-card:nth-child(9)  { animation-delay: 0.45s; }
+        .mc-grid .mc-card:nth-child(10) { animation-delay: 0.50s; }
+    </style>
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TE8ZQEFN6C"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-TE8ZQEFN6C');
+    </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16988978509"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'AW-16988978509');
+    </script>
+</head>
+
+<body>
+
+    <!-- Terms of Service Modal -->
+    <div class="modal fade" id="termsService" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Terms of Service</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <p>By accessing this webpage, you are agreeing to be bound by these Terms and Conditions in a legally binding agreement between us and the User.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal fade" id="privacyPolicy" data-backdrop="static" data-keyboard="false" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Privacy Policy</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <p>Welcome to We Can We Will's Privacy Policy. This Policy outlines our practices in relation to the storage, use, processing, and disclosure of personal data.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Enquiry Form Modal -->
+    <div class="modal fade" id="enquiryForm" tabindex="-1" role="dialog" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Enquiry Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+                </div>
+                <div class="modal-body">
+                    <div class="contact-form">
+                        <form method="post" id="enquiryFormForm" action="sendemail.php">
+                            <div class="row clearfix">
+                                <div class="col-md-12 col-sm-12 form-group"><input type="text" id="name" name="name" placeholder="Full Name" required=""></div>
+                                <div class="col-md-12 col-sm-12 form-group"><input type="number" id="mobile" name="mobile" placeholder="Mobile Number" required=""></div>
+                                <div class="col-md-12 col-sm-12 form-group"><input type="email" id="email" name="email" placeholder="Email Address" required=""></div>
+                                <div class="col-md-12 col-sm-12 form-group"><textarea name="message" placeholder="Write your message"></textarea></div>
+                                <div class="col-md-12 col-sm-12 form-group text-center">
+                                    <button class="theme-btn btn-style-one" type="submit" name="submit-form"><span class="btn-title">Send Message</span></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+
+        <!-- Main Header -->
+        <header class="main-header header-style-two">
+
+            <!-- Header Upper -->
+            <div class="header-upper">
+                <div class="auto-container">
+                    <div class="inner-container clearfix">
+                        <!--Logo-->
+                        <div class="logo-box">
+                            <div class="logo"><a href="https://wecanwewillfdn.org"
+                                    title="We Can We Will Foundation has been working towards creating a carefree & well-lived childhood for the disadvantaged children."
+                                    title="We Can We Will"><img src="images/logo_4.png" alt="We Can We Will"
+                                        title="We Can We Will"></a></div>
+                        </div>
+
+                        <!--Nav Box-->
+                        <div class="nav-outer clearfix">
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler"><span class="icon flaticon-menu-1"></span></div>
+
+                            <!-- Main Menu -->
+                            <nav class="main-menu navbar-expand-md navbar-light">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                        <li class="dropdown"><a href="#">About Us</a>
+                                            <ul>
+                                                <li><a href="about-us.html">About Us</a></li>
+                                                <li><a href="our-supporters.html">Supporter</a></li>
+                                                <li><a href="media-coverage.html">Media Coverage</a></li>
+                                                <li><a href="gallery.html">Gallery</a></li>
+                                                <li><a href="our-team.html">Meet Our Team</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown"><a href="project-education.html">Projects</a>
+                                            <ul>
+                                                <li><a href="project-education.html">Education</a></li>
+                                                <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                                <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                                <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                                <li><a href="project-community-care.html">Community Care</a></li>
+                                                <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                                <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                                <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                                <li><a href="project-manavta.html">Manavta</a></li>
+                                                <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="blog.html">Success Stories</a></li>
+                                        <li><a target="_blank"
+                                                href="https://linktr.ee/volunteering_sheet">Get
+                                                Involved</a></li>
+                                        <li class="dropdown"><a href="#">Login</a>
+                                            <ul>
+                                                <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                                <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="contact-us.html">Contact Us</a></li>
+                                        <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                        <li class="mobile_donate"><a href="donate-wcww.html">Donate Now</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                            <!-- Main Menu End-->
+
+                            <div class="link-box clearfix">
+                                <div class="donate-link"><a href="donate-wcww.html" class="theme-btn btn-style-one"><span
+                                            class="btn-title">Donate Now</span></a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Header Upper-->
+
+            <!-- Sticky Header  -->
+            <div class="sticky-header">
+                <div class="auto-container clearfix">
+                    <!--Logo-->
+                    <div class="logo pull-left" style="text-align: center;">
+                        <a href="https://wecanwewillfdn.org" title="">
+                            <img src="images/sticky-logo_4.png" alt="" title="" style="height: 52px; width: auto;">
+                        </a>
+                        <!-- Tagline -->
+                        <div class="tagline" >
+                            <strong>Equal Opportunity for all</strong>
+                        </div>
+                    </div>
+                    <!--Right Col-->
+                    <div class="pull-left" style="margin-left: 50px;">
+                        <!-- Main Menu -->
+                        <nav class="main-menu clearfix">
+                            <!--Keep This Empty / Menu will come through Javascript-->
+                            <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                <ul class="navigation clearfix">
+                                    <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                    <li class="dropdown"><a href="#">About Us</a>
+                                        <ul>
+                                            <li><a href="about-us.html">About Us</a></li>
+                                            <li><a href="our-supporters.html">Supporter</a></li>
+                                            <li><a href="media-coverage.html">Media Coverage</a></li>
+                                            <li><a href="gallery.html">Gallery</a></li>
+                                            <li><a href="our-team.html">Meet Our Team</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown"><a href="project-education.html">Projects</a>
+                                        <ul>
+                                            <li><a href="project-education.html">Education</a></li>
+                                            <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                            <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                            <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                            <li><a href="project-community-care.html">Community Care</a></li>
+                                            <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                            <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                            <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                            <li><a href="project-manavta.html">Manavta</a></li>
+                                            <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="blog.html">Success Stories</a></li>
+                                    <li><a target="_blank" href="https://linktr.ee/volunteering_sheet">Get Involved</a></li>
+                                    <li class="dropdown"><a href="#">Login</a>
+                                        <ul>
+                                            <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                            <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                    <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                    <li><a href="donate-wcww.html" class="theme-btn btn-style-one" style="margin-top: -5px;">
+                                        <span class="btn-title" style="padding: 5px 20px; color: #fff;">Donate Now</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav><!-- Main Menu End-->
+                    </div>
+                </div>
+            </div><!-- End Sticky Menu -->
+
+
+            <!-- Mobile Menu  -->
+            <div class="mobile-menu">
+                <div class="menu-backdrop"></div>
+                <div class="close-btn"><span class="icon flaticon-cancel"></span></div>
+
+                <nav class="menu-box">
+                    <div class="nav-logo"><a href="https://wecanwewillfdn.org"><img src="images/logo-mobile-nav.webp"
+                                alt="" title=""></a></div>
+                    <div class="menu-outer">
+                        <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                    </div>
+                    <!--Social Links-->
+                    <div class="social-links">
+                        <ul class="clearfix">
+                            <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span
+                                        class="fab fa-facebook-square"></span></a></li>
+                            <li><a href="https://www.instagram.com/wecanwewillfdn"><span
+                                        class="fab fa-instagram"></span></a></li>
+                            <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span
+                                        class="fab fa-youtube"></span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div><!-- End Mobile Menu -->
+        </header>
+
+        <section class="page-banner">
+            <div class="image-layer lazy-image" data-bg="url('images/background/bg-banner-1.webp')"></div>
+            <div class="auto-container"><h1>Media Coverage</h1></div>
+        </section>
+
+        <!-- ══ Media Section ══ -->
+        <section class="gallery-page-section">
+            <div class="auto-container">
+
+                <!-- 1. MAJOR PUBLICATIONS -->
+                <button type="button" class="mc-section-header" data-target="mc-major" aria-expanded="true">
+                    <span class="pill"><i class="fas fa-newspaper"></i> Major Publications</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible" id="mc-major">
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/mid-day-2024.webp" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/mid-day-2024.webp" data-src="images/media-coverage/mid-day-2024.webp" alt="Mid-Day Article"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/mid-day-2024.webp" class="lightbox-image" data-fancybox="gallery">Mid-Day Article</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/mumbai-mirror.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/mumbai-mirror.jpg" data-src="images/media-coverage/mumbai-mirror.jpg" alt="Mumbai Mirror"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/mumbai-mirror.jpg" class="lightbox-image" data-fancybox="gallery">Mumbai Mirror – Creating Career Opportunities</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/mumbai-mirror.png" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/mumbai-mirror.png" data-src="images/media-coverage/mumbai-mirror.png" alt="Mumbai Mirror Story"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/mumbai-mirror.png" class="lightbox-image" data-fancybox="gallery">Mumbai Mirror Story</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/mumbai-times.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/mumbai-times.jpg" data-src="images/media-coverage/mumbai-times.jpg" alt="Mumbai Times"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/mumbai-times.jpg" class="lightbox-image" data-fancybox="gallery">Mumbai Times – Press Conference, 1000 Episodes of a Renowned Marathi Serial</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/railway-toilet-2.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/railway-toilet-2.jpg" data-src="images/media-coverage/railway-toilet-2.jpg" alt="Railway Toilet"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/railway-toilet-2.jpg" class="lightbox-image" data-fancybox="gallery">Railway Toilet</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/times-of-india.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/times-of-india.jpg" data-src="images/media-coverage/times-of-india.jpg" alt="Times Of India"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/times-of-india.jpg" class="lightbox-image" data-fancybox="gallery">Times Of India</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/pune-times.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/pune-times.jpg" data-src="images/media-coverage/pune-times.jpg" alt="Pune Times"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/pune-times.jpg" class="lightbox-image" data-fancybox="gallery">Pune Times – Press Conference, 1000 Episodes of a Renowned Marathi Serial</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/aapla-mahanagar-story.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/aapla-mahanagar-story.jpg" data-src="images/media-coverage/aapla-mahanagar-story.jpg" alt="Aapla Mahanagar"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/aapla-mahanagar-story.jpg" class="lightbox-image" data-fancybox="gallery">Aapla Mahanagar Story</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/yoga-day-2022-pudhari.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/yoga-day-2022-pudhari.jpg" data-src="images/media-coverage/yoga-day-2022-pudhari.jpg" alt="Pudhari"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/yoga-day-2022-pudhari.jpg" class="lightbox-image" data-fancybox="gallery">Pudhari – International Yoga Day at Growels 101 Mall, Kandivali</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/yoga-day-2022-navbharat.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/yoga-day-2022-navbharat.jpg" data-src="images/media-coverage/yoga-day-2022-navbharat.jpg" alt="Navbharat"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/yoga-day-2022-navbharat.jpg" class="lightbox-image" data-fancybox="gallery">Navbharat – International Yoga Day at Growels 101 Mall, Kandivali</a></p></div>
+                    </div>
+                </div>
+
+                <!-- 2. RECENT COVERAGE -->
+                <button type="button" class="mc-section-header" data-target="mc-recent" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-star"></i> Recent Coverage – November 2024</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-recent">
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/24-11-2024.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/24-11-2024.jpeg" data-src="images/media-coverage/24-11-2024.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/24-11-2024.jpeg" class="lightbox-image" data-fancybox="gallery">Media Coverage – 24 Nov 2024</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/24-11-2024_2.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/24-11-2024_2.jpeg" data-src="images/media-coverage/24-11-2024_2.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/24-11-2024_2.jpeg" class="lightbox-image" data-fancybox="gallery">Media Coverage – 24 Nov 2024 (2)</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/24-11-2024_3.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/24-11-2024_3.jpeg" data-src="images/media-coverage/24-11-2024_3.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/24-11-2024_3.jpeg" class="lightbox-image" data-fancybox="gallery">Media Coverage – 24 Nov 2024 (3)</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/24-11-2024_4.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/24-11-2024_4.jpeg" data-src="images/media-coverage/24-11-2024_4.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/24-11-2024_4.jpeg" class="lightbox-image" data-fancybox="gallery">Media Coverage – 24 Nov 2024 (4)</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/Media_coverage_2.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/Media_coverage_2.jpeg" data-src="images/media-coverage/Media_coverage_2.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/Media_coverage_2.jpeg" class="lightbox-image" data-fancybox="gallery">Media Coverage</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/Manvata5.0 Media.jpeg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/Manvata5.0 Media.jpeg" data-src="images/media-coverage/Manvata5.0 Media.jpeg" alt=""></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/Manvata5.0 Media.jpeg" class="lightbox-image" data-fancybox="gallery">Manvata 5.0 Media</a></p></div>
+                    </div>
+                </div>
+
+                <!-- 2b. 2025-26 HIGHLIGHTS (from newsletters) -->
+                <button type="button" class="mc-section-header" data-target="mc-highlights" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-star"></i> 2025–26 Highlights</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-highlights">
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-newspaper"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Mumbaiya Gujarati – Our Old Age Home</p><p class="mc-card__desc">8 Aug 2025 – "A unique resting place has started for elders in Charkop", a feature on Khushiyo Ka Ghar and our free medical equipment support.</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-microphone"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Guest Speaker – Old Age Home Organizations Conference 2026</p><p class="mc-card__desc">28 Mar 2026, Lokmanya Seva Sangh, Vile Parle (E): our Old Age Home Manager Kavita Kamble was invited to share her experience in elderly care.</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-trophy"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Aashayein Champions 2026</p><p class="mc-card__desc">8 Aug 2026, Jamnabai Narsee School: 1st in Rap (Shatakshi Magadum), 2nd in Obstacles (Rakhi Patel &amp; Rakib Shah), 3rd in Treasure Hunt (Mayuresh Jaiswal &amp; Arif Khan) and 3rd in Elocution (Ishak Khan).</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-newspaper"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Manavta 5.0 in Bhaskar News &amp; Mumbaiya Gujarati</p><p class="mc-card__desc">31 Oct 2025 – "400 students will perform in the Atrangi Re programme".</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-newspaper"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">We are Indians (U.S.A.) – Manavta 5.0</p><p class="mc-card__desc">14–20 Nov 2025 – "A grand program of We Can We Will Foundation concluded".</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-school"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Oberoi International School – CAS Newsletter</p><p class="mc-card__desc">22 May 2026 – volunteer Raissa Bugga featured for her food distribution service with WCWW.</p></div>
+                    </div>
+                </div>
+
+                <!-- 3. ONLINE ARTICLES -->
+                <button type="button" class="mc-section-header" data-target="mc-online" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-globe"></i> Online Articles</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-online">
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://www.scoopwhoop.com/mumbai-youngsters-making-roads-safer-with-road-stickers/?ref=social&type=fb&b=0#.bxrzoiz4p" target="_blank"><img class="lazy-image" src="images/media-coverage/scoopwhoop-logo.png" data-src="images/media-coverage/scoopwhoop-logo.png" alt="ScoopWhoop"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">ScoopWhoop – Mumbai Youngsters Making Roads Safer with Road Stickers</p>
+                            <a href="https://www.scoopwhoop.com/mumbai-youngsters-making-roads-safer-with-road-stickers/?ref=social&type=fb&b=0#.bxrzoiz4p" target="_blank" class="mc-card__link">Read Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://yourstory.com/2018/07/youth-collective-mumbai/" target="_blank"><img class="lazy-image" src="images/media-coverage/yourstory-logo.png" data-src="images/media-coverage/yourstory-logo.png" alt="YourStory"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">YourStory – Youth Collective Mumbai</p>
+                            <a href="https://yourstory.com/2018/07/youth-collective-mumbai/" target="_blank" class="mc-card__link">Read Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://www.edexlive.com/people/2018/may/20/these-youngsters-are-making-roads-safer-for-mumbaikars-one-sticker-at-a-time-2915.html" target="_blank"><img class="lazy-image" src="images/media-coverage/edex-logo.png" data-src="images/media-coverage/edex-logo.png" alt="EdexLive"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">EdexLive – Youngsters Making Roads Safer One Sticker at a Time</p>
+                            <a href="https://www.edexlive.com/people/2018/may/20/these-youngsters-are-making-roads-safer-for-mumbaikars-one-sticker-at-a-time-2915.html" target="_blank" class="mc-card__link">Read Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://www.mumbailive.com/en/society/world-hunger-day-5-non-profits-we-can-we-will-foundation-robinhood-army-feeding-india-roti-bank-40854" target="_blank"><img class="lazy-image" src="images/media-coverage/mumbai.png" data-src="images/media-coverage/mumbai.png" alt="Mumbai Live"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">Mumbai Live – World Hunger Day: 5 Non-Profits Feature</p>
+                            <a href="https://www.mumbailive.com/en/society/world-hunger-day-5-non-profits-we-can-we-will-foundation-robinhood-army-feeding-india-roti-bank-40854" target="_blank" class="mc-card__link">Read Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://wallofchange.com/tackling-illiteracy-and-hunger-for-a-better-tomorrow-an-inspirational-story-of-mr-pankaj-thakkar/" target="_blank"><img class="lazy-image" src="images/media-coverage/wallofchange.jpg" data-src="images/media-coverage/wallofchange.jpg" alt="Wall of Change"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">Wall of Change – Tackling Illiteracy and Hunger: Story of Mr. Pankaj Thakkar</p>
+                            <a href="https://wallofchange.com/tackling-illiteracy-and-hunger-for-a-better-tomorrow-an-inspirational-story-of-mr-pankaj-thakkar/" target="_blank" class="mc-card__link">Read Article <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--logo">
+                        <div class="mc-card__img-wrap"><a href="https://twitter.com/reliancejio/status/1403243212748189697" target="_blank"><img class="lazy-image" src="images/media-coverage/reliance-jio.png" data-src="images/media-coverage/reliance-jio.png" alt="Reliance Jio"></a></div>
+                        <div class="mc-card__body">
+                            <p class="mc-card__title">Reliance Jio – We Can We Will Foundation is Building...</p>
+                            <a href="https://twitter.com/reliancejio/status/1403243212748189697" target="_blank" class="mc-card__link">View Post <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4. RECOGNITIONS & CERTIFICATES -->
+                <button type="button" class="mc-section-header" data-target="mc-recognitions" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-award"></i> Recognitions &amp; Certificates</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-recognitions">
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/rex-karmaveer-global-youth-fellowship.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/rex-karmaveer-global-youth-fellowship.jpg" data-src="images/media-coverage/rex-karmaveer-global-youth-fellowship.jpg" alt="Rex Karmaveer"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/rex-karmaveer-global-youth-fellowship.jpg" class="lightbox-image" data-fancybox="gallery">Rex Karmaveer Global Youth Fellowship</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/pho-evaluation-judge.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/pho-evaluation-judge.jpg" data-src="images/media-coverage/pho-evaluation-judge.jpg" alt="PHO Evaluation"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/pho-evaluation-judge.jpg" class="lightbox-image" data-fancybox="gallery">PHO Evaluation – Appreciation Certificate</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/salam-balak-letter.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/salam-balak-letter.jpg" data-src="images/media-coverage/salam-balak-letter.jpg" alt="Salam Balak"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/salam-balak-letter.jpg" class="lightbox-image" data-fancybox="gallery">Salam Balak – Appreciation Letter</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/iit-bombay-certificate.webp" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/iit-bombay-certificate.webp" data-src="images/media-coverage/iit-bombay-certificate.webp" alt="IIT Bombay"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/iit-bombay-certificate.webp" class="lightbox-image" data-fancybox="gallery">NSS IIT Bombay – Certificate</a></p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-hospital"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">SRCC Children's Hospital – Thank-You Letter</p><p class="mc-card__desc">22 Aug 2025 – appreciation for supporting a young patient's treatment through our Lifeline Support.</p></div>
+                    </div>
+                </div>
+
+                <!-- 4b. CELEBRITY SUPPORT (from the WCWW book) -->
+                <button type="button" class="mc-section-header" data-target="mc-celebrity" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-heart"></i> Celebrity Support</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-celebrity">
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fab fa-instagram"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Alia Bhatt – Verified NGOs in COVID Relief</p><p class="mc-card__desc">Alia Bhatt shared We Can We Will Foundation on Instagram as a verified NGO working in COVID relief, and supported our online education drive.</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fab fa-instagram"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Faye D'Souza – Covid Champions On The Ground</p><p class="mc-card__desc">Featured for food &amp; ration distribution, online and offline education, vaccine registration help and feeding stray animals.</p></div>
+                    </div>
+                    <div class="mc-card mc-card--text">
+                        <div class="mc-card__img-wrap"><i class="fas fa-film"></i></div>
+                        <div class="mc-card__body"><p class="mc-card__title">Abhilasha Shree joins our COVID relief</p><p class="mc-card__desc">Covered by Sangathan Bharat: the actress joined our ration kit distribution, hospital fruit distribution and teaching.</p></div>
+                    </div>
+                </div>
+
+                <!-- 5. OTHER COVERAGE -->
+                <button type="button" class="mc-section-header" data-target="mc-other" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-photo-video"></i> Other Coverage</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-collapsible is-collapsed" id="mc-other">
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/sangadhan-bharat.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/sangadhan-bharat.jpg" data-src="images/media-coverage/sangadhan-bharat.jpg" alt="Sangathan Bharat"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/sangadhan-bharat.jpg" class="lightbox-image" data-fancybox="gallery">Sangathan Bharat</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/covid-champions-on-the-ground.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/covid-champions-on-the-ground.jpg" data-src="images/media-coverage/covid-champions-on-the-ground.jpg" alt="Covid Champions"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/covid-champions-on-the-ground.jpg" class="lightbox-image" data-fancybox="gallery">Covid Champions On The Ground</a></p></div>
+                    </div>
+                    <div class="mc-card">
+                        <div class="mc-card__img-wrap"><a href="images/media-coverage/working-in-covid-relief.jpg" class="lightbox-image" data-fancybox="gallery"><img class="lazy-image" src="images/media-coverage/working-in-covid-relief.jpg" data-src="images/media-coverage/working-in-covid-relief.jpg" alt="Working in Covid Relief"></a></div>
+                        <div class="mc-card__body"><p class="mc-card__title"><a href="images/media-coverage/working-in-covid-relief.jpg" class="lightbox-image" data-fancybox="gallery">Working In Covid Relief</a></p></div>
+                    </div>
+                </div>
+
+                <!-- 6. VIDEO COVERAGE -->
+                <button type="button" class="mc-section-header" data-target="mc-video" aria-expanded="false">
+                    <span class="pill"><i class="fas fa-play-circle"></i> Video Coverage</span>
+                    <span class="line"></span>
+                    <span class="mc-chevron"><i class="fas fa-chevron-down"></i></span>
+                </button>
+                <div class="mc-grid mc-grid--wide mc-collapsible is-collapsed" id="mc-video">
+                    <div class="mc-card mc-card--video">
+                        <div class="mc-card__img-wrap">
+                            <iframe src="https://www.youtube.com/embed/r5m-vhV_tyQ" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                    <div class="mc-card mc-card--video">
+                        <div class="mc-card__img-wrap">
+                            <iframe src="https://www.youtube.com/embed/bAzaqQnyeJc?si=Ss81OtasXTuvS_LE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+        <script>
+            var mcHeaders = document.querySelectorAll('.mc-section-header');
+            mcHeaders.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var target = document.getElementById(btn.getAttribute('data-target'));
+                    var wasOpen = btn.getAttribute('aria-expanded') === 'true';
+                    mcHeaders.forEach(function (other) {
+                        var panel = document.getElementById(other.getAttribute('data-target'));
+                        other.setAttribute('aria-expanded', 'false');
+                        panel.classList.add('is-collapsed');
+                    });
+                    if (!wasOpen) {
+                        btn.setAttribute('aria-expanded', 'true');
+                        target.classList.remove('is-collapsed');
+                    }
+                });
+            });
+        </script>
+
+        <!-- Footer -->
+        <footer class="main-footer">
+            <div class="auto-container">
+                <div class="widgets-section" style="padding: 70px 0px 0 0">
+                    <div class="row clearfix">
+                        <div class="column col-lg-6 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Newsletter</h3>
+                                    <form method="post" id="newsLetter" action="send-newsletter.php">
+                                        <div class="row">
+                                            <div class="col-sm-10 form-group"><input type="text" id="nl_name" name="name" placeholder="Full Name" class="form-control" required></div>
+                                            <div class="col-sm-10 form-group"><input type="email" id="nl_email" name="email" placeholder="Email Address" class="form-control" required></div>
+                                            <div class="col-sm-10 form-group"><button class="theme-btn btn-style-one" style="width:100%;" type="submit" name="submit-form"><span class="btn-title" style="padding:5px 15px;">Subscribe</span></button></div>
+                                        </div>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column col-lg-3 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Connect with Us</h3>
+                                    <ul>
+                                        <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span class="fab fa-facebook-square"></span> &nbsp;Facebook</a></li>
+                                        <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span class="fab fa-youtube"></span> YouTube</a></li>
+                                        <li><a href="https://www.instagram.com/wecanwewillfdn"><span class="fab fa-instagram"></span> &nbsp;Instagram</a></li>
+                                        <li><a href="https://twitter.com/wecanwewillfdn?s=11&t=Gvcd5ZNUDRNOZrVk0cIOjQ"><span class="fab fa-twitter"></span> &nbsp;Twitter</a></li>
+                                        <li><a href="https://www.linkedin.com/company/we-can-we-will-foundation/"><span class="fab fa-linkedin"></span> &nbsp;LinkedIn</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="column col-lg-3 col-md-6 col-sm-12">
+                            <div class="footer-widget info-widget">
+                                <div class="widget-content">
+                                    <h3>Become A Volunteer</h3>
+                                    <div class="link-box wow fadeInRight animated" data-wow-delay="0ms" style="visibility:visible;animation-name:fadeInRight;">
+                                        <a href="#" class="theme-btn btn-style-five"><span class="btn-title">Get Involved</span></a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="auto-container">
+                    <div class="clearfix">
+                        <div class="copyright">We Can We Will Foundation &copy; <script>document.write(new Date().getFullYear())</script> All Right Reserved</div>
+                        <ul class="bottom-links">
+                            <li><a href="#" data-toggle="modal" data-target="#termsService">Terms of Service</a></li>
+                            <li><a href="#" data-toggle="modal" data-target="#privacyPolicy">Privacy Policy</a></li>
+                        </ul>
+                        <div class="clearfix"></div>
+                        <div id="certified-bottom">
+                            <div class="certified-bottom"><i class="fas fa-certificate"></i> 12A &amp; 80G Certified <i class="fas fa-certificate"></i></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+    </div>
+
+    <div class="scroll-to-top scroll-to-target" data-target="html"><span class="flaticon-up-arrow"></span></div>
+
+    <script src="js/jquery.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/jquery.fancybox.js"></script>
+    <script src="js/mixitup.js"></script>
+    <script src="js/owl.js"></script>
+    <script src="js/appear.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/lazyload.js"></script>
+    <script src="js/scrollbar.js"></script>
+    <script src="js/script.js"></script>
+    <script type="text/javascript">
+        windowSize = $(window).width();
+        if (windowSize >= 721) { $(".mobile_donate").remove(); }
+        $(window).resize(function () {
+            windowSize = $(window).width();
+            if (windowSize >= 721) { $(".mobile_donate").remove(); }
+        });
+        function validateEmail(email) {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+            return emailReg.test(email);
+        }
+        $("#enquiryFormForm").submit(function () {
+            if (!$("#name").val()) { alert("Enter Name"); return false; }
+            if (!$("#mobile").val()) { alert("Enter Mobile Number"); return false; }
+            var phone_num = $('#mobile').val();
+            if (!/^\d+$/.test(phone_num)) { alert("Enter valid Mobile Number"); return false; }
+            if (phone_num.length < 10) { alert("Enter min 10 digit Mobile Number"); return false; }
+            if (!$("#email").val()) { alert("Enter Email"); return false; }
+            if (!validateEmail($("#email").val())) { alert("Enter Valid Email"); return false; }
+        });
+        $("#newsLetter").submit(function () {
+            if (!$("#nl_name").val()) { alert("Enter Name"); return false; }
+            if (!$("#nl_email").val()) { alert("Enter Email"); return false; }
+            if (!validateEmail($("#nl_email").val())) { alert("Enter Valid Email"); return false; }
+        });
+    </script>
+</body>
+</html>

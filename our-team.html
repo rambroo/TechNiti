@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en">
+<meta http-equiv="content-type" content="text/html;charset=utf-8" />
+
+<head>
+    <meta charset="utf-8">
+    <title>About Us | We Can We Will Foundation</title>
+    <!-- Stylesheets -->
+    <link href="css/bootstrap.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <link href="css/style-2.css" rel="stylesheet">
+    <!-- Responsive File -->
+    <link href="css/responsive.css" rel="stylesheet">
+    <!-- Color File -->
+    <link href="css/color.css" rel="stylesheet">
+
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="images/favicon.png" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!--[if lt IE 9]><script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]><script src="js/respond.js"></script><![endif]-->
+    <script src="https://use.fontawesome.com/6fc894b9de.js"></script>
+    <script src="https://use.fontawesome.com/releases/v5.15.1/js/all.js" data-auto-a11y="true"></script>
+
+    <style type="text/css">
+        header .auto-container {
+            max-width: 1220px !important;
+        }
+
+        .page-banner {
+            padding: 230px 0;
+        }
+
+        .about-section .right-column .images .image {
+            width: 50%;
+        }
+
+        ol {
+            margin: 25px 0 0 25px;
+        }
+
+        ol li {
+            list-style: decimal;
+        }
+
+        .fa-rupee-sign {
+            font-weight: normal !important;
+        }
+
+        .about-feature-two .inner-box {
+            min-height: 505px;
+            max-height: 505px;
+        }
+
+        .call-to-action .inner {
+            max-width: 100%;
+        }
+
+        .corner-ribbon {
+            width: 300px;
+            height: 40px;
+            background: #e43;
+            position: absolute;
+            text-align: center;
+            padding: 5px 0;
+            letter-spacing: 0px;
+            color: #f0f0f0;
+            font-family: "Lato", "OpenSans", Arial, sans-serif;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 2px solid #fff;
+        }
+
+        .corner-ribbon.top-right {
+            position: fixed;
+            z-index: 100;
+            top: 60px;
+            right: -70px;
+            transform: rotate(45deg);
+            -webkit-transform: rotate(45deg);
+        }
+
+        #certified-bottom {
+            position: relative;
+            display: block;
+            width: 100%;
+        }
+
+        .certified-bottom {
+            display: block;
+            width: 250px;
+            margin: 0 auto;
+            height: auto;
+            background: #e43;
+            text-align: center;
+            padding: 0 10px;
+            letter-spacing: 0px;
+            color: #f0f0f0;
+            font-family: "Lato", "OpenSans", Arial, sans-serif;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 50px;
+            border: 2px solid #fff;
+        }
+
+        .msg_box {
+            position: fixed;
+            top: calc(50% - 20px);
+            right: 0;
+            font-size: 24px;
+            color: #fff;
+            background: #20c997;
+            z-index: 100;
+            padding: 5px 10px;
+            cursor: pointer;
+        }
+
+        .modal-header {
+            background: #3cc88f;
+            color: #fff;
+        }
+
+        .modal-header h5 {
+            font-family: "Lato", "OpenSans", Arial, sans-serif;
+            font-weight: bold;
+        }
+
+        /* ── Team Section: pinboard collage ── */
+        .team-collage {
+            position: relative;
+            padding: 44px 0 56px;
+            background-color: #f7f8f9;
+            background-image: radial-gradient(rgba(18, 155, 80, 0.11) 1.2px, transparent 1.2px);
+            background-size: 22px 22px;
+            overflow: hidden;
+        }
+        .team-collage__head { text-align: center; max-width: 660px; margin: 0 auto 18px; position: relative; }
+        .team-collage__eyebrow {
+            display: inline-block;
+            font-size: 13px; font-weight: 700;
+            letter-spacing: 0.16em; text-transform: uppercase;
+            color: #129b50; margin-bottom: 8px;
+        }
+        .team-collage__title { font-family: 'Yeseva One', cursive; font-size: 40px; line-height: 1.15; color: #25283a; margin: 0 0 8px; }
+        .team-collage__lead { font-size: 15px; line-height: 1.6; color: #666; margin: 0; }
+        .team-collage__hint { display: inline-block; margin-top: 8px; font-size: 13px; color: #129b50; font-weight: 600; }
+
+        /* The board: every card is the same size, pinned at its own spot and tilt */
+        .tm-board {
+            --cw: clamp(120px, min(calc(50vh - 277px), 14.5vw), 190px);
+            --ch: calc(var(--cw) + 76px);
+            position: relative;
+            height: calc(var(--ch) * 2 + 16px);
+            max-width: 1170px;
+            margin: 0 auto;
+        }
+        .tm-tile {
+            position: absolute;
+            left: var(--x); top: var(--y);
+            width: var(--cw);
+            padding: 10px 10px 0; margin: 0;
+            border: 0;
+            border-radius: 6px;
+            background: #fff;
+            cursor: pointer;
+            text-align: center;
+            z-index: var(--z, 1);
+            box-shadow: 0 10px 22px rgba(37, 40, 58, 0.14), 0 2px 4px rgba(37, 40, 58, 0.06);
+            transform: translate(-50%, -50%) rotate(var(--r, 0deg));
+            transition: transform 0.5s cubic-bezier(.2, .8, .2, 1.25), box-shadow 0.4s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .tm-tile::before {
+            content: "";
+            position: absolute;
+            top: -11px; left: 50%;
+            width: 40%; height: 22px;
+            transform: translateX(-50%) rotate(var(--tr, -3deg));
+            background: var(--tape, rgba(60, 200, 143, 0.5));
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+            z-index: 2;
+        }
+        .tm-tile__photo {
+            position: relative;
+            display: block;
+            aspect-ratio: 1 / 1;
+            overflow: hidden;
+            border-radius: 2px;
+            background: #dfe7e2;
+        }
+        .tm-tile__photo img {
+            position: absolute; inset: 0;
+            width: 100%; height: 100%;
+            object-fit: cover;
+            object-position: center top;
+            transition: transform 0.8s cubic-bezier(.2, .7, .2, 1), filter 0.5s ease;
+        }
+        .tm-tile__photo::after {
+            content: "Read story +";
+            position: absolute; left: 0; right: 0; bottom: 0;
+            padding: 26px 8px 10px;
+            font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+            color: #fff;
+            background: linear-gradient(180deg, rgba(8, 38, 24, 0), rgba(8, 38, 24, 0.85));
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.35s ease, transform 0.35s ease;
+        }
+        .tm-tile__caption { display: block; padding: 8px 2px 12px; }
+        .tm-tile__name { display: block; font-family: 'Caveat', cursive; font-size: clamp(18px, calc(var(--cw) * 0.155), 24px); font-weight: 700; line-height: 1.05; color: #25283a; }
+        .tm-tile__role {
+            display: block;
+            margin-top: 4px;
+            font-size: 10px; font-weight: 700;
+            letter-spacing: 0.08em; text-transform: uppercase;
+            line-height: 1.35;
+            color: #129b50;
+        }
+        .tm-tile--centre::after {
+            content: "";
+            position: absolute;
+            top: -7px; right: 16px;
+            width: 16px; height: 16px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #ff8a8a, #d92d2d);
+            box-shadow: 0 2px 3px rgba(0, 0, 0, 0.3);
+            z-index: 3;
+        }
+        .tm-tile:focus-visible { outline: 3px solid #3cc88f; outline-offset: 4px; }
+
+        @media (hover: hover) {
+            .tm-tile:hover, .tm-tile:focus-visible {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1.12);
+                box-shadow: 0 28px 54px rgba(18, 155, 80, 0.3);
+                z-index: 30;
+            }
+            .tm-tile:hover .tm-tile__photo img { transform: scale(1.06); }
+            .tm-tile:hover .tm-tile__photo::after,
+            .tm-tile:focus-visible .tm-tile__photo::after { opacity: 1; transform: none; }
+            .tm-board:hover .tm-tile:not(:hover) .tm-tile__photo img { filter: grayscale(0.5) brightness(0.93); }
+        }
+
+        /* Entrance: Pankaj pops in, the left group flies in from the left, the right group from the right */
+        .tm-board.tm-anim .tm-tile { opacity: 0; }
+        .tm-board.tm-anim.is-in .tm-tile {
+            animation: tmFly 0.9s cubic-bezier(.2, .8, .2, 1.15) both;
+            animation-delay: calc(var(--d) * 110ms);
+        }
+        .tm-board.tm-anim.is-in .tm-tile--centre { animation-name: tmPop; animation-duration: 0.75s; }
+        @keyframes tmFly {
+            from { opacity: 0; translate: var(--fx, 0) var(--fy, 0); rotate: var(--fr, 0deg); }
+            to { opacity: 1; translate: 0 0; rotate: 0deg; }
+        }
+        @keyframes tmPop {
+            0% { opacity: 0; scale: 0.4; }
+            70% { opacity: 1; scale: 1.08; }
+            100% { opacity: 1; scale: 1; }
+        }
+
+        /* Profile card (opens on click) */
+        html.tm-lock, html.tm-lock body { overflow: hidden; }
+        .tm-modal {
+            position: fixed; inset: 0;
+            z-index: 100000;
+            display: none;
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+        .tm-modal.is-visible { display: flex; }
+        .tm-modal__backdrop {
+            position: absolute; inset: 0;
+            background: rgba(14, 22, 18, 0.62);
+            backdrop-filter: blur(4px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        .tm-modal__card {
+            position: relative;
+            display: grid;
+            grid-template-columns: 0.85fr 1.15fr;
+            width: 100%; max-width: 860px;
+            max-height: calc(100vh - 40px);
+            background: #fff;
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.35);
+            opacity: 0;
+            transform: translateY(24px) scale(0.94) rotate(-1.5deg);
+            transition: opacity 0.32s ease, transform 0.45s cubic-bezier(.2, .8, .2, 1.1);
+        }
+        .tm-modal.is-open .tm-modal__backdrop { opacity: 1; }
+        .tm-modal.is-open .tm-modal__card { opacity: 1; transform: none; }
+        .tm-modal__photo { position: relative; aspect-ratio: 3 / 4; background: #dfe7e2; }
+        .tm-modal__photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+        .tm-modal__body {
+            position: relative;
+            display: flex; flex-direction: column;
+            padding: 44px 40px 32px;
+            overflow-y: auto;
+        }
+        .tm-modal__count { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; color: #9aa39a; }
+        .tm-modal__role { margin-top: 14px; font-size: 13px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #129b50; }
+        .tm-modal__name { font-family: 'Yeseva One', cursive; font-size: 34px; line-height: 1.15; color: #25283a; margin: 6px 0 18px; }
+        .tm-modal__bio { font-size: 16px; line-height: 1.8; color: #555; margin: 0 0 28px; }
+        .tm-modal__nav { display: flex; gap: 10px; margin-top: auto; }
+        .tm-modal__btn {
+            width: 46px; height: 46px;
+            border-radius: 50%;
+            border: 1.5px solid #cfe9dc;
+            background: #fff; color: #129b50;
+            font-size: 18px; line-height: 1;
+            cursor: pointer;
+            transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+        }
+        .tm-modal__btn:hover { background: #129b50; border-color: #129b50; color: #fff; }
+        .tm-modal__btn:focus-visible { outline: 3px solid #3cc88f; outline-offset: 2px; }
+        .tm-modal__close { position: absolute; top: 16px; right: 16px; z-index: 2; }
+        .tm-modal__photo img, .tm-modal__body > * { transition: opacity 0.2s ease; }
+        .tm-modal__card.is-swapping .tm-modal__photo img,
+        .tm-modal__card.is-swapping .tm-modal__body > *:not(.tm-modal__close) { opacity: 0; }
+
+        /* Short laptop screens: tighten the heading so the whole board fits in one screen */
+        @media only screen and (max-height: 820px) and (min-width: 992px) {
+            .team-collage { padding: 24px 0 30px; }
+            .team-collage__head { margin-bottom: 10px; }
+            .team-collage__title { font-size: 36px; margin-bottom: 4px; }
+            .team-collage__lead { display: none; }
+        }
+
+        /* Tablets and phones: the scatter becomes a loose tilted grid */
+        @media only screen and (max-width: 991px) {
+            .tm-board {
+                --cw: auto;
+                height: auto;
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 38px 24px;
+                padding: 14px 4px 10px;
+            }
+            .tm-tile {
+                position: relative;
+                left: auto; top: auto;
+                width: 100%;
+                transform: rotate(calc(var(--r, 0deg) / 2));
+            }
+            .tm-tile--centre { grid-column: 1 / -1; justify-self: center; width: calc((100% - 48px) / 3); }
+            .tm-board.tm-anim.is-in .tm-tile { animation-name: tmRise; }
+            @keyframes tmRise {
+                from { opacity: 0; translate: 0 30px; }
+                to { opacity: 1; translate: 0 0; }
+            }
+            .tm-modal__card { grid-template-columns: 0.8fr 1.2fr; }
+        }
+        @media only screen and (max-width: 600px) {
+            .team-collage__title { font-size: 32px; }
+            .tm-board { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 16px; }
+            .tm-tile { padding: 8px 8px 0; }
+            .tm-tile--centre { width: calc((100% - 16px) / 2); }
+            .tm-tile__name { font-size: 22px; }
+            .tm-modal { padding: 12px; }
+            .tm-modal__card { grid-template-columns: 1fr; overflow-y: auto; }
+            .tm-modal__photo { aspect-ratio: auto; height: 300px; }
+            .tm-modal__body { padding: 26px 22px 24px; overflow: visible; }
+            .tm-modal__name { font-size: 28px; }
+        }
+        @media (hover: hover) and (max-width: 991px) {
+            .tm-tile:hover, .tm-tile:focus-visible { transform: rotate(0deg) scale(1.06); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .tm-tile, .tm-tile__photo img, .tm-modal__card, .tm-modal__backdrop { transition: none; }
+            .tm-board.tm-anim .tm-tile { opacity: 1; animation: none; }
+        }
+
+        @media only screen and (max-width: 995px) {
+            .about-feature-two .inner-box {
+                min-height: 420px;
+                max-height: 420px;
+            }
+
+            .corner-ribbon.top-right {
+                position: fixed;
+                z-index: 100;
+                top: auto;
+                right: auto;
+                bottom: 20px;
+                left: calc(50% - 150px);
+                transform: rotate(0);
+                -webkit-transform: rotate(0);
+            }
+        }
+
+        @media only screen and (max-width: 768px) {
+            .about-feature-two .inner-box {
+                min-height: auto;
+                max-height: auto;
+            }
+
+            #certified-bottom {
+                margin-top: 10px;
+            }
+
+            .newsletter .form-group {
+                margin-bottom: 15px !important;
+            }
+        }
+
+        .newsletter .form-group {
+            margin-bottom: 0;
+        }
+    </style>
+    <!-- Global site tag (gtag.js) - Google Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-TE8ZQEFN6C"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+
+        gtag('config', 'G-TE8ZQEFN6C');
+    </script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=AW-16988978509">
+    </script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    
+      gtag('config', 'AW-16988978509');
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- <div class="msg_box" data-toggle="modal" data-target="#enquiryForm" ><i class="fas fa-envelope"></i></div> -->
+
+    <!-- Modal -->
+    <div class="modal fade" id="termsService" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Terms of Service</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+
+                    <div class="modal-content-2-wrapper soft ">
+                        <div class="css-0">
+                            <div class="css-1kuy7z7">
+                                <div class="css-1dcxyhr">
+                                    <div class="quill ">
+                                        <div class="ql-container ql-bubble ql-disabled">
+                                            <div class="ql-editor" data-gramm="false" contenteditable="false">
+                                                <p>By accessing this webpage, you are agreeing to be bound by these
+                                                    Terms and Conditions (“<strong>Terms</strong>") in a legally binding
+                                                    agreement between us
+                                                    (“<strong>Merchant</strong>”or“<strong>us</strong>” or
+                                                    “<strong>we</strong>”or“<strong>our</strong>” ) and the User
+                                                    (“<strong>you</strong>” or “<strong>your</strong>”). Please read
+                                                    these Terms carefully before accessing or using the Website. If you
+                                                    do not agree to the Terms, you may not access the Platform.</p>
+                                                <p>We reserve the right to update and change the Terms and Conditions by
+                                                    posting updates and changes to the Platform. You are advised to
+                                                    check the Terms and Conditions from time to time for any updates or
+                                                    changes that may impact you. If at any point such amendments are not
+                                                    acceptable to you, we advise you to cease using the Platform at such
+                                                    time.</p>
+                                                <ol>
+                                                    <li><strong>ELIGIBILITY</strong></li>
+                                                    <li class="ql-indent-1">You hereby represent and warrant that you
+                                                        have the right, power, and authority to agree to the Terms, to
+                                                        become a party to a legally binding agreement and to perform
+                                                        your obligations here under.</li>
+                                                    <li><strong>DEFINITIONS</strong></li>
+                                                    <li class="ql-indent-1">“<strong>Payment Instrument”</strong>
+                                                        includes credit card, debit card, bank account, prepaid payment
+                                                        instrument, Unified Payment Interface (UPI), Immediate Payment
+                                                        Service (IMPS) or any other methods of payments which shall be
+                                                        developed or added or deployed by banks and financial
+                                                        institutions from time to time.</li>
+                                                    <li class="ql-indent-1">“<strong>Platform</strong>” refers to the
+                                                        website or platform where the Merchant offers its products or
+                                                        services and where the Transaction may be initiated.</li>
+                                                    <li class="ql-indent-1">“<strong>Transaction”</strong> shall refer
+                                                        to the order or request placed by the User with the Merchant to
+                                                        purchase the products and/or services listed on the Platform by
+                                                        paying the Transaction Amount to the Merchant;</li>
+                                                    <li class="ql-indent-1">“<strong>Transaction Amount”</strong> shall
+                                                        mean the amount paid by the User in connection with a
+                                                        Transaction; and</li>
+                                                    <li class="ql-indent-1">“<strong>User/Users”</strong>, means any
+                                                        person availing the products and/or services offered on the
+                                                        Platform;</li>
+                                                    <li class="ql-indent-1">“<strong>Website</strong>” shall mean
+                                                        www.wecanwewillfdn.org or the mobile application</li>
+                                                    <li><strong> MERCHANT'S RIGHTS </strong></li>
+                                                    <li class="ql-indent-1">You agree that we may collect, store, and
+                                                        share the information provided by you in order to deliver the
+                                                        products and/or services availed by you on our Platform and/or
+                                                        contact you in relation to the same.</li>
+                                                    <li><strong> YOUR RESPONSIBILITIES </strong></li>
+                                                    <li class="ql-indent-1">You agree to provide us with true, complete
+                                                        and up-to-date information about yourself as may be required for
+                                                        the purpose of completing the Transactions. This information
+                                                        includes but is not limited to the personal details such as
+                                                        name, email address, phone number, delivery address,age, and
+                                                        gender (or any other information that we may deem necessary for
+                                                        us to fulfil the Transaction) as well as the accurate payment
+                                                        information required for the transaction.</li>
+                                                    <li><strong> PROHIBITED ACTIONS </strong></li>
+                                                    <li class="ql-indent-1">You may not access or use the Platform for
+                                                        any purpose other than that for which we make the Platform
+                                                        available. The Platform may not be used in connection with any
+                                                        commercial endeavors except those that are specifically endorsed
+                                                        or approved by us</li>
+                                                    <li class="ql-indent-1">As a User of the Platform, you agree not to:
+                                                    </li>
+                                                    <li class="ql-indent-2">Systematically retrieve data or other
+                                                        content from the Platform to create or compile, directly or
+                                                        indirectly, a collection, compilation, database, or directory
+                                                        without written permission from us.</li>
+                                                    <li class="ql-indent-2">Make any unauthorized use of the Platform,
+                                                        including collecting usernames and/or email addresses of users
+                                                        by electronic or other means for the purpose of sending
+                                                        unsolicited email, or creating user accounts by automated means
+                                                        or under false pretenses.</li>
+                                                    <li class="ql-indent-2">Circumvent, disable, or otherwise interfere
+                                                        with security-related features of the Platform, including
+                                                        features that prevent or restrict the use or copying of any
+                                                        Content or enforce limitations on the use of the Platform and/or
+                                                        the Content contained therein.</li>
+                                                    <li class="ql-indent-2">Trick, defraud, or mislead us and other
+                                                        users, especially in any attempt to learn sensitive account
+                                                        information such as user passwords.</li>
+                                                    <li class="ql-indent-2">Make improper use of our support services or
+                                                        submit false reports of abuse or misconduct.</li>
+                                                    <li class="ql-indent-2">Engage in any automated use of the system,
+                                                        such as using scripts to send comments or messages, or using any
+                                                        data mining, robots, or similar data gathering and extraction
+                                                        tools.</li>
+                                                    <li class="ql-indent-2">Interfere with, disrupt, or create an undue
+                                                        burden on the Platform or the networks or services connected to
+                                                        the Platform.</li>
+                                                    <li class="ql-indent-2">Attempt to impersonate another user or
+                                                        person or use the username of another user</li>
+                                                    <li class="ql-indent-2">Use any information obtained from the
+                                                        Platform in order to harass, abuse, or harm another person.</li>
+                                                    <li class="ql-indent-2">Use the Platform as part of any effort to
+                                                        compete with us or otherwise use the Platform and/or the Content
+                                                        for any revenue-generating endeavor or commercial enterprise.
+                                                    </li>
+                                                    <li class="ql-indent-2">Decipher, decompile, disassemble, or reverse
+                                                        engineer any of the software comprising or in any way making up
+                                                        a part of the Platform.</li>
+                                                    <li class="ql-indent-2">Attempt to bypass any measures of the
+                                                        Platform designed to prevent or restrict access to the Platform,
+                                                        or any portion of the Platform.</li>
+                                                    <li class="ql-indent-2">Harass, annoy, intimidate, or threaten any
+                                                        of our employees or agents engaged in providing any portion of
+                                                        the Platform to you.</li>
+                                                    <li class="ql-indent-2">Copy or adapt the Platform's software,
+                                                        including but not limited to Flash, PHP, HTML, JavaScript, or
+                                                        other code.</li>
+                                                    <li class="ql-indent-2">Upload or transmit (or attempt to upload or
+                                                        to transmit) viruses, Trojan horses, or other material,
+                                                        including excessive use of capital letters and spamming
+                                                        (continuous posting of repetitive text), that interferes with
+                                                        any party's uninterrupted use and enjoyment of the Platform or
+                                                        modifies, impairs, disrupts, alters, or interferes with the use,
+                                                        features, functions, operation, or maintenance of the Platform.
+                                                    </li>
+                                                    <li class="ql-indent-2">Disparage, tarnish, or otherwise harm, in
+                                                        our opinion, us and/or the Platform.</li>
+                                                    <li class="ql-indent-2">Use the Platform in a manner inconsistent
+                                                        with any applicable laws or regulations.</li>
+                                                    <li><strong>LIMITATION OF LIABILITY</strong></li>
+                                                    <li class="ql-indent-1">The User agrees that the only recourse that
+                                                        the User has in the event of receiving a defective product
+                                                        and/or deficiency in service or a product and/or service which
+                                                        does not match the provided description is to initiate the
+                                                        refund process which will be subject to the terms for refund
+                                                        under this agreement. We hereby expressly disclaim any liability
+                                                        to them for any losses.</li>
+                                                    <li class="ql-indent-1">The User shall indemnify and hold harmless
+                                                        the Merchant and its affiliates, agents and representatives from
+                                                        and against any and all claims, demands, causes of action,
+                                                        obligations, liabilities, losses, damages, injuries, costs and
+                                                        expenses incurred or sustained by reason of or arising out of
+                                                        any breach or alleged breach of any of the terms herein by the
+                                                        User</li>
+                                                    <li><strong> GUIDELINES FOR REVIEWS </strong></li>
+                                                    <li class="ql-indent-1">We may provide you areas on the Platform to
+                                                        leave reviews or ratings. When posting a review, you must comply
+                                                        with the following criteria:</li>
+                                                    <li class="ql-indent-2">You should have firsthand experience with
+                                                        the person/entity being reviewed.</li>
+                                                    <li class="ql-indent-2">Your reviews should not contain offensive
+                                                        profanity, or abusive, racist, offensive, or hate language.</li>
+                                                    <li class="ql-indent-2">Your reviews should not contain
+                                                        discriminatory references based on religion, race, gender,
+                                                        national origin, age, marital status, sexual orientation, or
+                                                        disability.</li>
+                                                    <li class="ql-indent-2">Your reviews should not contain references
+                                                        to illegal activity.</li>
+                                                    <li class="ql-indent-2">You should not be affiliated with
+                                                        competitors if posting negative reviews.</li>
+                                                    <li class="ql-indent-2">You should not make any conclusions as to
+                                                        the legality of conduct.</li>
+                                                    <li class="ql-indent-2">You may not post any false or misleading
+                                                        statements.</li>
+                                                    <li class="ql-indent-2">You may not organize a campaign encouraging
+                                                        others to post reviews, whether positive or negative.</li>
+                                                    <li class="ql-indent-1">We may accept, reject, or remove reviews in
+                                                        our sole discretion. We have absolutely no obligation to screen
+                                                        reviews or to delete reviews, even if anyone considers reviews
+                                                        objectionable or inaccurate. Reviews are not endorsed by us, and
+                                                        do not necessarily represent our opinions or the views of any of
+                                                        our affiliates or partners.</li>
+                                                    <li class="ql-indent-1">We do not assume liability for any review or
+                                                        for any claims, liabilities, or losses resulting from any
+                                                        review. By posting a review, you hereby grant to us a perpetual,
+                                                        non-exclusive, worldwide, royalty-free, fully paid, assignable,
+                                                        and sublicensable right and license to reproduce, modify,
+                                                        translate, transmit by any means, display, perform and/or
+                                                        distribute all content relating to reviews.</li>
+                                                    <li><strong> GOVERNING LAWS &amp; DISPUTE RESOLUTION </strong></li>
+                                                    <li class="ql-indent-1">Please note that these terms of use, their
+                                                        subject matter and their formation, are governed by the laws of
+                                                        India . You and we both agree that the courts of India will have
+                                                        exclusive jurisdiction over any dispute.</li>
+                                                    <li class="ql-indent-1">Any dispute or claim arising out of or in
+                                                        connection with or relating to these Terms or their breach,
+                                                        termination or invalidity hereof (“ Dispute”) shall be referred
+                                                        to and finally resolved by arbitration in Bengaluru in
+                                                        accordance with the Arbitration and Conciliation Act, 1996 for
+                                                        the time being in force, which rules are deemed to be
+                                                        incorporated by reference in this clause 12.2.</li>
+                                                    <li class="ql-indent-1">Within 30 (thirty) days of the issue of a
+                                                        notice of Dispute, the parties shall mutually agree on the
+                                                        appointment of a sole arbitrator. If such mutual agreement is
+                                                        not arrived at within the aforesaid 30 (thirty) days' period,
+                                                        the parties shall appoint such sole arbitrator in accordance
+                                                        with the Arbitration and Conciliation Act, 1996.</li>
+                                                    <li class="ql-indent-1">The seat of arbitration shall be India and
+                                                        the arbitration proceedings shall be conducted in the English
+                                                        language.</li>
+                                                    <li class="ql-indent-1">The parties shall keep the arbitration
+                                                        confidential and not disclose to any person, other than those
+                                                        necessary to the proceedings, any information, transcripts or
+                                                        award unless required to do so by law. The decision of the
+                                                        arbitrator shall be final and binding on all the parties hereto.
+                                                    </li>
+                                                    <li class="ql-indent-1">The parties hereto agree that their consent
+                                                        for resolution of Dispute through arbitration shall not preclude
+                                                        or restrain either of them from seeking suitable injunctive
+                                                        relief in appropriate circumstances from courts in Bengaluru.
+                                                    </li>
+                                                    <li class="ql-indent-1">The cost of arbitration shall be borne in
+                                                        the manner and by a party as determined by the arbitrators. In
+                                                        the meantime, each party shall bear its own cost for the
+                                                        arbitration which shall be reimbursed as per the directions in
+                                                        the arbitral award.</li>
+                                                    <li><strong> GRIEVANCE REDRESSAL </strong></li>
+                                                    <li class="ql-indent-1">You agree that if you have any question or
+                                                        complaint with regard to any product and/or service availed on
+                                                        our Platform, or pertaining to the Transaction, including but
+                                                        not limited to, double debit of Transaction Amount, fraudulent
+                                                        Transaction, unauthorized Transaction, refund requests, etc.,
+                                                        you may reach out <a
+                                                            href="http://wecanwewillfdn.org/contact-us.html"
+                                                            rel="noopener noreferrer" target="_blank">here</a></li>
+                                                    <li><strong> DISCLAIMER </strong></li>
+                                                    <li class="ql-indent-1">That upon initiating a Transaction, you as a
+                                                        User are entering into a legally binding and enforceable
+                                                        contract with us to purchase the products and/or services, and
+                                                        you shall pay the price as listed on the Platform through
+                                                        legitimate and legal sources of funds and through the accepted
+                                                        Payment Instruments. That you shall provide accurate payment
+                                                        details to the secure payment system for making purchase on the
+                                                        Platform. The information provided by you may be utilized or
+                                                        shared with any third party if required in relation to fraud
+                                                        verifications or by law, regulation or court order. We expressly
+                                                        disclaim all liabilities that may arise as a consequence of any
+                                                        unauthorized use of a User’s Payment Instrument. That all
+                                                        payments undertaken by you are subject to your own risk and
+                                                        volition. We shall not be liable for any loss or damage occurred
+                                                        to you arising directly or indirectly due to the decline of
+                                                        authorization for any Transaction, malfunction, errors and/or
+                                                        unscrupulous activities. If you receive a User identification
+                                                        code, order ID, password or any other piece of information as
+                                                        part of our security procedures, you must treat such information
+                                                        as confidential. You must not disclose it to any third party.
+                                                        The content on our Platform is provided for general information
+                                                        only. The information provided does not to amount to advice from
+                                                        us in any manner and should not be relied upon. Where our
+                                                        Platform contains links to other websites and resources provided
+                                                        by third parties, these links are provided for your information
+                                                        only. Such links should not be interpreted as approval by us of
+                                                        those linked websites or information you may obtain from them.
+                                                        This Platform includes information and materials uploaded by
+                                                        other Users of the Platform. You understand that such
+                                                        information and materials have not been verified or approved by
+                                                        us. The views expressed by other Users on our Platform do not
+                                                        represent our views or values. We do not guarantee that our
+                                                        Platform will be secure or free from bugs or viruses. You are
+                                                        responsible for configuring your information technology,
+                                                        computer programs and platform to access our Platform. You must
+                                                        use your own virus protection software.</li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="privacyPolicy" data-backdrop="static" data-keyboard="false" tabindex="-1"
+        aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="staticBackdropLabel">Privacy Policy</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+
+
+                    <div class="modal-content-2-wrapper soft ">
+                        <div class="css-0">
+                            <div class="css-1kuy7z7">
+                                <div class="css-1dcxyhr">
+                                    <div class="quill ">
+                                        <div class="ql-container ql-bubble ql-disabled">
+                                            <div class="ql-editor" data-gramm="false" contenteditable="false">
+                                                <p>Welcome to We Can We Will's Privacy Policy (“<strong>Privacy
+                                                        Policy</strong>" or “<strong>Policy</strong>").</p>
+                                                <p>This Policy outlines We Can We Will (hereafter “<strong>we</strong>",
+                                                    “<strong>us</strong>", or “<strong>our</strong>") practices in
+                                                    relation to the storage, use, processing, and disclosure of personal
+                                                    data that you have chosen to share with us when you avail the
+                                                    products and services offered on or through the Platform (hereafter
+                                                    “<strong>Services</strong>"). This Policy sets out the basis on
+                                                    which any personal data we collect from or about you, or that you
+                                                    provide to us, will be processed by us. Capitalised words in the
+                                                    Policy shall have the same meaning ascribed to them in the Terms and
+                                                    Conditions (“<strong>Terms</strong>"). Please read this Policy in
+                                                    consonance with the Terms. By using our Services, you consent to the
+                                                    collection, storage, use, and disclosure of your personal data, in
+                                                    accordance with, and are agreeing to be bound by this Policy. This
+                                                    Policy, together with any terms of the arrangement we have with you,
+                                                    applies to your use of the Services.</p>
+                                                <ol>
+                                                    <li><strong>THE DATA WE COLLECT ABOUT YOU </strong></li>
+                                                    <li class="ql-indent-1">We collect different types of personal data
+                                                        about you. This includes, but is not limited to:</li>
+                                                    <li class="ql-indent-2"><strong>Identity and Profile Data</strong>,
+                                                        such as your first and last name, username or similar
+                                                        identifiers, title, passwords, purchases, sales or orders of or
+                                                        through our Services, feedback, survey responses;</li>
+                                                    <li class="ql-indent-2"><strong>Contact Data</strong>, including
+                                                        email addresses, phone numbers, delivery addresses, billing
+                                                        addresses, business addresses;</li>
+                                                    <li class="ql-indent-2"><strong>Transaction Data</strong>, including
+                                                        details of the Services you have availed and a limited portion
+                                                        of the details related to the payments made in relation to the
+                                                        Transactions which are shared with us by our partner payment
+                                                        aggregator, UPI details and VPA details;</li>
+                                                    <li class="ql-indent-2"><strong>Technical Data</strong>, which
+                                                        includes your IP address, browser type, internet service
+                                                        provider, details of operating system, access time, page views,
+                                                        device ID, device type, frequency of visiting our website and
+                                                        use of the Platform, website and mobile application activity,
+                                                        clicks, date and time stamps, location data, and other
+                                                        technology on the devices that you use to access the Platform.
+                                                    </li>
+                                                    <li class="ql-indent-2"><strong>Usage Data</strong> which includes
+                                                        information about how you use the Services, your activity on the
+                                                        Platform, booking history, user taps and clicks, user interests,
+                                                        time spent on the Platform and page views.</li>
+                                                    <li class="ql-indent-2"><strong>Marketing and Communications
+                                                            Data</strong>, including your preferences in receiving
+                                                        marketing from us and our third parties and your communication
+                                                        preferences.</li>
+                                                    <li class="ql-indent-1">We also collect, use, and share aggregated
+                                                        data such as statistical or demographic data for any purpose.
+                                                        Aggregated data could be derived from your personal data but is
+                                                        not considered personal data under law as it does not directly
+                                                        or indirectly reveal your identity. However, if we combine or
+                                                        connect aggregated data with your personal data so that it can
+                                                        directly or indirectly identify you, we treat the combined data
+                                                        as personal data which will be used in accordance with this
+                                                        Policy.</li>
+                                                    <li class="ql-indent-1"><u>What happens if I refuse to provide my
+                                                            personal data? </u> Where we need to collect personal data
+                                                        by law, or under the terms of a contract (such as the Terms),
+                                                        and you fail to provide that data when requested, we may not be
+                                                        able to perform the contract (for example, to provide you with
+                                                        the Services). In this case, we may have to cancel or limit your
+                                                        access to the Services.</li>
+                                                    <li><strong>HOW DO WE COLLECT DATA ABOUT YOU? </strong></li>
+                                                    <li class="ql-indent-1">We use different methods to collect and
+                                                        process data about you.</li>
+                                                    <li class="ql-indent-2"><strong>Direct Interactions.</strong> You
+                                                        provide us your personal data when you interact with us. This
+                                                        includes personal data you provide when you:</li>
+                                                    <li class="ql-indent-3">create an account or profile with us;</li>
+                                                    <li class="ql-indent-3">use our Services or carry out other
+                                                        activities in connection with the Services;</li>
+                                                    <li class="ql-indent-3">enter a promotion, user poll, or online
+                                                        surveys;</li>
+                                                    <li class="ql-indent-3">request marketing communications to be sent
+                                                        to you; or</li>
+                                                    <li class="ql-indent-3">report a problem with the Platform and/or
+                                                        our Services, give us feedback or contact us.</li>
+                                                    <li class="ql-indent-2"><strong>Automated technologies or
+                                                            interactions.</strong> Each time you visit the Platform or
+                                                        use the Services, we will automatically collect Technical Data
+                                                        about your equipment, browsing actions, and patterns. We collect
+                                                        this personal data by using cookies, web beacons, pixel tags,
+                                                        server logs, and other similar technologies. We may also receive
+                                                        Technical Data about you if you visit other websites or apps
+                                                        that employ our cookies.</li>
+                                                    <li class="ql-indent-2"><strong>Information we receive from other
+                                                            sources including third parties.</strong> We will receive
+                                                        personal data about you from various third parties such as:</li>
+                                                    <li class="ql-indent-3">Identity and Profile Data and Contact Data
+                                                        from publicly available sources.</li>
+                                                    <li class="ql-indent-3">Personal data about you from entities that
+                                                        we have partnered with, in order to provide you Services.</li>
+                                                    <li><strong>HOW DO WE USE AND DISCLOSE DATA WE COLLECT? </strong>
+                                                    </li>
+                                                    <li class="ql-indent-1">We will only use your personal data when the
+                                                        law allows us to. Most commonly, we will use your personal data
+                                                        where we need to provide you with the Services, or where we need
+                                                        to comply with a legal obligation. We use your personal data for
+                                                        the following purposes:</li>
+                                                    <li class="ql-indent-2">to verify your identity to register you as a
+                                                        user, and create your user account with us on the Platform;</li>
+                                                    <li class="ql-indent-2">to provide the Services to you;</li>
+                                                    <li class="ql-indent-2">to monitor trends and personalise your
+                                                        experience;</li>
+                                                    <li class="ql-indent-2">to improve the functionality of our Services
+                                                        based on the information and feedback we receive from you and to
+                                                        improve our business and delivery models;</li>
+                                                    <li class="ql-indent-2">to improve customer service to effectively
+                                                        respond to your Service requests and support needs;</li>
+                                                    <li class="ql-indent-2">to track Transactions;</li>
+                                                    <li class="ql-indent-2">to send periodic notifications to manage our
+                                                        relationship with you including to notify you of changes to the
+                                                        Services, send you information and updates pertaining to the
+                                                        Services you have availed, and to receive occasional company
+                                                        news and updates related to us or the Services;</li>
+                                                    <li class="ql-indent-2">to market and advertise the Services to you;
+                                                    </li>
+                                                    <li class="ql-indent-2">to comply with legal obligations;</li>
+                                                    <li class="ql-indent-2">to administer and protect our business and
+                                                        the Services , including for troubleshooting, data analysis,
+                                                        system testing, and performing internal operations;</li>
+                                                    <li class="ql-indent-2">to perform our obligations that arise out of
+                                                        the arrangement we are about to enter or have entered with you;
+                                                    </li>
+                                                    <li class="ql-indent-2">to enforce our Terms; and</li>
+                                                    <li class="ql-indent-2">to respond to court orders, establish or
+                                                        exercise our legal rights, or defend ourselves against legal
+                                                        claims.</li>
+                                                    <li class="ql-indent-1">You agree and acknowledge that by using our
+                                                        Services and creating an account with us on the Platform, you
+                                                        authorise us, to contact you via email, phone, or otherwise.
+                                                        This is to provide the Services to you and ensure that you are
+                                                        aware of all the features of the Services and for related
+                                                        purposes.</li>
+                                                    <li class="ql-indent-1">You agree and acknowledge that any and all
+                                                        information pertaining to you, whether or not you directly
+                                                        provide it to us (via the Services or otherwise), including but
+                                                        not limited to personal correspondence such as emails,
+                                                        instructions from you, etc., may be collected, compiled, and
+                                                        shared by us in order to render the Services to you. This may
+                                                        include but not be limited to partner payment aggregator, other
+                                                        service providers that we have partnered with for providing
+                                                        Services, storage providers, data analytics providers,
+                                                        consultants, lawyers, and auditors.</li>
+                                                    <li class="ql-indent-1">You agree and acknowledge that we may share
+                                                        data without your consent, when it is required by law or by any
+                                                        court or government agency or authority to disclose such
+                                                        information. Such disclosures are made in good faith and belief
+                                                        that it is reasonably necessary to do so for enforcing this
+                                                        Policy or the Terms, or in order to comply with any applicable
+                                                        laws and regulations.</li>
+                                                    <li><strong>TRANSFER OF PERSONAL DATA </strong></li>
+                                                    <li class="ql-indent-1">We comply with Applicable Laws in relation
+                                                        to storage and transfer of data. Strictly subject to the RBI's
+                                                        guidelines and regulations, we may, where the law permits,
+                                                        transfer and store the information and personal data you provide
+                                                        to us in countries other than India. This may happen if any of
+                                                        our servers are from time to time located in a country other
+                                                        than India, or any of our service providers is located in a
+                                                        country other than India.</li>
+                                                    <li class="ql-indent-1">If you use the Services while you are
+                                                        outside India, your information may be transferred, subject to
+                                                        Applicable Laws, to a country other than India in order to
+                                                        provide you with the Services.</li>
+                                                    <li class="ql-indent-1">By submitting your information and personal
+                                                        data to us, you agree to the transfer, storage, and processing
+                                                        of such information and personal data outside India in the
+                                                        manner described above.</li>
+                                                    <li><strong>THIRD PARTY SERVICES</strong></li>
+                                                    <li class="ql-indent-1">Our Services may, from time to time, contain
+                                                        services provided by or links to and from the websites of our
+                                                        partner networks, advertisers, and affiliates (<strong>“Third
+                                                            Party Services”</strong>). Please note that the Third Party
+                                                        Services that may be accessible through our Services have their
+                                                        own privacy policies. We do not accept any responsibility or
+                                                        liability for the policies or for any personal data that may be
+                                                        collected through the Third Party Services. Please check their
+                                                        policies before you submit any personal data to such websites or
+                                                        use their services.</li>
+                                                    <li><strong>COOKIES </strong></li>
+                                                    <li class="ql-indent-1">Cookies are small files that a site or its
+                                                        service provider transfers to your mobile phone or computer's
+                                                        hard drive through your web browser (if you allow) that enables
+                                                        the site or service providers' systems to recognise your browser
+                                                        and capture and remember certain information.</li>
+                                                    <li class="ql-indent-1">We use cookies to enable sessions and to
+                                                        help us understand and save your preferences for future visits,
+                                                        keep track of advertisements, and compile aggregate data about
+                                                        site traffic and site interaction so that we can offer better
+                                                        site experiences and tools in the future. We may contact
+                                                        third-party service providers to assist us in better
+                                                        understanding our site visitors. These service providers are not
+                                                        permitted to use the information collected on our behalf except
+                                                        to help us conduct and improve our business.</li>
+                                                    <li class="ql-indent-1">Additionally, you may encounter cookies or
+                                                        other similar devices on certain pages of the Services that are
+                                                        placed by third parties. We do not control the use of cookies by
+                                                        third parties. If you send us personal correspondence, such as
+                                                        emails or letters, or if other users or third parties send us
+                                                        correspondence about your activities in relation to the
+                                                        Services, we may consolidate such information into a file
+                                                        specific to you.</li>
+                                                    <li><strong>DATA SECURITY </strong></li>
+                                                    <li class="ql-indent-1">We implement appropriate security measures
+                                                        and privacy-protective features on our Platform including
+                                                        encryption, password protection, call masking, and physical
+                                                        security measures to protect your personal data from
+                                                        unauthorised access and disclosure, and follow standards
+                                                        prescribed by applicable law.</li>
+                                                    <li class="ql-indent-1">Where you have chosen a password that
+                                                        enables you to access certain parts of the Services, you are
+                                                        responsible for keeping this password secret and confidential.
+                                                        We will not be responsible for any unauthorised use of your
+                                                        information, or for any lost, stolen, or compromised passwords,
+                                                        or for any activity on your user account due to such
+                                                        unauthorised disclosure of your password. In the event your
+                                                        password has been compromised in any manner whatsoever, you
+                                                        should promptly notify us to enable us to initiate a change of
+                                                        password.</li>
+                                                    <li><strong>DATA RETENTION </strong></li>
+                                                    <li class="ql-indent-1">You are aware that your personal data will
+                                                        continue to be stored and retained by us for a reasonable period
+                                                        or for such period of time as permitted under Applicable Laws,
+                                                        after we accomplish the purpose for which it was collected.</li>
+                                                    <li><strong>USER GENERATED CONTENT </strong></li>
+                                                    <li class="ql-indent-1">We invite you to post content on our
+                                                        Platform, including your comments, feedback, pictures, or any
+                                                        other information that you would like to be made available on
+                                                        our Platform. Please note that such content will be available to
+                                                        all visitors to our Platform and may become public. We cannot
+                                                        prevent such information from being used in a manner that is
+                                                        contrary to this Policy, applicable laws, or your personal
+                                                        privacy, and we disclaim all liability (express or implied) in
+                                                        this regard. Further, you agree to comply with all applicable
+                                                        laws in relation to the content uploaded or otherwise shared by
+                                                        you on our Platform. You understand and acknowledge that you
+                                                        will be solely responsible for any information published by you
+                                                        on our Platform that violates applicable laws.</li>
+                                                    <li><strong>BUSINESS TRANSITIONS </strong></li>
+                                                    <li class="ql-indent-1">You are aware that in the event we go
+                                                        through a business transition, such as a merger, acquisition by
+                                                        another organisation, or sale of all or a portion of our assets,
+                                                        your personal data might be among the assets transferred.</li>
+                                                    <li><strong>CHANGE IN PRIVACY POLICY </strong></li>
+                                                    <li class="ql-indent-1">We keep our Policy under regular review and
+                                                        may amend this Policy from time to time, at our sole discretion.
+                                                    </li>
+                                                    <li class="ql-indent-1">The terms of this Policy may change and if
+                                                        it does, these changes will be posted on this page and, where
+                                                        appropriate, notified to you by email. Please ensure that you
+                                                        review this Policy regularly.</li>
+                                                    <li><strong>GRIEVANCE OFFICER </strong></li>
+                                                </ol>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Modal -->
+    <div class="modal fade" id="enquiryForm" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+        aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="exampleModalLabel">Enquiry Form</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="contact-form">
+                        <form method="post" id="enquiryFormForm" action="sendemail.php">
+                            <div class="row clearfix">
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="text" id="name" name="name" placeholder="Full Name" required="">
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="number" id="mobile" name="mobile" placeholder="Mobile Number"
+                                        required="">
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <input type="email" id="email" name="email" placeholder="Email Address" required="">
+                                </div>
+
+                                <div class="col-md-12 col-sm-12 form-group">
+                                    <textarea name="message" placeholder="Write your message"></textarea>
+                                </div>
+
+                                <!-- <div class="col-md-12 col-sm-12 form-group">
+                                    <div class="g-recaptcha" data-sitekey="6LfAAKEaAAAAAD5GSlAK59jx3H8wp3g9RqGxfV82">
+                                    </div>
+                                </div> -->
+                                <div class="col-md-12 col-sm-12 form-group text-center">
+                                    <button class="theme-btn btn-style-one" type="submit" name="submit-form"><span
+                                            class="btn-title">Send Message</span></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="page-wrapper">
+        <!-- Preloader -->
+        <!--<div class="preloader"><div class="icon"></div></div>-->
+
+        <!-- Main Header -->
+        <header class="main-header header-style-two">
+
+            <!-- Header Upper -->
+            <div class="header-upper">
+                <div class="auto-container">
+                    <div class="inner-container clearfix">
+                        <!--Logo-->
+                        <div class="logo-box">
+                            <div class="logo"><a href="https://wecanwewillfdn.org"
+                                    title="We Can We Will Foundation has been working towards creating a carefree & well-lived childhood for the disadvantaged children."
+                                    title="We Can We Will"><img src="images/logo_4.png" alt="We Can We Will"
+                                        title="We Can We Will"></a></div>
+                        </div>
+
+                        <!--Nav Box-->
+                        <div class="nav-outer clearfix">
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler"><span class="icon flaticon-menu-1"></span></div>
+
+                            <!-- Main Menu -->
+                            <nav class="main-menu navbar-expand-md navbar-light">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                        <li class="dropdown"><a href="#">About Us</a>
+                                            <ul>
+                                                <li><a href="about-us.html">About Us</a></li>
+                                                <li><a href="our-supporters.html">Supporter</a></li>
+                                                <li><a href="media-coverage.html">Media Coverage</a></li>
+                                                <li><a href="gallery.html">Gallery</a></li>
+                                                <li><a href="our-team.html">Meet Our Team</a></li>
+                                            </ul>
+                                        </li>
+                                        <li class="dropdown"><a href="project-education.html">Projects</a>
+                                            <ul>
+                                                <li><a href="project-education.html">Education</a></li>
+                                                <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                                <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                                <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                                <li><a href="project-community-care.html">Community Care</a></li>
+                                                <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                                <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                                <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                                <li><a href="project-manavta.html">Manavta</a></li>
+                                                <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="blog.html">Success Stories</a></li>
+                                        <li><a target="_blank"
+                                                href="https://linktr.ee/volunteering_sheet">Get
+                                                Involved</a></li>
+                                        <li class="dropdown"><a href="#">Login</a>
+                                            <ul>
+                                                <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                                <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                            </ul>
+                                        </li>
+                                        <li><a href="contact-us.html">Contact Us</a></li>
+                                        <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                        <li class="mobile_donate"><a href="donate-wcww.html">Donate Now</a></li>
+                                    </ul>
+                                </div>
+                            </nav>
+                            <!-- Main Menu End-->
+
+                            <div class="link-box clearfix">
+                                <div class="donate-link"><a href="donate-wcww.html" class="theme-btn btn-style-one"><span
+                                            class="btn-title">Donate Now</span></a></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Header Upper-->
+
+            <!-- Sticky Header  -->
+            <div class="sticky-header">
+                <div class="auto-container clearfix">
+                    <!--Logo-->
+                    <div class="logo pull-left" style="text-align: center;">
+                        <a href="https://wecanwewillfdn.org" title="">
+                            <img src="images/sticky-logo_4.png" alt="" title="" style="height: 52px; width: auto;">
+                        </a>
+                        <!-- Tagline -->
+                        <div class="tagline" >
+                            <strong>Equal Opportunity for all</strong>
+                        </div>
+                    </div>
+                    <!--Right Col-->
+                    <div class="pull-left" style="margin-left: 50px;">
+                        <!-- Main Menu -->
+                        <nav class="main-menu clearfix">
+                            <!--Keep This Empty / Menu will come through Javascript-->
+                            <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                <ul class="navigation clearfix">
+                                    <!--<li class="current"><a href="https://wecanwewillfdn.org">Home</a></li>-->
+                                    <li class="dropdown"><a href="#">About Us</a>
+                                        <ul>
+                                            <li><a href="about-us.html">About Us</a></li>
+                                            <li><a href="our-supporters.html">Supporter</a></li>
+                                            <li><a href="media-coverage.html">Media Coverage</a></li>
+                                            <li><a href="gallery.html">Gallery</a></li>
+                                            <li><a href="our-team.html">Meet Our Team</a></li>
+                                        </ul>
+                                    </li>
+                                    <li class="dropdown"><a href="project-education.html">Projects</a>
+                                        <ul>
+                                            <li><a href="project-education.html">Education</a></li>
+                                            <li><a href="project-hunger-care.html">Hunger Care</a></li>
+                                            <li><a href="khushiyo-ka-ghar.html">Khushiyo Ka Ghar</a></li>
+                                            <li><a href="project-med-aid-plus.html">Med Aid +</a></li>
+                                            <li><a href="project-community-care.html">Community Care</a></li>
+                                            <li><a href="project-collection-drive.html">Collection Drive</a></li>
+                                            <li><a href="project-ngo-collaboration.html">NGO Collaboration</a></li>
+                                            <li><a href="project-yugantar.html">Yugantar &amp; YugNirmaan</a></li>
+                                            <li><a href="project-manavta.html">Manavta</a></li>
+                                            <li><a href="project-play-for-cause.html">Play For Cause</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="blog.html">Success Stories</a></li>
+                                    <li><a target="_blank" href="https://linktr.ee/volunteering_sheet">Get Involved</a></li>
+                                    <li class="dropdown"><a href="#">Login</a>
+                                        <ul>
+                                            <li><a href="https://vidyanai.wecanwewillfdn.org/internal" target="_blank">VidyanAI</a></li>
+                                            <li><a href="https://techniti.wecanwewillfdn.org" target="_blank">Techniti</a></li>
+                                        </ul>
+                                    </li>
+                                    <li><a href="contact-us.html">Contact Us</a></li>
+                                    <!--
+                                    <li><a href="https://blog.wecanwewillfdn.org/">HopeReaders</a></li>
+                                    -->
+                                    <li><a href="donate-wcww.html" class="theme-btn btn-style-one" style="margin-top: -5px;">
+                                        <span class="btn-title" style="padding: 5px 20px; color: #fff;">Donate Now</span></a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </nav><!-- Main Menu End-->
+                    </div>
+                </div>
+            </div><!-- End Sticky Menu -->
+
+
+            <!-- Mobile Menu  -->
+            <div class="mobile-menu">
+                <div class="menu-backdrop"></div>
+                <div class="close-btn"><span class="icon flaticon-cancel"></span></div>
+
+                <nav class="menu-box">
+                    <div class="nav-logo"><a href="https://wecanwewillfdn.org"><img src="images/logo-mobile-nav.webp"
+                                alt="" title=""></a></div>
+                    <div class="menu-outer">
+                        <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                    </div>
+                    <!--Social Links-->
+                    <div class="social-links">
+                        <ul class="clearfix">
+                            <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span
+                                        class="fab fa-facebook-square"></span></a></li>
+                            <li><a href="https://www.instagram.com/wecanwewillfdn"><span
+                                        class="fab fa-instagram"></span></a></li>
+                            <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span
+                                        class="fab fa-youtube"></span></a></li>
+                        </ul>
+                    </div>
+                </nav>
+            </div><!-- End Mobile Menu -->
+        </header>
+        <!-- End Main Header -->
+
+
+        
+        <!-- Page Banner Section -->
+        <section class="page-banner">
+            <div class="image-layer lazy-image" data-bg="url('images/our-team/main_team.jpeg')" style="background-position: center 65% !important;"></div>
+            <!--<div class="bottom-rotten-curve alternate"></div>
+            
+            <div class="auto-container">
+            <h1>About Us</h1>
+            <ul class="bread-crumb clearfix">
+                <li><a href="https://wecanwewillfdn.org">Home</a></li>
+                <li class="active">About Us</li>
+            </ul>
+        </div>-->
+        
+    </section>
+    <!--End Banner Section -->
+    
+    <!--Meet Our Team Section-->
+    <section class="team-collage" id="team-collage" aria-label="Meet Our Team">
+        <div class="auto-container">
+            <div class="team-collage__head">
+                <span class="team-collage__eyebrow">The People Behind the Work</span>
+                <h2 class="team-collage__title">Meet Our Team</h2>
+                <p class="team-collage__lead">The people behind every meal served, every child taught, and every life changed.</p>
+                <span class="team-collage__hint">Tap a photo to read their story</span>
+            </div>
+
+            <div class="tm-board">
+                <button type="button" class="tm-tile tm-tile--centre" style="--x: 51%; --y: 50%; --r: -2deg; --tr: 1.6deg; --z: 12; --d: 0; --fx: 0px; --fy: 0px; --fr: 0deg; --tape: rgba(60, 200, 143, 0.5);"
+                    data-name="Pankaj Thakkar" data-role="Founder &amp; Director" aria-label="Pankaj Thakkar, Founder &amp; Director - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/pankaj-thakkar.webp" alt="Pankaj Thakkar" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Pankaj Thakkar</span>
+                        <span class="tm-tile__role">Founder &amp; Director</span>
+                    </span>
+                    <span class="tm-bio" hidden>Founder and Director of We Can We Will Foundation, Pankaj is a key contributor to education initiatives with a deep commitment to empowering communities through learning. He excels in building public connections, fostering collaborations, and expanding our reach to amplify the impact of our work.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 66%; --y: 27%; --r: 4deg; --tr: -3.2deg; --z: 2; --d: 1; --fx: 190px; --fy: -70px; --fr: 18deg; --tape: rgba(255, 214, 102, 0.65);"
+                    data-name="Harsh Mehta" data-role="Managing Director" aria-label="Harsh Mehta, Managing Director - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/harsh-mehta.webp" alt="Harsh Mehta" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Harsh Mehta</span>
+                        <span class="tm-tile__role">Managing Director</span>
+                    </span>
+                    <span class="tm-bio" hidden>Harsh takes the lead in managing donations and fostering connections beyond the NGO, ensuring the resources and partnerships needed to drive our mission forward. His strategic vision and networking skills have built lasting relationships with donors and collaborators, expanding our reach and impact.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 38%; --y: 28%; --r: -3deg; --tr: 2.4deg; --z: 3; --d: 2; --fx: -190px; --fy: -70px; --fr: -18deg; --tape: rgba(125, 190, 255, 0.5);"
+                    data-name="Payal Thakkar" data-role="Public Relations Head" aria-label="Payal Thakkar, Public Relations Head - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/payal-thakkar.webp" alt="Payal Thakkar" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Payal Thakkar</span>
+                        <span class="tm-tile__role">Public Relations Head</span>
+                    </span>
+                    <span class="tm-bio" hidden>Payal efficiently manages the food department across all our distribution locations, ensuring operations run smoothly and meals reach those in need. She also handles public connections for our NGO, fosters community relationships, and raises awareness about our initiatives.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 31%; --y: 76%; --r: -5deg; --tr: 4.0deg; --z: 4; --d: 3; --fx: -190px; --fy: 70px; --fr: -18deg; --tape: rgba(255, 160, 160, 0.55);"
+                    data-name="Shraddha Mehta" data-role="CEO" aria-label="Shraddha Mehta, CEO - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/shraddha_maam.jpeg" alt="Shraddha Mehta" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Shraddha Mehta</span>
+                        <span class="tm-tile__role">CEO</span>
+                    </span>
+                    <span class="tm-bio" hidden>Shraddha Ma'am leads We Can We Will Foundation with vision, compassion, and strategic direction. She oversees program development, operations, and community initiatives, ensuring the foundation's mission of education, care, and social impact continues to grow and positively transform lives.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 70%; --y: 75%; --r: -3deg; --tr: 2.4deg; --z: 5; --d: 4; --fx: 190px; --fy: 70px; --fr: 18deg; --tape: rgba(60, 200, 143, 0.5);"
+                    data-name="Sameer Surve" data-role="Accounts Manager" aria-label="Sameer Surve, Accounts Manager - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/sameer-surve.webp" alt="Sameer Surve" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Sameer Surve</span>
+                        <span class="tm-tile__role">Accounts Manager</span>
+                    </span>
+                    <span class="tm-bio" hidden>Sameer oversees the accounts department with meticulous attention to detail and strong financial acumen. He ensures all transactions are handled with accuracy and transparency, maintaining the foundation's financial integrity and supporting our mission's growth and sustainability.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 9%; --y: 28%; --r: -6deg; --tr: 4.8deg; --z: 6; --d: 5; --fx: -190px; --fy: -70px; --fr: -18deg; --tape: rgba(255, 214, 102, 0.65);"
+                    data-name="Simpal Yadav" data-role="Head of Education" aria-label="Simpal Yadav, Head of Education - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/simpal_yadav.webp" alt="Simpal Yadav" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Simpal Yadav</span>
+                        <span class="tm-tile__role">Head of Education</span>
+                    </span>
+                    <span class="tm-bio" hidden>Simpal's journey with WCWW reflects dedication and growth - from Science Teacher to Education Coordinator to Head of Education. She leads academic planning, oversees program execution, and ensures the quality of all educational initiatives. Her calm leadership and structured approach make her integral to the organization's success.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 24%; --y: 25%; --r: 5deg; --tr: -4.0deg; --z: 7; --d: 6; --fx: -190px; --fy: -70px; --fr: -18deg; --tape: rgba(125, 190, 255, 0.5);"
+                    data-name="Gopal Mishra" data-role="Operations Manager" aria-label="Gopal Mishra, Operations Manager - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/gopal_mishra.webp" alt="Gopal Mishra" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Gopal Mishra</span>
+                        <span class="tm-tile__role">Operations Manager</span>
+                    </span>
+                    <span class="tm-bio" hidden>Gopal's journey with WCWW comes full circle - once a student at the foundation, he now leads day-to-day operations across all programs. With over 5 years of hands-on experience, his quiet accountability and deep community understanding make him proof of what consistent support and belief can build.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 15%; --y: 74%; --r: 4deg; --tr: -3.2deg; --z: 8; --d: 7; --fx: -190px; --fy: 70px; --fr: -18deg; --tape: rgba(255, 160, 160, 0.55);"
+                    data-name="Faraaz Qureshi" data-role="Head of Human Resources" aria-label="Faraaz Qureshi, Head of Human Resources - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/faraaz-qureshi.webp" alt="Faraaz Qureshi" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Faraaz Qureshi</span>
+                        <span class="tm-tile__role">Head of Human Resources</span>
+                    </span>
+                    <span class="tm-bio" hidden>Faraaz plays a key role in nurturing the people who make WCWW what it is. He oversees internal communication and the overall coordination of our growing team, ensuring that everyone from long-term staff to volunteers feels valued, supported, and aligned with our mission.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 82%; --y: 28%; --r: -5deg; --tr: 4.0deg; --z: 9; --d: 8; --fx: 190px; --fy: -70px; --fr: 18deg; --tape: rgba(60, 200, 143, 0.5);"
+                    data-name="Abdul Kalam" data-role="Food Lead - Hunger Care" aria-label="Abdul Kalam, Food Lead - Hunger Care - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/kalam.jpeg" alt="Abdul Kalam" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Abdul Kalam</span>
+                        <span class="tm-tile__role">Food Lead - Hunger Care</span>
+                    </span>
+                    <span class="tm-bio" hidden>Kalam leads our Hunger Care program, a community-driven food initiative ensuring no one in our reach sleeps hungry. He oversees meal planning, volunteer mobilization, and distribution across government hospitals and underserved communities, turning intention into action one meal at a time.</span>
+                </button>
+                <button type="button" class="tm-tile" style="--x: 87%; --y: 74%; --r: 6deg; --tr: -4.8deg; --z: 10; --d: 9; --fx: 190px; --fy: 70px; --fr: 18deg; --tape: rgba(255, 214, 102, 0.65);"
+                    data-name="Kavita Kamble" data-role="Khushiyo Ka Ghar - Care Manager" aria-label="Kavita Kamble, Khushiyo Ka Ghar - Care Manager - read their story">
+                    <span class="tm-tile__photo"><img src="images/our-team/kavita.jpeg" alt="Kavita Kamble" loading="lazy"></span>
+                    <span class="tm-tile__caption">
+                        <span class="tm-tile__name">Kavita Kamble</span>
+                        <span class="tm-tile__role">Khushiyo Ka Ghar - Care Manager</span>
+                    </span>
+                    <span class="tm-bio" hidden>Kavita oversees the daily functioning of Khushiyo Ka Ghar, managing resident care, staff coordination, medicine administration, and nutritious meal planning. With compassion and dedication, she ensures a safe, respectful, and family-like environment where every resident receives the dignity and emotional support they deserve.</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="tm-modal" aria-hidden="true">
+            <div class="tm-modal__backdrop" data-close></div>
+            <div class="tm-modal__card" role="dialog" aria-modal="true" aria-labelledby="tmModalName">
+                <div class="tm-modal__photo"><img src="" alt=""></div>
+                <div class="tm-modal__body">
+                    <button type="button" class="tm-modal__btn tm-modal__close" data-close aria-label="Close">&#10005;</button>
+                    <span class="tm-modal__count"></span>
+                    <span class="tm-modal__role"></span>
+                    <h3 class="tm-modal__name" id="tmModalName"></h3>
+                    <p class="tm-modal__bio"></p>
+                    <div class="tm-modal__nav">
+                        <button type="button" class="tm-modal__btn" data-step="-1" aria-label="Previous team member">&#8592;</button>
+                        <button type="button" class="tm-modal__btn" data-step="1" aria-label="Next team member">&#8594;</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        (function () {
+            var root = document.getElementById('team-collage');
+            if (!root) return;
+            var board = root.querySelector('.tm-board');
+            var tiles = [].slice.call(root.querySelectorAll('.tm-tile'));
+            var modal = root.querySelector('.tm-modal');
+            var card = modal.querySelector('.tm-modal__card');
+            var mImg = modal.querySelector('.tm-modal__photo img');
+            var mCount = modal.querySelector('.tm-modal__count');
+            var mRole = modal.querySelector('.tm-modal__role');
+            var mName = modal.querySelector('.tm-modal__name');
+            var mBio = modal.querySelector('.tm-modal__bio');
+            var closeBtn = modal.querySelector('.tm-modal__close');
+            var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            var idx = 0, lastFocus = null, closing = null;
+
+            function pad(n) { return (n < 10 ? '0' : '') + n; }
+
+            function fill(i) {
+                idx = (i + tiles.length) % tiles.length;
+                var t = tiles[idx];
+                mImg.src = t.querySelector('img').src;
+                mImg.alt = t.getAttribute('data-name');
+                mCount.textContent = pad(idx + 1) + ' / ' + pad(tiles.length);
+                mRole.innerHTML = t.getAttribute('data-role');
+                mName.textContent = t.getAttribute('data-name');
+                mBio.textContent = t.querySelector('.tm-bio').textContent;
+            }
+
+            function open(i) {
+                clearTimeout(closing);
+                lastFocus = document.activeElement;
+                fill(i);
+                modal.classList.add('is-visible');
+                modal.setAttribute('aria-hidden', 'false');
+                document.documentElement.classList.add('tm-lock');
+                requestAnimationFrame(function () {
+                    requestAnimationFrame(function () { modal.classList.add('is-open'); });
+                });
+                closeBtn.focus({ preventScroll: true });
+            }
+
+            function close() {
+                modal.classList.remove('is-open');
+                modal.setAttribute('aria-hidden', 'true');
+                document.documentElement.classList.remove('tm-lock');
+                closing = setTimeout(function () { modal.classList.remove('is-visible'); }, reduced ? 0 : 380);
+                if (lastFocus) lastFocus.focus({ preventScroll: true });
+            }
+
+            function step(d) {
+                if (reduced) { fill(idx + d); return; }
+                card.classList.add('is-swapping');
+                setTimeout(function () { fill(idx + d); card.classList.remove('is-swapping'); }, 200);
+            }
+
+            tiles.forEach(function (t, i) { t.addEventListener('click', function () { open(i); }); });
+            [].forEach.call(modal.querySelectorAll('[data-close]'), function (el) { el.addEventListener('click', close); });
+            [].forEach.call(modal.querySelectorAll('[data-step]'), function (el) {
+                el.addEventListener('click', function () { step(parseInt(el.getAttribute('data-step'), 10)); });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (!modal.classList.contains('is-open')) return;
+                if (e.key === 'Escape') { close(); }
+                else if (e.key === 'ArrowRight') { step(1); }
+                else if (e.key === 'ArrowLeft') { step(-1); }
+                else if (e.key === 'Tab') {
+                    var f = [].slice.call(card.querySelectorAll('button'));
+                    var first = f[0], last = f[f.length - 1];
+                    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+                    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+                }
+            });
+
+            if (!reduced && 'IntersectionObserver' in window) {
+                board.classList.add('tm-anim');
+                var io = new IntersectionObserver(function (entries) {
+                    if (entries[0].isIntersecting) { board.classList.add('is-in'); io.disconnect(); }
+                }, { threshold: 0.15 });
+                io.observe(board);
+            }
+        })();
+    </script>
+    <!--Meet Our Team Section-->
+
+
+        <!-- <section class="about-section style-two alternate" style="background: #fff;">
+            <div class="circle-one"></div>
+            <div class="circle-two"></div>
+            <div class="auto-container">
+                <h1 style="margin-bottom: 10rem;">Meet Our Team</h1>
+             <div class="my-team-container">
+                    <div>
+                     <img src="images/our-team/my-team-photo-one.webp">
+                     <p class="my-team-name">Krupa Thakkar</p>
+                    </div>
+                    <div>
+                        <img src="images/our-team/my-team-photo-two.webp">
+                        <p class="my-team-name">Harsh Mehta</p>
+                    </div>
+                    <div>
+                        <img src="images/our-team/my-team-photo-three.webp">
+                        <p class="my-team-name">Payal Thakkar</p>
+                    </div>
+                    <div>
+                        <img src="images/our-team/my-team-photo-four.webp">
+                        <p class="my-team-name">Pankaj Thakkar</p>
+                    </div>
+                    <div>
+                        <img src="images/our-team/my-team-photo-seven.webp">
+                        <p class="my-team-name">Parit Thakkar</p>
+                    </div> 
+                     <div>
+                        <img src="images/our-team/my-team-photo-six.webp">
+                        <p class="my-team-name">Nidhi Rahatwal</p>
+                    </div> 
+                    
+                     <div>
+                        <img src="images/our-team/my-team-photo-five.webp">
+                        <p class="my-team-name">Vaibhav Dalmia</p>
+                    </div> 
+                    
+                    
+                    
+             </div>
+            </div>
+        </section> -->
+
+        <!--About Section-->
+        <!-- <section class="about-section style-two alternate" style="background: #fff;">
+            <div class="circle-one"></div>
+            <div class="circle-two"></div>
+            <div class="auto-container">
+                <h1 style="padding:3rem 1rem;">Meet Our Team</h1>
+                <div class="row clearfix">
+                    
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/harsh-mehta.jpg" alt=""></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Harsh Mehta</h3>
+                                            <div class="designation">Director</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/pankaj.jpg" alt=""></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Pankaj Thakkar</h3>
+                                            <div class="designation">Director</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/krupa-thakkar.jpg" alt=""></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Krupa Thakkar</h3>
+                                            <div class="designation">Director</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="row clearfix">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/payal-katudia.jpg" alt="">
+                                    </figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Payal Thakkar</h3>
+                                            <div class="designation">Public Relations Head</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/vaibhav-dalmia.jpg" alt=""></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Vaibhav Dalmia</h3>
+                                            <div class="designation">CSR Representative</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                         <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/vaibhav-dalmia.jpg" alt=""></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Vaibhav Dalmia</h3>
+                                            <div class="designation">CSR Representative</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div> -->
+    </div>
+                <!-- <div class="row clearfix">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/shraddha-mehta.jpg" alt="Shraddha Mehta"></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Shraddha Mehta</h3>
+                                            <div class="designation">CEO</div>
+                                            <p style="font-size: 14px; color: #666; line-height: 1.7; margin-top: 10px;">Shraddha Ma'am, CEO of We Can We Will Foundation, leads the organization with vision, compassion, and strategic direction. She oversees program development, operations, and community initiatives, ensuring the foundation's mission of education, care, and social impact continues to grow and positively transform lives.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/kavita.jpeg" alt="Kavita Kamle"></figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Kavita Kamle</h3>
+                                            <div class="designation">Old Age Home Coordinator</div>
+                                            <p style="font-size: 14px; color: #666; line-height: 1.7; margin-top: 10px;">Kavita Kamle oversees the daily functioning of Khushiyo Ka Ghar, managing resident care, staff coordination and recruitment, medicine administration, nutritious meal planning, and overall well-being. With compassion and dedication, she ensures a safe, respectful, and family-like environment where every resident receives attentive care, dignity, and emotional support.</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div> -->
+    <!-- <div class="row clearfix">
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/payal-katudia.jpg" alt="">
+                                    </figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Payal Katudia</h3>
+                                            <div class="designation">Public Relations Head</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/payal-katudia.jpg" alt="">
+                                    </figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Payal Katudia</h3>
+                                            <div class="designation">Public Relations Head</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 col-md-4">
+                        <div class="slide-item">
+                            <div class="team-block">
+                                <div class="inner-box">
+                                    <figure class="image-box"><img src="images/our-team/payal-katudia.jpg" alt="">
+                                    </figure>
+                                    <div class="lower-box">
+                                        <div class="content">
+                                            <h3>Payal Katudia</h3>
+                                            <div class="designation">Public Relations Head</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+    </div>
+
+    </section>
+    <!-- Main Footer -->
+    <footer class="main-footer">
+        <div class="auto-container">
+            <!--Widgets Section-->
+            <div class="widgets-section" style="padding: 70px 0px 0 0">
+                <div class="row clearfix">
+
+                    <!--Column-->
+                    <div class="column col-lg-6 col-md-6 col-sm-12">
+                        <div class="footer-widget info-widget">
+                            <div class="widget-content">
+                                <h3>Instagram Feeds</h3>
+                                <form method="post" id="newsLetter" action="send-newsletter.php">
+                                    <div class="row">
+                                        <div class="col-sm-10 form-group">
+                                            <input type="text" id="nl_name" name="name" placeholder="Full Name"
+                                                class="form-control" required>
+                                        </div>
+
+                                        <div class="col-sm-10    form-group">
+                                            <input type="email" id="nl_email" name="email" placeholder="Email Address"
+                                                class="form-control" required>
+                                        </div>
+
+                                        <!-- <div class="col-sm-10 form-group">
+                                                <div class="g-recaptcha"
+                                                    data-sitekey="6LfAAKEaAAAAAD5GSlAK59jx3H8wp3g9RqGxfV82"></div>
+                                            </div> -->
+                                        <div class="col-sm-10 form-group">
+                                            <button class="theme-btn btn-style-one" style="width: 100%;" type="submit"
+                                                name="submit-form"><span class="btn-title"
+                                                    style="padding: 5px 15px;">Subscribe</span></button>
+                                        </div>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Column-->
+                    <div class="column col-lg-3 col-md-6 col-sm-12">
+                        <div class="footer-widget info-widget">
+                            <div class="widget-content">
+                                <h3>Connect with Us</h3>
+                                <ul>
+                                    <li><a href="https://www.facebook.com/wecanwewillfoundation/"><span
+                                                class="fab fa-facebook-square"></span> &nbsp;Facebook</a></li>
+                                    <li><a href="https://www.youtube.com/channel/UCvMe_x7C_og9028YVW5ifrg"><span
+                                                class="fab fa-youtube"></span> YouTube</a></li>
+                                    <li><a href="https://www.instagram.com/wecanwewillfdn"><span
+                                                class="fab fa-instagram"></span> &nbsp;Instagram</a></li>
+                                    <li><a href="https://twitter.com/wecanwewillfdn?s=11&t=Gvcd5ZNUDRNOZrVk0cIOjQ"><span
+                                                class="fab fa-twitter"></span> &nbsp;Twitter</a></li>
+                                    <li><a href="https://www.linkedin.com/company/we-can-we-will-foundation/"><span
+                                                class="fab fa-linkedin"></span> &nbsp;LinkedIn</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!--Column-->
+                    <div class="column col-lg-3 col-md-6 col-sm-12">
+                        <div class="footer-widget info-widget">
+                            <div class="widget-content">
+                                <h3>Become A Volunteer</h3>
+                                <div class="link-box wow fadeInRight animated" data-wow-delay="0ms"
+                                    style="visibility: visible; animation-delay: 0ms; animation-name: fadeInRight;">
+                                    <a href="#" class="theme-btn btn-style-five"><span class="btn-title">Get
+                                            Involved</span></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- <div class="nav-box clearfix" style="margin-bottom: 30px;">
+                    <div class="inner clearfix newsletter">
+                        <form method="post" id="newsLetter" action="send-newsletter.php">
+                            <div class="row" style="margin-bottom: 10px;">                                    
+                                <div class="col-sm-12 form-group"><h4 style="color: #20c997; margin-top: 5px;">News Letter</h4></div>
+                            </div>
+                            <div class="row">     
+                                <div class="col-md-3 col-sm-12 form-group">
+                                    <input type="text" id="nl_name" name="name" placeholder="Full Name" class="form-control" required>
+                                </div>
+                                
+                                <div class="col-md-3 col-sm-12 form-group">
+                                    <input type="email" id="nl_email" name="email" placeholder="Email Address" class="form-control" required>
+                                </div>
+
+                                <div class="col-md-3 col-sm-12 form-group">
+                                    <div class="g-recaptcha" data-sitekey="6LfAAKEaAAAAAD5GSlAK59jx3H8wp3g9RqGxfV82"></div>
+                                </div>
+                                <div class="col-md-3 col-sm-12 form-group text-center">
+                                    <button class="theme-btn btn-style-one" style="width: 70%;" type="submit" name="submit-form"><span class="btn-title" style="padding: 5px 15px;">Subscribe</span></button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div> -->
+
+            </div>
+        </div>
+
+        <!-- Footer Bottom -->
+        <div class="footer-bottom">
+            <div class="auto-container">
+
+                <!--Scroll to top-->
+                <div class="clearfix">
+                    <div class="copyright">We Can We Will Foundation &copy;
+                        <script>document.write(new Date().getFullYear())</script> All Right Reserved
+                    </div>
+                    <ul class="bottom-links">
+                        <li><a href="#" data-toggle="modal" data-target="#termsService">Terms of Service</a></li>
+                        <li><a href="#" data-toggle="modal" data-target="#privacyPolicy">Privacy Policy</a></li>
+                    </ul>
+                    <div class="clearfix"></div>
+                    <div id="certified-bottom">
+                        <div class="certified-bottom"><i class="fas fa-certificate"></i> 12A &amp; 80G Certified <i
+                                class="fas fa-certificate"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </footer>
+
+    </div>
+    <!--End pagewrapper-->
+
+    <!--Scroll to top-->
+    <div class="scroll-to-top scroll-to-target" data-target="html"><span class="flaticon-up-arrow"></span></div>
+
+    <!-- <script src='https://www.google.com/recaptcha/api.js' async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js?onload=onloadCallback&render=explicit" async defer></script> -->
+
+    <!-- <script type="text/javascript">
+        var onloadCallback = function () {
+            console.log("grecaptcha is ready!");
+        };
+    </script> -->
+
+    <script src="js/jquery.js"></script>
+    <script src="js/popper.min.js"></script>
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/jquery-ui.js"></script>
+    <script src="js/jquery.fancybox.js"></script>
+    <script src="js/owl.js"></script>
+    <script src="js/appear.js"></script>
+    <script src="js/wow.js"></script>
+    <script src="js/lazyload.js"></script>
+    <script src="js/scrollbar.js"></script>
+    <script src="js/script.js"></script>
+    <script type="text/javascript">
+        windowSize = $(window).width();
+        if (windowSize >= 721) {
+            $(".mobile_donate").remove();
+        }
+        $(window).resize(function () {
+            windowSize = $(window).width();
+            if (windowSize >= 721) {
+                $(".mobile_donate").remove();
+            }
+        });
+
+        function validateEmail(email) {
+            var emailReg = /^([\w-\.]+@([\w-]+\.)+[\w-]{2,4})?$/;
+            return emailReg.test(email);
+        }
+
+
+        $("#enquiryFormForm").submit(function (e) {
+
+            if ($("#name").val() == "") {
+                alert("Enter Name");
+                return false;
+            }
+
+            if ($("#mobile").val() == "") {
+                alert("Enter Mobile Number");
+                return false;
+            }
+
+            if ($("#mobile").val() != "") {
+                var intsOnly = /^\d+$/,
+                    phone_num = $('#mobile').val();
+
+                if (intsOnly.test(phone_num)) {
+                    if (phone_num.length < 10) {
+                        alert("Enter min 10 digit Mobile Number");
+                        return false;
+                    }
+                } else {
+                    alert("Enter valid Mobile Number");
+                    return false;
+                }
+            }
+
+            if ($("#email").val() == "") {
+                alert("Enter Email");
+                return false;
+            } else {
+                if (!validateEmail($("#email").val())) {
+                    alert("Enter Valid Email");
+                    return false;
+                }
+            }
+
+            // var response = grecaptcha.getResponse(0);
+
+            // if (response.length != '0') {
+            //     //captcha validated and got response code
+            //     //alert("the captcha has been filled");
+            //     //return false;
+            // } else {
+            //     //not validated or not clicked
+            //     alert("Verify reCAPTCHA");
+            //     return false;
+            // }
+
+        });
+
+        $("#newsLetter").submit(function (e) {
+
+            if ($("#nl_name").val() == "") {
+                alert("Enter Name");
+                return false;
+            }
+
+            if ($("#nl_email").val() == "") {
+                alert("Enter Email");
+                return false;
+            } else {
+                if (!validateEmail($("#nl_email").val())) {
+                    alert("Enter Valid Email");
+                    return false;
+                }
+            }
+
+            // var response = grecaptcha.getResponse(1);
+
+            // if (response.length != '0') {
+            //     //captcha validated and got response code
+            //     //alert("the captcha has been filled");
+            //     //return false;
+            // } else {
+            //     //not validated or not clicked
+            //     alert("Verify reCAPTCHA");
+            //     return false;
+            // }
+
+        });
+        $(window).resize(function () {
+            windowSize = $(window).width();
+            if (windowSize >= 721) {
+                $(".mobile_donate").remove();
+            }
+        });
+    </script>
+</body>
+
+</html>

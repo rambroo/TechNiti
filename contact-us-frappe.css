@@ -1,0 +1,139 @@
+/* Extracted page-specific styles from original contact-us.html */
+header .auto-container{
+    max-width: 1220px !important;
+}
+.page-banner{
+    padding: 230px 0;
+}
+
+.about-section .right-column .images .image{
+    width: 100%;
+}
+
+ol{
+    margin: 25px 0 0 25px;
+}
+
+ol li {
+    list-style: decimal;
+}
+
+.info-boxes .info-box .inner-box {
+    position: relative;
+    display: block;
+    padding: 20px 20px;
+    background: #25283a;
+    text-align: center;
+    min-height: 300px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.filter-tabs .active a{
+    color: #fff;
+}
+
+.fa-rupee-sign{
+    font-weight: normal !important;
+}
+
+.about-feature-two .inner-box{ min-height: 505px; max-height: 505px; }
+
+.call-to-action .inner{max-width: 100%;}
+
+.corner-ribbon {
+    width: 300px;
+    height: 40px;
+    background: #e43;
+    position: absolute;
+    text-align: center;
+    padding: 5px 0;
+    letter-spacing: 0px;
+    color: #f0f0f0;
+    font-family: "Lato", "OpenSans", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 50px;
+    border: 2px solid #fff;
+}
+
+.corner-ribbon.top-right {
+    position: fixed;
+    z-index: 100;
+    top: 60px;
+    right: -70px;
+    transform: rotate(45deg);
+    -webkit-transform: rotate(45deg);
+}
+
+#certified-bottom{
+    position: relative;
+    display: block;
+    width: 100%;
+}
+.certified-bottom{
+    display: block;
+    width: 250px;
+    margin: 0 auto;
+    height: auto;
+    background: #e43;
+    text-align: center;
+    padding: 0 10px;
+    letter-spacing: 0px;
+    color: #f0f0f0;
+    font-family: "Lato", "OpenSans", Arial, sans-serif;
+    font-size: 17px;
+    font-weight: bold;
+    border-radius: 50px;
+    border: 2px solid #fff;
+}
+
+.msg_box{
+    position: fixed;
+    top: calc(50% - 20px);
+    right: 0;
+    font-size: 24px;
+    color: #fff;
+    background: #20c997;
+    z-index: 100;
+    padding: 5px 10px;
+    cursor: pointer;
+}
+
+.modal-header{
+    background: #3cc88f;
+    color: #fff;
+}
+
+.modal-header h5{
+    font-family: "Lato", "OpenSans", Arial, sans-serif;
+    font-weight: bold;
+}
+
+@media only screen and (max-width: 991px){
+    .about-feature-two .inner-box{ min-height: 420px; max-height: 420px; }
+
+    .corner-ribbon.top-right {
+        position: fixed;
+        z-index: 100;
+        top: auto;
+        right: auto;
+        bottom: 20px;
+        left: calc(50% - 150px);
+        transform: rotate(0);
+        -webkit-transform: rotate(0);
+    }
+}
+
+@media only screen and (max-width: 768px){
+    .about-feature-two .inner-box{ min-height: auto; max-height: auto; }
+
+    #certified-bottom{margin-top: 10px;}
+    .newsletter .form-group{margin-bottom: 15px !important;}
+}
+
+.newsletter .form-group{margin-bottom: 0;}
+
+/* End of extracted styles. Additional styles from css/style.css and css/color.css are not included.
+   If you want the full original look, copy the entire "css" folder next to this file and change the
+   <link> tags in the HTML accordingly. */
