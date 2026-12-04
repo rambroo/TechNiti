@@ -28,10 +28,11 @@ class WebsiteChangeRequest(Document):
 		# Only on the move into the state: the bot's own saves later must not start the Action again.
 		event = DISPATCH_EVENTS.get(self.workflow_state)
 		if event and self.has_value_changed("workflow_state"):
-			frappe.enqueue(dispatch, enqueue_after_commit=True, name=self.name, event=event)
+			# Not "event=": frappe.enqueue keeps that keyword for itself.
+			frappe.enqueue(dispatch, enqueue_after_commit=True, name=self.name, event_type=event)
 
 
-def dispatch(name, event):
+def dispatch(name, event_type):
 	"""Start the make-change or publish GitHub Action for this request."""
 	settings = frappe.get_single("Website Request Settings")
 	if not settings.enabled:
@@ -48,7 +49,7 @@ def dispatch(name, event):
 				"Authorization": f"Bearer {settings.get_password('github_token', raise_exception=False)}",
 				"X-GitHub-Api-Version": "2022-11-28",
 			},
-			json={"event_type": event, "client_payload": {"request": name}},
+			json={"event_type": event_type, "client_payload": {"request": name}},
 			timeout=30,
 		)
 		r.raise_for_status()
